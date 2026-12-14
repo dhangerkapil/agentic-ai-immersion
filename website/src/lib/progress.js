@@ -53,14 +53,28 @@ export function normaliseDoc(raw, knownIds) {
   return {doc, errors};
 }
 
+// When browser storage is blocked or full, progress is kept here instead. Docusaurus navigates client-side, so this copy
+// survives moving between the tracker and the report until the tab is closed or reloaded.
+let memoryDoc = null;
+let storageOk = true;
+const storageListeners = new Set();
+
+function setStorageOk(ok) {
+  if (ok === storageOk) return;
+  storageOk = ok;
+  storageListeners.forEach((fn) => fn(ok));
+}
+
 function load() {
   if (typeof window === 'undefined') return emptyDoc();
+  if (memoryDoc) return memoryDoc;
   try {
     const raw = window.localStorage.getItem(STORAGE_KEY);
     if (!raw) return emptyDoc();
     const {doc} = normaliseDoc(JSON.parse(raw));
     return doc || emptyDoc();
   } catch {
+    setStorageOk(false);
     return emptyDoc();
   }
 }
@@ -68,8 +82,11 @@ function load() {
 function save(doc) {
   try {
     window.localStorage.setItem(STORAGE_KEY, JSON.stringify(doc));
+    memoryDoc = null;
+    setStorageOk(true);
   } catch {
-    /* storage full or blocked: progress stays in memory for this visit */
+    memoryDoc = doc;
+    setStorageOk(false);
   }
 }
 
@@ -77,15 +94,21 @@ function save(doc) {
 export function useProgress() {
   const [doc, setDoc] = useState(emptyDoc);
   const [ready, setReady] = useState(false);
+  const [storageAvailable, setStorageAvailable] = useState(true);
 
   useEffect(() => {
+    storageListeners.add(setStorageAvailable);
     setDoc(load());
+    setStorageAvailable(storageOk);
     setReady(true);
     const onStorage = (e) => {
       if (e.key === STORAGE_KEY) setDoc(load());
     };
     window.addEventListener('storage', onStorage);
-    return () => window.removeEventListener('storage', onStorage);
+    return () => {
+      window.removeEventListener('storage', onStorage);
+      storageListeners.delete(setStorageAvailable);
+    };
   }, []);
 
   const commit = useCallback((next) => {
@@ -107,7 +130,7 @@ export function useProgress() {
     [],
   );
 
-  return {doc, ready, update, replace: commit};
+  return {doc, ready, storageAvailable, update, replace: commit};
 }
 
 export function statusOf(doc, id) {

@@ -16,7 +16,7 @@ export function renderModulePage(mod, track) {
   const slug = mod.docPath.replace(/^\/docs/, '');
   const planned = mod.availability === 'planned';
   const assets = mod.notebooks.length
-    ? mod.notebooks.map((p) => `- ${assetLink(p)}${planned ? ' (planned)' : ''}`).join('\n')
+    ? mod.notebooks.map((p) => (planned ? `- \`${p}\` (planned)` : `- ${assetLink(p)}`)).join('\n')
     : '- No notebook: this module is a facilitator-led walkthrough.';
   const sources = mod.codeSources.length
     ? mod.codeSources.map((c) => `- [${c.label}](${c.url})`).join('\n')

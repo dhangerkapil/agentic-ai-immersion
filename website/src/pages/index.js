@@ -95,8 +95,9 @@ export default function Home() {
           <h2 id="tracks">Tracks</h2>
           <p>
             {tracks.length} tracks · {totals.modules} modules · {formatHours(totals.timeMinutes)} of content ·{' '}
-            {totals.tiers.core} Core, {totals.tiers.elective} Elective, {totals.tiers.demo} Demo. Pick the Core path for a one-day event and
-            add electives for longer formats.
+            {totals.tiers.core} Core, {totals.tiers.elective} Elective, {totals.tiers.demo} Demo. Core modules run on a standard Foundry
+            project; a one-day event picks a subset of them (see the <Link to="/plan">Plan</Link>), and longer formats add
+            more Core modules and electives.
           </p>
           <ul className="aai-tiles">
             {tracks.map((t) => (

@@ -70,7 +70,7 @@ function ModuleCard({m, entry, onChange}) {
 }
 
 export default function Workshop() {
-  const {doc, ready, update, replace} = useProgress();
+  const {doc, ready, storageAvailable, update, replace} = useProgress();
   const [active, setActive] = useState(tracks[0].id);
   const [tier, setTier] = useState('all');
   const [stat, setStat] = useState('all');
@@ -155,6 +155,12 @@ export default function Workshop() {
           Mark each module as you work through it and keep short notes. Everything is stored in this browser only
           (<code>localStorage</code> key <code>{STORAGE_KEY}</code>). Export a JSON file to keep a copy or move to another machine.
         </p>
+        {ready && !storageAvailable ? (
+          <div className="alert alert--warning" role="alert">
+            This browser is not saving your progress (storage is blocked or full). It is kept only until you close or reload
+            this tab. Use <strong>Export JSON</strong> now to keep a copy.
+          </div>
+        ) : null}
         <p aria-live="polite" className="aai-overall">
           {ready ? (
             <>

@@ -15,7 +15,7 @@ function pct(n, d) {
 }
 
 export default function Report() {
-  const {doc, ready} = useProgress();
+  const {doc, ready, storageAvailable} = useProgress();
   const rows = useMemo(
     () =>
       tracks.map((t) => {
@@ -47,6 +47,12 @@ export default function Report() {
           <button type="button" className="button button--secondary" onClick={() => exportDoc(doc, 'report')}>Export JSON</button>
         </div>
         {!ready ? <p>Loading your progress…</p> : null}
+        {ready && !storageAvailable ? (
+          <div className="alert alert--warning" role="alert">
+            This browser is not saving your progress (storage is blocked or full). It is kept only until you close or reload
+            this tab. Use <strong>Export JSON</strong> now to keep a copy.
+          </div>
+        ) : null}
 
         <h2 id="completion">Completion by track</h2>
         <p>
