@@ -83,6 +83,7 @@ pip-delete-this-directory.txt
 pnpm-lock.yaml
 yarn.lock
 package-lock.json
+!website/package-lock.json
 .pnpm-store/
 .yarn/
 .yarnrc.yml
@@ -203,6 +204,7 @@ Desktop.ini
 pnpm-lock.yaml
 yarn.lock
 package-lock.json
+!website/package-lock.json
 
 # Conversation logs
 conversations/
