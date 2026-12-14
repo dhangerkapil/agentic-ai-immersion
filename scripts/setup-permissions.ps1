@@ -134,7 +134,10 @@ $searchScope  = if ($SearchServiceName)  { "/subscriptions/$SubscriptionId/resou
 
 # ── Resolve identities ───────────────────────────────────────────────────────
 Write-Host "`n🔎 Resolving identities..." -ForegroundColor White
-$userId = az ad signed-in-user show --subscription $SubscriptionId --query id -o tsv
+# `az ad` does not accept --subscription. Use Graph REST with the explicit
+# subscription so token selection also stays in the expected tenant.
+$userId = az rest --subscription $SubscriptionId --method get --url 'https://graph.microsoft.com/v1.0/me' --resource 'https://graph.microsoft.com/' --query id -o tsv
+if ($LASTEXITCODE -ne 0) { throw 'Could not resolve the signed-in user in the specified subscription tenant. No roles were assigned.' }
 Write-Host "   • You (user):        $userId"
 
 $projectMi = az resource show --subscription $SubscriptionId --ids "$accountScope/projects/$ProjectName" --query "identity.principalId" -o tsv 2>$null
