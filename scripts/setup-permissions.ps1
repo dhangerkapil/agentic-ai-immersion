@@ -89,6 +89,50 @@ function Assert-AzLogin {
     }
     # Keep the shared Azure CLI default subscription unchanged.
     Write-Host "✅ Using subscription $SubscriptionId" -ForegroundColor Green
+    return $account
+}
+
+function Get-SubscriptionUserId {
+    param([Parameter(Mandatory = $true)] [string] $SubscriptionTenantId)
+
+    # Graph /me can resolve a guest user's home-directory object. ARM's token
+    # carries the object ID in the subscription's tenant, which RBAC requires.
+    # Decode only a token obtained from the signed-in CLI; never log the token
+    # or use its claims as a replacement for Azure's authorization checks.
+    # Azure CLI makes --subscription and --tenant mutually exclusive here.
+    # Select by subscription, then validate the returned token's tenant below.
+    $accessToken = az account get-access-token --subscription $SubscriptionId --resource 'https://management.azure.com/' --query accessToken -o tsv
+    if ($LASTEXITCODE -ne 0 -or [string]::IsNullOrWhiteSpace($accessToken)) {
+        throw 'Could not obtain an ARM access token for the subscription tenant. No roles were assigned.'
+    }
+    try {
+        $parts = $accessToken.Trim().Split('.')
+        if ($parts.Count -ne 3) { throw 'Unexpected token format' }
+        $payload = $parts[1].Replace('-', '+').Replace('_', '/')
+        $payload = $payload.PadRight($payload.Length + ((4 - $payload.Length % 4) % 4), '=')
+        $claims = [Text.Encoding]::UTF8.GetString([Convert]::FromBase64String($payload)) | ConvertFrom-Json
+    } catch {
+        # Parsing exceptions may include payload text, so expose only this
+        # fixed message, never the caught exception or decoded payload.
+        throw 'Could not decode the subscription ARM token identity. No roles were assigned.'
+    } finally {
+        $accessToken = $null
+        $parts = $null
+        $payload = $null
+    }
+
+    $tokenTenant = [guid]::Empty
+    $expectedTenant = [guid]::Empty
+    if (-not [guid]::TryParse([string]$claims.tid, [ref]$tokenTenant) -or
+        -not [guid]::TryParse($SubscriptionTenantId, [ref]$expectedTenant) -or
+        $tokenTenant -eq [guid]::Empty -or $tokenTenant -ne $expectedTenant) {
+        throw 'The ARM token tenant does not match the selected subscription tenant. No roles were assigned.'
+    }
+    $objectId = [guid]::Empty
+    if (-not [guid]::TryParse([string]$claims.oid, [ref]$objectId) -or $objectId -eq [guid]::Empty) {
+        throw 'The subscription ARM token has no valid user object ID. No roles were assigned.'
+    }
+    return $objectId.ToString()
 }
 
 # Idempotent role assignment by principal object id.
@@ -125,7 +169,7 @@ function Grant-Role {
     }
 }
 
-Assert-AzLogin
+$selectedAccount = Assert-AzLogin
 
 # ── Resolve scopes ───────────────────────────────────────────────────────────
 $accountScope = "/subscriptions/$SubscriptionId/resourceGroups/$ResourceGroup/providers/Microsoft.CognitiveServices/accounts/$AccountName"
@@ -134,10 +178,7 @@ $searchScope  = if ($SearchServiceName)  { "/subscriptions/$SubscriptionId/resou
 
 # ── Resolve identities ───────────────────────────────────────────────────────
 Write-Host "`n🔎 Resolving identities..." -ForegroundColor White
-# `az ad` does not accept --subscription. Use Graph REST with the explicit
-# subscription so token selection also stays in the expected tenant.
-$userId = az rest --subscription $SubscriptionId --method get --url 'https://graph.microsoft.com/v1.0/me' --resource 'https://graph.microsoft.com/' --query id -o tsv
-if ($LASTEXITCODE -ne 0) { throw 'Could not resolve the signed-in user in the specified subscription tenant. No roles were assigned.' }
+$userId = Get-SubscriptionUserId -SubscriptionTenantId $selectedAccount.tenantId
 Write-Host "   • You (user):        $userId"
 
 $projectMi = az resource show --subscription $SubscriptionId --ids "$accountScope/projects/$ProjectName" --query "identity.principalId" -o tsv 2>$null
