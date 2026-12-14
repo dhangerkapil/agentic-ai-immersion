@@ -181,3 +181,13 @@
 @media print {
   .aai-noprint, .navbar, .footer { display: none !important; }
 }
+
+/* WCAG 1.4.1 (axe link-in-text-block): links inside running text are underlined, so they don't rely on colour alone.
+   Navigation chrome (navbar, sidebar, pagination, table of contents, buttons, cards) keeps its own styling. */
+main p a:not(.button):not(.card),
+main li a:not(.menu__link):not(.table-of-contents__link):not(.pagination-nav__link):not(.button):not(.breadcrumbs__link),
+main td a,
+.footer__copyright a {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
