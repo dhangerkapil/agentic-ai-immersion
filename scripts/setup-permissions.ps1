@@ -148,13 +148,16 @@ function Grant-Role {
         Write-Host "   ⏭️  Skipped ($Label): principal id not available" -ForegroundColor DarkGray
         return
     }
-    # Detect an existing assignment by role name, or (when a GUID is passed) by role id suffix.
-    $existing = az role assignment list --subscription $SubscriptionId --assignee $PrincipalId --scope $Scope --query "[?roleDefinitionName=='$Role'].id" -o tsv 2>$null
-    if ($LASTEXITCODE -ne 0) { throw "Could not inspect existing '$Role' assignments for $Label. No assignment attempted." }
-    if (-not $existing -and $Role -match '^[0-9a-fA-F-]{36}$') {
-        $existing = az role assignment list --subscription $SubscriptionId --assignee $PrincipalId --scope $Scope --query "[?ends_with(roleDefinitionId, '$Role')].id" -o tsv 2>$null
-        if ($LASTEXITCODE -ne 0) { throw "Could not inspect existing role-ID assignments for $Label. No assignment attempted." }
+    # --assignee resolves through Graph and can look in a guest user's home
+    # directory. List at the ARM scope, disable Graph name enrichment, and
+    # require both the resource-tenant principal and role in the result filter.
+    $roleCondition = if ($Role -match '^[0-9a-fA-F-]{36}$') {
+        "ends_with(roleDefinitionId, '$Role')"
+    } else {
+        "roleDefinitionName=='$Role'"
     }
+    $existing = az role assignment list --subscription $SubscriptionId --scope $Scope --fill-principal-name false --query "[?principalId=='$PrincipalId' && $roleCondition].id" -o tsv
+    if ($LASTEXITCODE -ne 0) { throw "Could not inspect existing '$Role' assignments for $Label. No assignment attempted." }
     if ($existing) {
         Write-Host "   ✓ $Label already has '$Role'" -ForegroundColor DarkGray
         return
