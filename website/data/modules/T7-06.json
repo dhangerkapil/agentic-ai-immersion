@@ -1,0 +1,35 @@
+{
+  "id": "T7-06",
+  "title": "Foundry Local",
+  "track": "T7",
+  "block": "T7-elective",
+  "tier": "elective",
+  "status": "ga",
+  "availability": "planned",
+  "level": 300,
+  "timeMinutes": 30,
+  "notebooks": [
+    "models-and-multimodal/5-foundry-local.ipynb"
+  ],
+  "fsiScenario": "Offline branch assistant",
+  "igniteIds": [
+    "A1047",
+    "BRK255",
+    "BRK442"
+  ],
+  "codeSources": [
+    {
+      "label": "foundry-samples",
+      "url": "https://github.com/microsoft-foundry/foundry-samples"
+    }
+  ],
+  "requires": [],
+  "dependencies": [
+    "T0-01"
+  ],
+  "lastValidated": null,
+  "docPath": "/docs/workshop-guide/models-and-multimodal/t7-06",
+  "statusNote": "GA SDK",
+  "tierNote": "",
+  "changeType": "New"
+}

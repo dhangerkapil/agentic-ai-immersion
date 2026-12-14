@@ -1,0 +1,44 @@
+{
+  "id": "T6-03",
+  "title": "Publish to Teams and M365",
+  "track": "T6",
+  "block": "T6-elective",
+  "tier": "elective",
+  "status": "preview",
+  "availability": "planned",
+  "level": 300,
+  "timeMinutes": 30,
+  "notebooks": [
+    "hosted-agents/publish-to-teams-and-m365"
+  ],
+  "fsiScenario": "Wealth-operations autopilot hired by two teams",
+  "igniteIds": [
+    "A381",
+    "A433",
+    "A434",
+    "BRK209",
+    "BRK243",
+    "BRK301",
+    "BRK448",
+    "BRK484"
+  ],
+  "codeSources": [
+    {
+      "label": "iqdeepdive",
+      "url": "https://github.com/microsoft/iqdeepdive"
+    },
+    {
+      "label": "Ignite brk301 lab repo",
+      "url": "https://github.com/microsoft/ignite26-brk301"
+    }
+  ],
+  "requires": [],
+  "dependencies": [
+    "T0-01"
+  ],
+  "lastValidated": null,
+  "docPath": "/docs/workshop-guide/ship-and-operate/t6-03",
+  "statusNote": "Preview",
+  "tierNote": "M365 admin",
+  "changeType": "New"
+}

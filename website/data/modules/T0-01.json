@@ -1,0 +1,34 @@
+{
+  "id": "T0-01",
+  "title": "Readiness check",
+  "track": "T0",
+  "block": "T0-core",
+  "tier": "core",
+  "status": "ga",
+  "availability": "planned",
+  "level": 100,
+  "timeMinutes": 30,
+  "notebooks": [
+    "foundations/0-readiness-check.ipynb"
+  ],
+  "fsiScenario": "Bank platform team checks the Foundry sandbox before day 1",
+  "igniteIds": [
+    "A377",
+    "A378",
+    "A1015",
+    "A1079"
+  ],
+  "codeSources": [
+    {
+      "label": "azd",
+      "url": "https://github.com/Azure/azure-dev"
+    }
+  ],
+  "requires": [],
+  "dependencies": [],
+  "lastValidated": null,
+  "docPath": "/docs/workshop-guide/foundations/t0-01",
+  "statusNote": "GA",
+  "tierNote": "",
+  "changeType": "New"
+}

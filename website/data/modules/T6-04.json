@@ -1,0 +1,33 @@
+{
+  "id": "T6-04",
+  "title": "AgentOps: code deploy with an evaluation gate",
+  "track": "T6",
+  "block": "T6-core",
+  "tier": "core",
+  "status": "mixed",
+  "availability": "available",
+  "level": 200,
+  "timeMinutes": 30,
+  "notebooks": [
+    "AgentOps"
+  ],
+  "fsiScenario": "Benefits concierge CI/CD with an evaluation gate",
+  "igniteIds": [
+    "A703"
+  ],
+  "codeSources": [
+    {
+      "label": "azure-ai-projects samples",
+      "url": "https://github.com/Azure/azure-sdk-for-python/tree/main/sdk/ai/azure-ai-projects/samples"
+    }
+  ],
+  "requires": [],
+  "dependencies": [
+    "T0-01"
+  ],
+  "lastValidated": null,
+  "docPath": "/docs/workshop-guide/ship-and-operate/t6-04",
+  "statusNote": "GA / preview",
+  "tierNote": "",
+  "changeType": "Upgrade"
+}

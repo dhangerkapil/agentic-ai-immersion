@@ -1,0 +1,34 @@
+{
+  "id": "T1-09",
+  "title": "Copilot harness prompt agent",
+  "track": "T1",
+  "block": "T1-demo",
+  "tier": "demo",
+  "status": "preview",
+  "availability": "planned",
+  "level": 400,
+  "timeMinutes": 20,
+  "notebooks": [
+    "azure-ai-agents/19-copilot-harness-prompt-agent.ipynb"
+  ],
+  "fsiScenario": "Credit-exception desk analyst with a named approver",
+  "igniteIds": [
+    "A1074",
+    "A861"
+  ],
+  "codeSources": [
+    {
+      "label": "Ignite BRK240 lab repo",
+      "url": "https://github.com/microsoft/ignite26-BRK240"
+    }
+  ],
+  "requires": [],
+  "dependencies": [
+    "T0-01"
+  ],
+  "lastValidated": null,
+  "docPath": "/docs/workshop-guide/build-agents-and-tools/t1-09",
+  "statusNote": "Preview (azd alpha flag)",
+  "tierNote": "",
+  "changeType": "New"
+}

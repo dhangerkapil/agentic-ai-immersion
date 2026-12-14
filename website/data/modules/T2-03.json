@@ -1,0 +1,32 @@
+{
+  "id": "T2-03",
+  "title": "Agent Framework context providers",
+  "track": "T2",
+  "block": "T2-core",
+  "tier": "core",
+  "status": "mixed",
+  "availability": "available",
+  "level": 200,
+  "timeMinutes": 40,
+  "notebooks": [
+    "agent-framework/context-providers/1-simple-context-provider.ipynb",
+    "agent-framework/context-providers/2-azure-ai-search-context-agentic.ipynb"
+  ],
+  "fsiScenario": "Loan underwriting research",
+  "igniteIds": [],
+  "codeSources": [
+    {
+      "label": "Ignite BRK300 lab repo",
+      "url": "https://github.com/microsoft/ignite26-BRK300"
+    }
+  ],
+  "requires": [],
+  "dependencies": [
+    "T0-01"
+  ],
+  "lastValidated": null,
+  "docPath": "/docs/workshop-guide/knowledge-memory-context/t2-03",
+  "statusNote": "GA / preview",
+  "tierNote": "",
+  "changeType": "Upgrade"
+}

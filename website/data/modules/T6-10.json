@@ -1,0 +1,36 @@
+{
+  "id": "T6-10",
+  "title": "BYO AKS",
+  "track": "T6",
+  "block": "T6-demo",
+  "tier": "demo",
+  "status": "preview",
+  "availability": "planned",
+  "level": 400,
+  "timeMinutes": 20,
+  "notebooks": [
+    "hosted-agents/byo-aks"
+  ],
+  "fsiScenario": "Insurer's claims agent on its own AKS cluster",
+  "igniteIds": [
+    "A129",
+    "A356",
+    "A1033",
+    "BRK422"
+  ],
+  "codeSources": [
+    {
+      "label": "azd",
+      "url": "https://github.com/Azure/azure-dev"
+    }
+  ],
+  "requires": [],
+  "dependencies": [
+    "T0-01"
+  ],
+  "lastValidated": null,
+  "docPath": "/docs/workshop-guide/ship-and-operate/t6-10",
+  "statusNote": "Preview (alpha)",
+  "tierNote": "",
+  "changeType": "New"
+}

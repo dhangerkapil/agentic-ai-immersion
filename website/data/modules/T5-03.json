@@ -1,0 +1,43 @@
+{
+  "id": "T5-03",
+  "title": "Entra agent ID",
+  "track": "T5",
+  "block": "T5-elective",
+  "tier": "elective",
+  "status": "preview",
+  "availability": "planned",
+  "level": 300,
+  "timeMinutes": 30,
+  "notebooks": [
+    "security-and-governance/2-entra-agent-id.ipynb"
+  ],
+  "fsiScenario": "Lending, servicing and fraud agents, each with its own identity and app roles",
+  "igniteIds": [
+    "A302",
+    "A303",
+    "A304",
+    "A305",
+    "A114",
+    "A381",
+    "A433",
+    "A434",
+    "A531",
+    "BRK331",
+    "BRK344"
+  ],
+  "codeSources": [
+    {
+      "label": "many-domain-agents",
+      "url": "https://github.com/emilielundblad/ignite26-many-domain-agents"
+    }
+  ],
+  "requires": [],
+  "dependencies": [
+    "T0-01"
+  ],
+  "lastValidated": null,
+  "docPath": "/docs/workshop-guide/secure-and-govern/t5-03",
+  "statusNote": "Graph beta",
+  "tierNote": "Entra roles; Agent 365 licence for Conditional Access",
+  "changeType": "New"
+}

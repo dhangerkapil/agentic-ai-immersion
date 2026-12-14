@@ -1,0 +1,35 @@
+{
+  "id": "T5-05",
+  "title": "Control plane tool policy",
+  "track": "T5",
+  "block": "T5-elective",
+  "tier": "elective",
+  "status": "preview",
+  "availability": "planned",
+  "level": 300,
+  "timeMinutes": 30,
+  "notebooks": [
+    "security-and-governance/4-control-plane-tool-policy.ipynb"
+  ],
+  "fsiScenario": "Approved-tool policy and agent inventory for a bank's agent fleet",
+  "igniteIds": [
+    "A364",
+    "A862",
+    "BRK253"
+  ],
+  "codeSources": [
+    {
+      "label": "Microsoft Learn: Foundry documentation",
+      "url": "https://learn.microsoft.com/azure/ai-foundry/"
+    }
+  ],
+  "requires": [],
+  "dependencies": [
+    "T0-01"
+  ],
+  "lastValidated": null,
+  "docPath": "/docs/workshop-guide/secure-and-govern/t5-05",
+  "statusNote": "Preview",
+  "tierNote": "",
+  "changeType": "New"
+}

@@ -1,0 +1,40 @@
+{
+  "id": "T1-07",
+  "title": "Browser automation",
+  "track": "T1",
+  "block": "T1-elective",
+  "tier": "elective",
+  "status": "mixed",
+  "availability": "planned",
+  "level": 300,
+  "timeMinutes": 30,
+  "notebooks": [
+    "azure-ai-agents/17-browser-automation.ipynb"
+  ],
+  "fsiScenario": "KYC adverse-media check on a portal with no API, with human take-over",
+  "igniteIds": [
+    "A370",
+    "A371",
+    "A372",
+    "A373",
+    "A374",
+    "A375",
+    "A376",
+    "A1075"
+  ],
+  "codeSources": [
+    {
+      "label": "azure-ai-projects samples",
+      "url": "https://github.com/Azure/azure-sdk-for-python/tree/main/sdk/ai/azure-ai-projects/samples"
+    }
+  ],
+  "requires": [],
+  "dependencies": [
+    "T0-01"
+  ],
+  "lastValidated": null,
+  "docPath": "/docs/workshop-guide/build-agents-and-tools/t1-07",
+  "statusNote": "GA (some features preview)",
+  "tierNote": "Playwright workspace",
+  "changeType": "New"
+}

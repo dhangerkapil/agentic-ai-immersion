@@ -1,0 +1,31 @@
+{
+  "id": "T1-03",
+  "title": "File search",
+  "track": "T1",
+  "block": "T1-core",
+  "tier": "core",
+  "status": "ga",
+  "availability": "available",
+  "level": 200,
+  "timeMinutes": 30,
+  "notebooks": [
+    "azure-ai-agents/3-file-search.ipynb"
+  ],
+  "fsiScenario": "Banking document search",
+  "igniteIds": [],
+  "codeSources": [
+    {
+      "label": "azure-ai-projects samples",
+      "url": "https://github.com/Azure/azure-sdk-for-python/tree/main/sdk/ai/azure-ai-projects/samples"
+    }
+  ],
+  "requires": [],
+  "dependencies": [
+    "T0-01"
+  ],
+  "lastValidated": null,
+  "docPath": "/docs/workshop-guide/build-agents-and-tools/t1-03",
+  "statusNote": "GA",
+  "tierNote": "",
+  "changeType": "Upgrade"
+}

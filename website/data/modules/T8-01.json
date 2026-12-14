@@ -1,0 +1,26 @@
+{
+  "id": "T8-01",
+  "title": "Bring your own use case: roadmap",
+  "track": "T8",
+  "block": "T8-core",
+  "tier": "core",
+  "status": "ga",
+  "availability": "available",
+  "level": 200,
+  "timeMinutes": 30,
+  "notebooks": [
+    "byouc"
+  ],
+  "fsiScenario": "Your own FSI use case, turned into a First / Then / Next roadmap",
+  "igniteIds": [],
+  "codeSources": [],
+  "requires": [],
+  "dependencies": [
+    "T0-01"
+  ],
+  "lastValidated": null,
+  "docPath": "/docs/workshop-guide/bring-your-own-use-case/t8-01",
+  "statusNote": "GA",
+  "tierNote": "",
+  "changeType": "Upgrade"
+}

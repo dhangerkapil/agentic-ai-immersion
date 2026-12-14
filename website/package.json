@@ -1,0 +1,37 @@
+{
+  "name": "agentic-ai-immersion-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Hub site, workshop guide and progress tracker for the Agentic AI Immersion community workshop.",
+  "license": "MIT",
+  "scripts": {
+    "catalog": "node scripts/build-catalog.mjs",
+    "new-module": "node scripts/new-module.mjs",
+    "prestart": "node scripts/build-catalog.mjs",
+    "start": "docusaurus start",
+    "prebuild": "node scripts/build-catalog.mjs",
+    "build": "docusaurus build",
+    "serve": "docusaurus serve",
+    "clear": "docusaurus clear"
+  },
+  "dependencies": {
+    "@docusaurus/core": "^3.9.2",
+    "@docusaurus/preset-classic": "^3.9.2",
+    "@mdx-js/react": "^3.1.0",
+    "clsx": "^2.1.1",
+    "prism-react-renderer": "^2.4.1",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "ajv": "^8.17.1",
+    "ajv-formats": "^3.0.1"
+  },
+  "engines": {
+    "node": ">=20.0"
+  },
+  "browserslist": {
+    "production": [">0.5%", "not dead", "not op_mini all"],
+    "development": ["last 3 chrome version", "last 3 firefox version", "last 5 safari version"]
+  }
+}

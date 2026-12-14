@@ -1,0 +1,33 @@
+{
+  "id": "T6-02",
+  "title": "Hosted agent with skills",
+  "track": "T6",
+  "block": "T6-core",
+  "tier": "core",
+  "status": "mixed",
+  "availability": "available",
+  "level": 200,
+  "timeMinutes": 30,
+  "notebooks": [
+    "azure-ai-agents/10-hosted-agent-with-skills.ipynb"
+  ],
+  "fsiScenario": "FSI compliance and risk skills",
+  "igniteIds": [
+    "A365"
+  ],
+  "codeSources": [
+    {
+      "label": "azure-ai-projects samples",
+      "url": "https://github.com/Azure/azure-sdk-for-python/tree/main/sdk/ai/azure-ai-projects/samples"
+    }
+  ],
+  "requires": [],
+  "dependencies": [
+    "T0-01"
+  ],
+  "lastValidated": null,
+  "docPath": "/docs/workshop-guide/ship-and-operate/t6-02",
+  "statusNote": "GA per SDK, preview per Learn",
+  "tierNote": "",
+  "changeType": "Upgrade"
+}

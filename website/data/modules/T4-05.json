@@ -1,0 +1,36 @@
+{
+  "id": "T4-05",
+  "title": "Scheduled evals and human feedback",
+  "track": "T4",
+  "block": "T4-core",
+  "tier": "core",
+  "status": "ga",
+  "availability": "planned",
+  "level": 300,
+  "timeMinutes": 30,
+  "notebooks": [
+    "observability-and-evaluations/9-scheduled-evals-and-human-feedback.ipynb"
+  ],
+  "fsiScenario": "Nightly trace evaluation rules on a claims agent",
+  "igniteIds": [
+    "A247",
+    "A405",
+    "A897",
+    "BRK240"
+  ],
+  "codeSources": [
+    {
+      "label": "azure-ai-projects samples",
+      "url": "https://github.com/Azure/azure-sdk-for-python/tree/main/sdk/ai/azure-ai-projects/samples"
+    }
+  ],
+  "requires": [],
+  "dependencies": [
+    "T0-01"
+  ],
+  "lastValidated": null,
+  "docPath": "/docs/workshop-guide/evaluate-observe-improve/t4-05",
+  "statusNote": "Rules GA; human annotation partly portal-only",
+  "tierNote": "",
+  "changeType": "New"
+}

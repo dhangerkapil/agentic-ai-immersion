@@ -1,0 +1,42 @@
+{
+  "id": "T2-06",
+  "title": "Fabric data agent and ontology",
+  "track": "T2",
+  "block": "T2-elective",
+  "tier": "elective",
+  "status": "mixed",
+  "availability": "planned",
+  "level": 300,
+  "timeMinutes": 30,
+  "notebooks": [
+    "knowledge-and-data/3-fabric-data-agent-and-ontology.ipynb"
+  ],
+  "fsiScenario": "Risk-KPI Q&A over a lakehouse",
+  "igniteIds": [
+    "A814",
+    "A815",
+    "A816",
+    "A817",
+    "A818",
+    "A760",
+    "A763",
+    "A764",
+    "A810",
+    "A825"
+  ],
+  "codeSources": [
+    {
+      "label": "Ignite PREL42 lab repo",
+      "url": "https://github.com/microsoft/ignite26-PREL42"
+    }
+  ],
+  "requires": [],
+  "dependencies": [
+    "T0-01"
+  ],
+  "lastValidated": null,
+  "docPath": "/docs/workshop-guide/knowledge-memory-context/t2-06",
+  "statusNote": "Mixed",
+  "tierNote": "Fabric capacity",
+  "changeType": "New"
+}

@@ -1,0 +1,41 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://dhangerkapil.github.io/agentic-ai-immersion/schemas/track.schema.json",
+  "title": "Workshop tracks",
+  "type": "object",
+  "required": ["tracks"],
+  "additionalProperties": false,
+  "properties": {
+    "tracks": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "slug", "folder", "summary", "order", "blocks"],
+        "additionalProperties": false,
+        "properties": {
+          "id": {"type": "string", "pattern": "^T[0-9]$"},
+          "name": {"type": "string", "minLength": 3},
+          "slug": {"type": "string", "pattern": "^[a-z0-9-]+$"},
+          "folder": {"type": "string", "pattern": "^[0-9]{2}-[a-z0-9-]+$"},
+          "summary": {"type": "string", "minLength": 10},
+          "order": {"type": "integer", "minimum": 0},
+          "blocks": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": ["id", "name", "timeMinutes"],
+              "additionalProperties": false,
+              "properties": {
+                "id": {"type": "string", "pattern": "^T[0-9]-[a-z0-9-]+$"},
+                "name": {"type": "string", "minLength": 3},
+                "timeMinutes": {"type": "integer", "minimum": 0}
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

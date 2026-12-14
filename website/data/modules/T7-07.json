@@ -1,0 +1,30 @@
+{
+  "id": "T7-07",
+  "title": "Open models on managed compute",
+  "track": "T7",
+  "block": "T7-demo",
+  "tier": "demo",
+  "status": "preview",
+  "availability": "planned",
+  "level": 400,
+  "timeMinutes": 20,
+  "notebooks": [],
+  "fsiScenario": "PII-redaction model hosted inside the tenant",
+  "igniteIds": [
+    "A357",
+    "A358",
+    "A359",
+    "A360",
+    "A1020"
+  ],
+  "codeSources": [],
+  "requires": [],
+  "dependencies": [
+    "T0-01"
+  ],
+  "lastValidated": null,
+  "docPath": "/docs/workshop-guide/models-and-multimodal/t7-07",
+  "statusNote": "Preview / limited",
+  "tierNote": "",
+  "changeType": "New"
+}

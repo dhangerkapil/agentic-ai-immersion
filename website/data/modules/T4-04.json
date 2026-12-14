@@ -1,0 +1,35 @@
+{
+  "id": "T4-04",
+  "title": "Simulation and trace to dataset",
+  "track": "T4",
+  "block": "T4-core",
+  "tier": "core",
+  "status": "preview",
+  "availability": "planned",
+  "level": 300,
+  "timeMinutes": 30,
+  "notebooks": [
+    "observability-and-evaluations/8-simulation-and-trace-to-dataset.ipynb"
+  ],
+  "fsiScenario": "Multi-turn card-dispute simulation",
+  "igniteIds": [
+    "A244",
+    "A700",
+    "A1006"
+  ],
+  "codeSources": [
+    {
+      "label": "azure-ai-projects samples",
+      "url": "https://github.com/Azure/azure-sdk-for-python/tree/main/sdk/ai/azure-ai-projects/samples"
+    }
+  ],
+  "requires": [],
+  "dependencies": [
+    "T0-01"
+  ],
+  "lastValidated": null,
+  "docPath": "/docs/workshop-guide/evaluate-observe-improve/t4-04",
+  "statusNote": "Preview",
+  "tierNote": "",
+  "changeType": "New"
+}

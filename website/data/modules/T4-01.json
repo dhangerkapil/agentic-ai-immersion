@@ -1,0 +1,40 @@
+{
+  "id": "T4-01",
+  "title": "Telemetry and tracing",
+  "track": "T4",
+  "block": "T4-core",
+  "tier": "core",
+  "status": "mixed",
+  "availability": "available",
+  "level": 200,
+  "timeMinutes": 60,
+  "notebooks": [
+    "observability-and-evaluations/1-telemetry.ipynb",
+    "agent-framework/observability/1-agent-with-foundry-tracing.ipynb",
+    "agent-framework/observability/2-azure-ai-agent-observability.ipynb",
+    "agent-framework/observability/3-workflow-observability.ipynb",
+    "agent-framework/observability/1-3.ipynb",
+    "observability-and-evaluations/6-microsoft-otel-distro.ipynb"
+  ],
+  "fsiScenario": "Trace an advisory agent across Foundry, Agent Framework and Azure Monitor",
+  "igniteIds": [
+    "A500",
+    "A501",
+    "BRK416"
+  ],
+  "codeSources": [
+    {
+      "label": "microsoft-opentelemetry",
+      "url": "https://github.com/microsoft/opentelemetry-distro-python"
+    }
+  ],
+  "requires": [],
+  "dependencies": [
+    "T0-01"
+  ],
+  "lastValidated": null,
+  "docPath": "/docs/workshop-guide/evaluate-observe-improve/t4-01",
+  "statusNote": "Distro GA; some features preview",
+  "tierNote": "",
+  "changeType": "Upgrade + New"
+}

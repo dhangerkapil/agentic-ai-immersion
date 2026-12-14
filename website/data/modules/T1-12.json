@@ -1,0 +1,34 @@
+{
+  "id": "T1-12",
+  "title": "Copilot SDK agent",
+  "track": "T1",
+  "block": "T1-elective",
+  "tier": "elective",
+  "status": "mixed",
+  "availability": "planned",
+  "level": 300,
+  "timeMinutes": 30,
+  "notebooks": [
+    "agent-framework/agents/10-copilot-sdk-agent.ipynb"
+  ],
+  "fsiScenario": "Ops assistant with a read-only MCP knowledge base and a sandbox",
+  "igniteIds": [
+    "A186",
+    "BRK281"
+  ],
+  "codeSources": [
+    {
+      "label": "copilot-sdk",
+      "url": "https://github.com/microsoft/copilot-sdk"
+    }
+  ],
+  "requires": [],
+  "dependencies": [
+    "T0-01"
+  ],
+  "lastValidated": null,
+  "docPath": "/docs/workshop-guide/build-agents-and-tools/t1-12",
+  "statusNote": "GA per Book of News, Alpha on PyPI",
+  "tierNote": "",
+  "changeType": "New"
+}

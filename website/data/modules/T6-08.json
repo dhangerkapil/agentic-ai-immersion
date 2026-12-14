@@ -1,0 +1,40 @@
+{
+  "id": "T6-08",
+  "title": "Functions MCP and connectors",
+  "track": "T6",
+  "block": "T6-elective",
+  "tier": "elective",
+  "status": "mixed",
+  "availability": "planned",
+  "level": 300,
+  "timeMinutes": 30,
+  "notebooks": [
+    "agent-platform/3-functions-mcp-and-connectors.ipynb"
+  ],
+  "fsiScenario": "Claims MCP tools hosted on Azure Functions",
+  "igniteIds": [
+    "A525",
+    "A526",
+    "A527",
+    "A609",
+    "A610",
+    "A611",
+    "A612",
+    "A641"
+  ],
+  "codeSources": [
+    {
+      "label": "Microsoft Learn: Foundry documentation",
+      "url": "https://learn.microsoft.com/azure/ai-foundry/"
+    }
+  ],
+  "requires": [],
+  "dependencies": [
+    "T0-01"
+  ],
+  "lastValidated": null,
+  "docPath": "/docs/workshop-guide/ship-and-operate/t6-08",
+  "statusNote": "Preview / GA",
+  "tierNote": "",
+  "changeType": "New"
+}

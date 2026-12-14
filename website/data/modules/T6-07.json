@@ -1,0 +1,39 @@
+{
+  "id": "T6-07",
+  "title": "Durable agents",
+  "track": "T6",
+  "block": "T6-elective",
+  "tier": "elective",
+  "status": "ga",
+  "availability": "planned",
+  "level": 300,
+  "timeMinutes": 30,
+  "notebooks": [
+    "agent-platform/2-durable-agents.ipynb"
+  ],
+  "fsiScenario": "Underwriting agent that waits days for an approval",
+  "igniteIds": [
+    "A634",
+    "A635",
+    "A636",
+    "A637",
+    "A638",
+    "A639",
+    "A739"
+  ],
+  "codeSources": [
+    {
+      "label": "Agent Framework Python samples",
+      "url": "https://github.com/microsoft/agent-framework/tree/main/python/samples"
+    }
+  ],
+  "requires": [],
+  "dependencies": [
+    "T0-01"
+  ],
+  "lastValidated": null,
+  "docPath": "/docs/workshop-guide/ship-and-operate/t6-07",
+  "statusNote": "GA",
+  "tierNote": "",
+  "changeType": "New"
+}

@@ -1,0 +1,33 @@
+{
+  "id": "T1-11",
+  "title": "Harness agent",
+  "track": "T1",
+  "block": "T1-core",
+  "tier": "core",
+  "status": "ga",
+  "availability": "planned",
+  "level": 300,
+  "timeMinutes": 30,
+  "notebooks": [
+    "agent-framework/harness/1-harness-agent.ipynb"
+  ],
+  "fsiScenario": "Wealth-research harness agent with approval-gated tools",
+  "igniteIds": [
+    "THR1804"
+  ],
+  "codeSources": [
+    {
+      "label": "Agent Framework Python samples",
+      "url": "https://github.com/microsoft/agent-framework/tree/main/python/samples"
+    }
+  ],
+  "requires": [],
+  "dependencies": [
+    "T0-01"
+  ],
+  "lastValidated": null,
+  "docPath": "/docs/workshop-guide/build-agents-and-tools/t1-11",
+  "statusNote": "GA",
+  "tierNote": "",
+  "changeType": "New"
+}

@@ -1,0 +1,29 @@
+{
+  "id": "T5-07",
+  "title": "Agent audit forensics",
+  "track": "T5",
+  "block": "T5-elective",
+  "tier": "elective",
+  "status": "preview",
+  "availability": "planned",
+  "level": 300,
+  "timeMinutes": 30,
+  "notebooks": [
+    "security-and-governance/5-agent-audit-forensics.ipynb"
+  ],
+  "fsiScenario": "Rebuild an agent's action timeline for an audit",
+  "igniteIds": [
+    "A435",
+    "THR996"
+  ],
+  "codeSources": [],
+  "requires": [],
+  "dependencies": [
+    "T0-01"
+  ],
+  "lastValidated": null,
+  "docPath": "/docs/workshop-guide/secure-and-govern/t5-07",
+  "statusNote": "Partial",
+  "tierNote": "",
+  "changeType": "New"
+}

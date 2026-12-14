@@ -1,0 +1,40 @@
+{
+  "id": "T1-10",
+  "title": "Agent Framework agents",
+  "track": "T1",
+  "block": "T1-core",
+  "tier": "core",
+  "status": "ga",
+  "availability": "available",
+  "level": 200,
+  "timeMinutes": 120,
+  "notebooks": [
+    "agent-framework/agents/azure-ai-agents/1-azure-ai-basic.ipynb",
+    "agent-framework/agents/azure-ai-agents/2-azure-ai-with-explicit-settings.ipynb",
+    "agent-framework/agents/azure-ai-agents/3-azure-ai-with-existing-ai-agent.ipynb",
+    "agent-framework/agents/azure-ai-agents/4-azure-ai-with-function-tools.ipynb",
+    "agent-framework/agents/azure-ai-agents/5-azure-ai-with-code-interpreter.ipynb",
+    "agent-framework/agents/azure-ai-agents/6-azure-ai-with-file-search.ipynb",
+    "agent-framework/agents/azure-ai-agents/7-azure-ai-with-web-search.ipynb",
+    "agent-framework/agents/azure-ai-agents/8-azure-ai-with-hosted-mcp.ipynb",
+    "agent-framework/agents/azure-ai-agents/9-azure-ai-with-existing-multi-turn-thread.ipynb",
+    "agent-framework/skills/1-agent-with-skills.ipynb"
+  ],
+  "fsiScenario": "Existing scenarios. Notebooks 5 and 6 move off classic agents.",
+  "igniteIds": [],
+  "codeSources": [
+    {
+      "label": "Agent Framework Python samples",
+      "url": "https://github.com/microsoft/agent-framework/tree/main/python/samples"
+    }
+  ],
+  "requires": [],
+  "dependencies": [
+    "T0-01"
+  ],
+  "lastValidated": null,
+  "docPath": "/docs/workshop-guide/build-agents-and-tools/t1-10",
+  "statusNote": "GA",
+  "tierNote": "",
+  "changeType": "Upgrade"
+}

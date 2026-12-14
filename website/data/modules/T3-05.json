@@ -1,0 +1,35 @@
+{
+  "id": "T3-05",
+  "title": "External agents",
+  "track": "T3",
+  "block": "T3-elective",
+  "tier": "elective",
+  "status": "ga",
+  "availability": "planned",
+  "level": 300,
+  "timeMinutes": 30,
+  "notebooks": [
+    "azure-ai-agents/21-external-agents.ipynb"
+  ],
+  "fsiScenario": "Register an on-premises fraud-scoring agent and trace across runtimes",
+  "igniteIds": [
+    "A1009",
+    "A422",
+    "BRK310"
+  ],
+  "codeSources": [
+    {
+      "label": "foundry-samples",
+      "url": "https://github.com/microsoft-foundry/foundry-samples"
+    }
+  ],
+  "requires": [],
+  "dependencies": [
+    "T0-01"
+  ],
+  "lastValidated": null,
+  "docPath": "/docs/workshop-guide/orchestrate-and-connect/t3-05",
+  "statusNote": "GA",
+  "tierNote": "App Insights",
+  "changeType": "New"
+}

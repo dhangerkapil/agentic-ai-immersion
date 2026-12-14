@@ -1,0 +1,34 @@
+{
+  "id": "T1-08",
+  "title": "Computer use",
+  "track": "T1",
+  "block": "T1-elective",
+  "tier": "elective",
+  "status": "ga",
+  "availability": "planned",
+  "level": 300,
+  "timeMinutes": 30,
+  "notebooks": [
+    "azure-ai-agents/18-computer-use.ipynb"
+  ],
+  "fsiScenario": "Reconcile a legacy claims screen in an isolated VM",
+  "igniteIds": [
+    "A369",
+    "A339"
+  ],
+  "codeSources": [
+    {
+      "label": "azure-ai-projects samples",
+      "url": "https://github.com/Azure/azure-sdk-for-python/tree/main/sdk/ai/azure-ai-projects/samples"
+    }
+  ],
+  "requires": [],
+  "dependencies": [
+    "T0-01"
+  ],
+  "lastValidated": null,
+  "docPath": "/docs/workshop-guide/build-agents-and-tools/t1-08",
+  "statusNote": "GA",
+  "tierNote": "",
+  "changeType": "New"
+}

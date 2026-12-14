@@ -1,0 +1,47 @@
+{
+  "id": "T5-08",
+  "title": "Perception SOC triage",
+  "track": "T5",
+  "block": "T5-demo",
+  "tier": "demo",
+  "status": "preview",
+  "availability": "planned",
+  "level": 400,
+  "timeMinutes": 20,
+  "notebooks": [
+    "security-and-governance/6-perception-soc-triage.ipynb"
+  ],
+  "fsiScenario": "Fraud-alert triage through Perception MCP tools",
+  "igniteIds": [
+    "A319",
+    "A320",
+    "A321",
+    "A322",
+    "A323",
+    "A324",
+    "A325",
+    "A326",
+    "A327",
+    "A328",
+    "A329",
+    "A330",
+    "A331",
+    "A332",
+    "A333"
+  ],
+  "codeSources": [
+    {
+      "label": "Microsoft Learn: Foundry documentation",
+      "url": "https://learn.microsoft.com/azure/ai-foundry/"
+    }
+  ],
+  "requires": [],
+  "dependencies": [
+    "T0-01"
+  ],
+  "lastValidated": null,
+  "docPath": "/docs/workshop-guide/secure-and-govern/t5-08",
+  "statusNote": "Preview, access needed",
+  "tierNote": "",
+  "changeType": "New"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "T1-02",
+  "title": "Code interpreter and tools tour",
+  "track": "T1",
+  "block": "T1-core",
+  "tier": "core",
+  "status": "mixed",
+  "availability": "available",
+  "level": 200,
+  "timeMinutes": 30,
+  "notebooks": [
+    "azure-ai-agents/2-code-interpreter.ipynb",
+    "azure-ai-agents/16-tools-tour.ipynb"
+  ],
+  "fsiScenario": "Loan-operations toolbelt",
+  "igniteIds": [],
+  "codeSources": [
+    {
+      "label": "Ignite LAB722 lab repo",
+      "url": "https://github.com/microsoft/ignite26-LAB722"
+    },
+    {
+      "label": "azure-ai-projects samples",
+      "url": "https://github.com/Azure/azure-sdk-for-python/tree/main/sdk/ai/azure-ai-projects/samples"
+    }
+  ],
+  "requires": [],
+  "dependencies": [
+    "T0-01"
+  ],
+  "lastValidated": null,
+  "docPath": "/docs/workshop-guide/build-agents-and-tools/t1-02",
+  "statusNote": "GA (shell preview)",
+  "tierNote": "",
+  "changeType": "Upgrade + New"
+}

@@ -1,0 +1,41 @@
+{
+  "id": "T2-01",
+  "title": "Foundry IQ agents",
+  "track": "T2",
+  "block": "T2-core",
+  "tier": "core",
+  "status": "mixed",
+  "availability": "available",
+  "level": 200,
+  "timeMinutes": 30,
+  "notebooks": [
+    "azure-ai-agents/8-foundry-IQ-agents.ipynb"
+  ],
+  "fsiScenario": "Cited credit-policy Q&A; fraud investigation",
+  "igniteIds": [
+    "A408",
+    "A257",
+    "A898",
+    "A409",
+    "A410",
+    "A905",
+    "A259",
+    "A1002",
+    "A258"
+  ],
+  "codeSources": [
+    {
+      "label": "Ignite BRK300 lab repo",
+      "url": "https://github.com/microsoft/ignite26-BRK300"
+    }
+  ],
+  "requires": [],
+  "dependencies": [
+    "T0-01"
+  ],
+  "lastValidated": null,
+  "docPath": "/docs/workshop-guide/knowledge-memory-context/t2-01",
+  "statusNote": "GA query planning; Retriever 1 preview",
+  "tierNote": "",
+  "changeType": "Upgrade"
+}

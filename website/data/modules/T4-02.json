@@ -1,0 +1,33 @@
+{
+  "id": "T4-02",
+  "title": "Agent evaluations",
+  "track": "T4",
+  "block": "T4-core",
+  "tier": "core",
+  "status": "ga",
+  "availability": "available",
+  "level": 200,
+  "timeMinutes": 50,
+  "notebooks": [
+    "observability-and-evaluations/2-agent-evaluation.ipynb",
+    "observability-and-evaluations/3-agent-evaluation-with-function-tools.ipynb",
+    "observability-and-evaluations/4-tool-call-accuracy-evaluation.ipynb"
+  ],
+  "fsiScenario": "Loan advisory and banking tool evaluations",
+  "igniteIds": [],
+  "codeSources": [
+    {
+      "label": "azure-ai-projects samples",
+      "url": "https://github.com/Azure/azure-sdk-for-python/tree/main/sdk/ai/azure-ai-projects/samples"
+    }
+  ],
+  "requires": [],
+  "dependencies": [
+    "T0-01"
+  ],
+  "lastValidated": null,
+  "docPath": "/docs/workshop-guide/evaluate-observe-improve/t4-02",
+  "statusNote": "GA",
+  "tierNote": "",
+  "changeType": "Upgrade"
+}

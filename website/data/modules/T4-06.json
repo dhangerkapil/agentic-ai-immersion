@@ -1,0 +1,39 @@
+{
+  "id": "T4-06",
+  "title": "Insights and optimizer",
+  "track": "T4",
+  "block": "T4-core",
+  "tier": "core",
+  "status": "mixed",
+  "availability": "planned",
+  "level": 300,
+  "timeMinutes": 30,
+  "notebooks": [
+    "observability-and-evaluations/10-insights-and-optimizer.ipynb"
+  ],
+  "fsiScenario": "Optimize a disputes agent's instructions and tools against a rubric",
+  "igniteIds": [
+    "A400",
+    "A401",
+    "A402",
+    "A246",
+    "A248",
+    "A903",
+    "A1001"
+  ],
+  "codeSources": [
+    {
+      "label": "Ignite LAB663 lab repo",
+      "url": "https://github.com/microsoft/ignite26-LAB663"
+    }
+  ],
+  "requires": [],
+  "dependencies": [
+    "T0-01"
+  ],
+  "lastValidated": null,
+  "docPath": "/docs/workshop-guide/evaluate-observe-improve/t4-06",
+  "statusNote": "GA per SDK, preview per Learn",
+  "tierNote": "",
+  "changeType": "New"
+}

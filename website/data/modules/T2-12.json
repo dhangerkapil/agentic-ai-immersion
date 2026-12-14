@@ -1,0 +1,28 @@
+{
+  "id": "T2-12",
+  "title": "Fraud alerts with Real-Time Intelligence (doc only)",
+  "track": "T2",
+  "block": "T2-demo",
+  "tier": "demo",
+  "status": "preview",
+  "availability": "planned",
+  "level": 400,
+  "timeMinutes": 20,
+  "notebooks": [],
+  "fsiScenario": "Fraud-alert pipeline",
+  "igniteIds": [
+    "A843",
+    "A844",
+    "A1140"
+  ],
+  "codeSources": [],
+  "requires": [],
+  "dependencies": [
+    "T0-01"
+  ],
+  "lastValidated": null,
+  "docPath": "/docs/workshop-guide/knowledge-memory-context/t2-12",
+  "statusNote": "n/a",
+  "tierNote": "",
+  "changeType": "Stretch (doc only)"
+}

@@ -1,0 +1,49 @@
+name: website
+
+# Validate the workshop data and build the hub site on every PR and push that touches the site or the notebooks
+# (module data checks that notebook paths exist, so moving a notebook must re-run it).
+on:
+  pull_request:
+    paths:
+      - 'website/**'
+      - '**/*.ipynb'
+      - 'hosted-agents/**'
+      - 'AgentOps/**'
+      - 'byouc/**'
+      - '.github/workflows/website.yml'
+  push:
+    paths:
+      - 'website/**'
+      - '**/*.ipynb'
+      - 'hosted-agents/**'
+      - 'AgentOps/**'
+      - 'byouc/**'
+      - '.github/workflows/website.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: website-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: website
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: website/package-lock.json
+      - name: Install
+        run: npm ci
+      - name: Validate catalog (schemas, notebook paths, module pages)
+        run: node scripts/build-catalog.mjs
+      - name: Build site (broken links fail the build)
+        run: npm run build

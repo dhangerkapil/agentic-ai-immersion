@@ -1,0 +1,31 @@
+{
+  "id": "T7-03",
+  "title": "Model bake off",
+  "track": "T7",
+  "block": "T7-elective",
+  "tier": "elective",
+  "status": "mixed",
+  "availability": "planned",
+  "level": 300,
+  "timeMinutes": 30,
+  "notebooks": [
+    "models-and-multimodal/2-model-bake-off.ipynb"
+  ],
+  "fsiScenario": "Suspicious-activity-report narrative quality and cost bake-off",
+  "igniteIds": [],
+  "codeSources": [
+    {
+      "label": "Microsoft Learn: Foundry documentation",
+      "url": "https://learn.microsoft.com/azure/ai-foundry/"
+    }
+  ],
+  "requires": [],
+  "dependencies": [
+    "T0-01"
+  ],
+  "lastValidated": null,
+  "docPath": "/docs/workshop-guide/models-and-multimodal/t7-03",
+  "statusNote": "Mixed",
+  "tierNote": "partner models need an eligible subscription",
+  "changeType": "New"
+}

@@ -1,0 +1,35 @@
+{
+  "id": "T7-02",
+  "title": "Decision models",
+  "track": "T7",
+  "block": "T7-core",
+  "tier": "core",
+  "status": "ga",
+  "availability": "planned",
+  "level": 300,
+  "timeMinutes": 30,
+  "notebooks": [
+    "models-and-multimodal/1-decision-models.ipynb"
+  ],
+  "fsiScenario": "Payment-alert and KYC gate with calibrated probabilities",
+  "igniteIds": [
+    "A232",
+    "A1077",
+    "A1172"
+  ],
+  "codeSources": [
+    {
+      "label": "MicroHack",
+      "url": "https://github.com/microsoft/MicroHack"
+    }
+  ],
+  "requires": [],
+  "dependencies": [
+    "T0-01"
+  ],
+  "lastValidated": null,
+  "docPath": "/docs/workshop-guide/models-and-multimodal/t7-02",
+  "statusNote": "GA",
+  "tierNote": "",
+  "changeType": "New"
+}

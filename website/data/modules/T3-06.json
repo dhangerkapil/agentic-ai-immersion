@@ -1,0 +1,39 @@
+{
+  "id": "T3-06",
+  "title": "Agent Framework workflows",
+  "track": "T3",
+  "block": "T3-core",
+  "tier": "core",
+  "status": "ga",
+  "availability": "available",
+  "level": 200,
+  "timeMinutes": 110,
+  "notebooks": [
+    "agent-framework/workflows/1-azure-ai-agents-streaming.ipynb",
+    "agent-framework/workflows/2-azure-chat-agents-streaming.ipynb",
+    "agent-framework/workflows/3-sequential-agents-loan-application.ipynb",
+    "agent-framework/workflows/4-sequential-custom-executors-compliance.ipynb",
+    "agent-framework/workflows/5-credit-limit-with-human-input.ipynb",
+    "agent-framework/workflows/6-workflow-as-agent-human-in-the-loop-transaction-review.ipynb",
+    "agent-framework/workflows/7-magentic-compliance-review-with-human-input.ipynb",
+    "agent-framework/workflows/8-magentic-investment-research.ipynb",
+    "agent-framework/workflows/9-workflow-as-agent-reflection-pattern.ipynb"
+  ],
+  "fsiScenario": "Existing scenarios",
+  "igniteIds": [],
+  "codeSources": [
+    {
+      "label": "Agent Framework Python samples",
+      "url": "https://github.com/microsoft/agent-framework/tree/main/python/samples"
+    }
+  ],
+  "requires": [],
+  "dependencies": [
+    "T0-01"
+  ],
+  "lastValidated": null,
+  "docPath": "/docs/workshop-guide/orchestrate-and-connect/t3-06",
+  "statusNote": "GA",
+  "tierNote": "",
+  "changeType": "Upgrade"
+}

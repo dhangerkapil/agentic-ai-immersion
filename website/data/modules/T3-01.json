@@ -1,0 +1,37 @@
+{
+  "id": "T3-01",
+  "title": "Toolboxes",
+  "track": "T3",
+  "block": "T3-core",
+  "tier": "core",
+  "status": "mixed",
+  "availability": "planned",
+  "level": 300,
+  "timeMinutes": 30,
+  "notebooks": [
+    "azure-ai-agents/20-toolboxes.ipynb"
+  ],
+  "fsiScenario": "One compliance toolbox shared by three agents, with tool search",
+  "igniteIds": [
+    "A361",
+    "A362",
+    "A364",
+    "THR859",
+    "BRK253"
+  ],
+  "codeSources": [
+    {
+      "label": "Ignite LTG1185 lab repo",
+      "url": "https://github.com/microsoft/ignite26-LTG1185"
+    }
+  ],
+  "requires": [],
+  "dependencies": [
+    "T0-01"
+  ],
+  "lastValidated": null,
+  "docPath": "/docs/workshop-guide/orchestrate-and-connect/t3-01",
+  "statusNote": "CRUD GA; tool policy preview",
+  "tierNote": "",
+  "changeType": "New"
+}

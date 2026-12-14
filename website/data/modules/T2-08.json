@@ -1,0 +1,36 @@
+{
+  "id": "T2-08",
+  "title": "Azure SQL hybrid search",
+  "track": "T2",
+  "block": "T2-elective",
+  "tier": "elective",
+  "status": "preview",
+  "availability": "planned",
+  "level": 300,
+  "timeMinutes": 30,
+  "notebooks": [
+    "knowledge-and-data/5-azure-sql-hybrid-search.ipynb"
+  ],
+  "fsiScenario": "Hybrid RRF search over claims case notes",
+  "igniteIds": [
+    "A137",
+    "A511",
+    "BRK369",
+    "BRK373"
+  ],
+  "codeSources": [
+    {
+      "label": "Ignite LAB693 lab repo",
+      "url": "https://github.com/microsoft/ignite26-LAB693"
+    }
+  ],
+  "requires": [],
+  "dependencies": [
+    "T0-01"
+  ],
+  "lastValidated": null,
+  "docPath": "/docs/workshop-guide/knowledge-memory-context/t2-08",
+  "statusNote": "DiskANN preview",
+  "tierNote": "",
+  "changeType": "New"
+}

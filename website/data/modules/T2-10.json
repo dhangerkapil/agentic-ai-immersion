@@ -1,0 +1,36 @@
+{
+  "id": "T2-10",
+  "title": "Cosmos DB rerank and MCP",
+  "track": "T2",
+  "block": "T2-elective",
+  "tier": "elective",
+  "status": "mixed",
+  "availability": "planned",
+  "level": 300,
+  "timeMinutes": 30,
+  "notebooks": [
+    "knowledge-and-data/7-cosmos-db-rerank-and-mcp.ipynb"
+  ],
+  "fsiScenario": "Dispute-knowledge search with semantic rerank",
+  "igniteIds": [
+    "A102",
+    "A614",
+    "A104",
+    "A648",
+    "A105",
+    "A613",
+    "A519",
+    "A509",
+    "A530"
+  ],
+  "codeSources": [],
+  "requires": [],
+  "dependencies": [
+    "T0-01"
+  ],
+  "lastValidated": null,
+  "docPath": "/docs/workshop-guide/knowledge-memory-context/t2-10",
+  "statusNote": "Mixed",
+  "tierNote": "",
+  "changeType": "New"
+}
