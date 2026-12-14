@@ -22,15 +22,25 @@
 #>
 param(
     [int]$Timeout = 900,
-    [string[]]$Areas = @('azure-ai-agents', 'agent-framework', 'observability-and-evaluations')
+    [string[]]$Areas = @('azure-ai-agents', 'agent-framework', 'observability-and-evaluations'),
+    [string]$PythonPath,
+    [string]$KernelName = 'agentic-ai-immersion',
+    [string]$RunDirectory,
+    [string]$ReportPath
 )
 
 $ErrorActionPreference = 'Continue'
 $root   = Split-Path -Parent $PSScriptRoot
-$py     = Join-Path $root '.venv\Scripts\python.exe'
-$runDir = Join-Path $root '.validation-run'
-$report = Join-Path $root 'WORKSHOP-VALIDATION-REPORT.md'
+$py     = if ($PythonPath) { $PythonPath } elseif ($IsWindows) { Join-Path $root '.venv/Scripts/python.exe' } else { Join-Path $root '.venv/bin/python' }
+$runDir = if ($RunDirectory) { $RunDirectory } else { Join-Path $root '.validation-run' }
+$report = if ($ReportPath) { $ReportPath } else { Join-Path $runDir 'WORKSHOP-VALIDATION-REPORT.md' }
 New-Item -ItemType Directory -Force -Path $runDir | Out-Null
+$runDir = (Resolve-Path $runDir).Path
+$py = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($py)
+$report = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($report)
+New-Item -ItemType Directory -Force -Path (Split-Path -Parent $report) | Out-Null
+$notebookOutput = Join-Path $runDir 'notebooks'
+New-Item -ItemType Directory -Force -Path $notebookOutput | Out-Null
 $started = Get-Date
 $results = New-Object System.Collections.Generic.List[object]
 
@@ -56,8 +66,8 @@ foreach ($area in $Areas) {
         $log = Join-Path $runDir ("{0}_{1}.log" -f ($area -replace '[\\/]', '_'), $n)
         $t0 = Get-Date
         Push-Location $nb.DirectoryName
-        & $py -m jupyter nbconvert --to notebook --execute $nb.Name --output-dir $env:TEMP `
-            --output ("_v{0}.ipynb" -f $n) --ExecutePreprocessor.kernel_name=aiimmersion314 `
+        & $py -m jupyter nbconvert --to notebook --execute $nb.Name --output-dir $notebookOutput `
+            --output ("{0}_{1}.ipynb" -f ($area -replace '[\\/]', '_'), $n) --ExecutePreprocessor.kernel_name=$KernelName `
             --ExecutePreprocessor.timeout=$Timeout *> $log
         $code = $LASTEXITCODE
         Pop-Location
@@ -101,3 +111,4 @@ foreach ($r in $results) { $md += "| {0} | {1} | {2} | {3} |" -f $r.phase, $r.it
 if ($fail) { $md += ""; $md += "## Failures"; foreach ($r in ($results | Where-Object {-not $_.pass})) { $md += "- $($r.item): $($r.err)  (log: $($r.log))" } }
 $md -join "`n" | Set-Content -Path $report -Encoding utf8
 Write-Status "DONE PASS=$pass FAIL=$fail -> $report"
+if ($fail) { exit 1 }

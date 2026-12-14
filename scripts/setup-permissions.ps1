@@ -23,6 +23,10 @@
 .PARAMETER SubscriptionId
     Azure subscription ID that contains the Foundry resources.
 
+.PARAMETER TenantId
+    Expected tenant. Defaults to AZURE_TENANT_ID when set. The script validates
+    the subscription without changing the shared Azure CLI default.
+
 .PARAMETER ResourceGroup
     Resource group that contains the Foundry account, AI Search, and storage.
 
@@ -56,6 +60,7 @@
 [CmdletBinding()]
 param(
     [Parameter(Mandatory = $true)] [string] $SubscriptionId,
+    [Parameter(Mandatory = $false)] [string] $TenantId = $env:AZURE_TENANT_ID,
     [Parameter(Mandatory = $true)] [string] $ResourceGroup,
     [Parameter(Mandatory = $true)] [string] $AccountName,
     [Parameter(Mandatory = $true)] [string] $ProjectName,
@@ -73,9 +78,16 @@ $PSNativeCommandUseErrorActionPreference = $false
 $FOUNDRY_USER_ROLE = "53ca6127-db72-4b80-b1b0-d745d6d5456d"
 
 function Assert-AzLogin {
-    try { az account show -o none 2>$null } catch { }
-    if ($LASTEXITCODE -ne 0) { throw "Not logged in. Run 'az login' first." }
-    az account set --subscription $SubscriptionId | Out-Null
+    $accountJson = az account show --subscription $SubscriptionId -o json
+    if ($LASTEXITCODE -ne 0) { throw "Cannot access the specified subscription. Sign in to its tenant first." }
+    $account = $accountJson | ConvertFrom-Json
+    if ($account.id -ne $SubscriptionId -or $account.state -ne 'Enabled') {
+        throw 'The selected subscription does not match or is not enabled.'
+    }
+    if ($TenantId -and $account.tenantId -ne $TenantId) {
+        throw 'The selected subscription belongs to a different tenant. No changes made.'
+    }
+    # Keep the shared Azure CLI default subscription unchanged.
     Write-Host "✅ Using subscription $SubscriptionId" -ForegroundColor Green
 }
 
@@ -93,19 +105,23 @@ function Grant-Role {
         return
     }
     # Detect an existing assignment by role name, or (when a GUID is passed) by role id suffix.
-    $existing = az role assignment list --assignee $PrincipalId --scope $Scope --query "[?roleDefinitionName=='$Role'].id" -o tsv 2>$null
+    $existing = az role assignment list --subscription $SubscriptionId --assignee $PrincipalId --scope $Scope --query "[?roleDefinitionName=='$Role'].id" -o tsv 2>$null
+    if ($LASTEXITCODE -ne 0) { throw "Could not inspect existing '$Role' assignments for $Label. No assignment attempted." }
     if (-not $existing -and $Role -match '^[0-9a-fA-F-]{36}$') {
-        $existing = az role assignment list --assignee $PrincipalId --scope $Scope --query "[?ends_with(roleDefinitionId, '$Role')].id" -o tsv 2>$null
+        $existing = az role assignment list --subscription $SubscriptionId --assignee $PrincipalId --scope $Scope --query "[?ends_with(roleDefinitionId, '$Role')].id" -o tsv 2>$null
+        if ($LASTEXITCODE -ne 0) { throw "Could not inspect existing role-ID assignments for $Label. No assignment attempted." }
     }
     if ($existing) {
         Write-Host "   ✓ $Label already has '$Role'" -ForegroundColor DarkGray
         return
     }
-    az role assignment create --role $Role --assignee-object-id $PrincipalId --assignee-principal-type $PrincipalType --scope $Scope -o none 2>$null
+    $assignmentId = az role assignment create --subscription $SubscriptionId --role $Role --assignee-object-id $PrincipalId --assignee-principal-type $PrincipalType --scope $Scope --query id -o tsv
     if ($LASTEXITCODE -eq 0) {
         Write-Host "   ➕ Granted '$Role' to $Label" -ForegroundColor Cyan
+        Write-Host "   Added assignment: $assignmentId"
+        Write-Host "   Undo: az role assignment delete --subscription $SubscriptionId --ids $assignmentId"
     } else {
-        Write-Host "   ⚠️  Could not grant '$Role' to $Label (may already exist or lack permission)" -ForegroundColor Yellow
+        throw "Could not grant '$Role' to $Label. Permission setup is incomplete."
     }
 }
 
@@ -118,12 +134,12 @@ $searchScope  = if ($SearchServiceName)  { "/subscriptions/$SubscriptionId/resou
 
 # ── Resolve identities ───────────────────────────────────────────────────────
 Write-Host "`n🔎 Resolving identities..." -ForegroundColor White
-$userId = az ad signed-in-user show --query id -o tsv
+$userId = az ad signed-in-user show --subscription $SubscriptionId --query id -o tsv
 Write-Host "   • You (user):        $userId"
 
-$projectMi = az resource show --ids "$accountScope/projects/$ProjectName" --query "identity.principalId" -o tsv 2>$null
+$projectMi = az resource show --subscription $SubscriptionId --ids "$accountScope/projects/$ProjectName" --query "identity.principalId" -o tsv 2>$null
 if ([string]::IsNullOrWhiteSpace($projectMi)) {
-    $projectMi = az rest --method get --url "https://management.azure.com$accountScope/projects/$ProjectName?api-version=2025-04-01-preview" --query "identity.principalId" -o tsv 2>$null
+    $projectMi = az rest --subscription $SubscriptionId --method get --url "https://management.azure.com$accountScope/projects/$ProjectName?api-version=2025-04-01-preview" --query "identity.principalId" -o tsv 2>$null
 }
 $projectMi = ($projectMi | Out-String).Trim()
 Write-Host "   • Project MI:        $projectMi"
@@ -131,16 +147,19 @@ if ([string]::IsNullOrWhiteSpace($projectMi)) {
     Write-Host "   🔴 Could NOT resolve the Project managed identity — the CRITICAL 'Foundry User' grant will be skipped, which causes ProjectMIUnauthorized. Verify -ProjectName '$ProjectName' and that the project has a system-assigned identity (Foundry project -> Identity)." -ForegroundColor Red
 }
 
-$accountMi = az cognitiveservices account show -n $AccountName -g $ResourceGroup --query "identity.principalId" -o tsv 2>$null
+$accountMi = az cognitiveservices account show --subscription $SubscriptionId -n $AccountName -g $ResourceGroup --query "identity.principalId" -o tsv 2>$null
 Write-Host "   • Account MI:        $accountMi"
 
 $searchMi = $null
 if ($SearchServiceName) {
-    $searchMi = az search service show -n $SearchServiceName -g $ResourceGroup --query "identity.principalId" -o tsv 2>$null
+    $searchMi = az search service show --subscription $SubscriptionId -n $SearchServiceName -g $ResourceGroup --query "identity.principalId" -o tsv 2>$null
     Write-Host "   • Search service MI: $searchMi"
 }
 
 # ── User roles ───────────────────────────────────────────────────────────────
+if (-not $userId -or -not $projectMi -or ($SearchServiceName -and -not $searchMi) -or ($StorageAccountName -and -not $accountMi)) {
+    throw 'A required managed identity or user identity could not be resolved. No roles were assigned.'
+}
 Write-Host "`n👤 Assigning USER roles..." -ForegroundColor White
 Grant-Role -PrincipalId $userId -PrincipalType "User" -Role $FOUNDRY_USER_ROLE -Scope $accountScope -Label "you"
 Grant-Role -PrincipalId $userId -PrincipalType "User" -Role "Cognitive Services OpenAI User" -Scope $accountScope -Label "you"
@@ -178,7 +197,7 @@ if ($searchMi) {
 if ($StorageAccountName -and $OpenStoragePublicAccess) {
     Write-Host "`n🌐 Enabling public network access on storage '$StorageAccountName'..." -ForegroundColor White
     Write-Host "   (RBAC/Entra is still enforced — this only lets the managed Foundry services reach the endpoint)" -ForegroundColor DarkGray
-    az storage account update -n $StorageAccountName -g $ResourceGroup --public-network-access Enabled -o none
+    az storage account update --subscription $SubscriptionId -n $StorageAccountName -g $ResourceGroup --public-network-access Enabled -o none
     Write-Host "   ✅ publicNetworkAccess = Enabled" -ForegroundColor Green
 }
 

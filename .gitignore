@@ -5,6 +5,7 @@ __pycache__/
 
 # Local workshop validation run artifacts (logs + temp executed notebooks)
 .validation-run/
+.venv-baseline/
 
 # Notebook 10 generates this hosted-agent project at runtime (azd scaffolding) — not source
 azure-ai-agents/my-hosted-agent/
