@@ -26,6 +26,6 @@ environment_variables:
     - name: SKILL_NAMES
       value: cost-analysis-methodology,regulatory-guidance
 code_configuration:
-    runtime: python_3_14
+    runtime: python_3_13
     entry_point: main.py
     dependency_resolution: remote_build
