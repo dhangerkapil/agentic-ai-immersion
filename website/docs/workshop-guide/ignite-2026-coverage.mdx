@@ -3,17 +3,80 @@ title: Ignite 2026 coverage
 sidebar_label: Ignite 2026 coverage
 sidebar_position: 99
 slug: /workshop-guide/ignite-2026-coverage
-description: Which public Ignite 2026 announcements this workshop covers, in which module, and which ones it leaves out and why.
+description: Public Ignite 2026 announcements mapped to workshop modules, with explicit exclusions.
 ---
+
+import React, {useMemo, useState} from 'react';
+import Link from '@docusaurus/Link';
+import coverage from '@site/data/ignite-coverage.json';
+import {moduleById} from '@site/src/lib/catalog';
 
 # Ignite 2026 coverage
 
-:::note[Coming soon]
+This matrix records the public announcement scope selected for the workshop. **A module mapping is a curriculum target, not
+proof of a successful lab run.** Follow the module link for its availability, prerequisites and last validation date.
 
-This page will list every public Ignite 2026 announcement with a code surface, the module that teaches it, or the reason it is left
-out. It is generated from `website/data/ignite-coverage.json`.
+**CODE** means a code surface was identified. **PARTIAL** means an additional admin, licensing, infrastructure or preview-access
+step is needed. A row can be excluded even when a public code surface exists; its reason is shown in the matrix.
 
-:::
+Release status is the research snapshot of **14 December 2026**, including unresolved conflicts. It is not a fresh service
+availability check. References include announcement links where available and related public implementation documentation;
+a related code repository does not independently verify an announcement's release status.
 
-Until then, each module page lists the announcements it covers in its data file, and the [workshop guide](/docs/workshop-guide)
-lists the tracks.
+export function CoverageMatrix() {
+  const [query, setQuery] = useState('');
+  const [disposition, setDisposition] = useState('all');
+  const sourceById = useMemo(() => Object.fromEntries(coverage.sourceInventory.map(row => [row.id, row])), []);
+  const rows = coverage.entries.filter(entry => {
+    const source = sourceById[entry.id];
+    const text = [entry.id, source.title, source.status, source.classification, ...entry.moduleIds, entry.exclusionReason || ''].join(' ').toLowerCase();
+    return text.includes(query.trim().toLowerCase()) && (disposition === 'all' || (disposition === 'mapped' ? entry.moduleIds.length > 0 : Boolean(entry.exclusionReason)));
+  });
+  const mapped = coverage.entries.filter(row => row.moduleIds.length > 0).length;
+  return (
+    <section aria-label="Public Ignite announcement coverage">
+      <p><strong>{coverage.sourceInventory.length} public IDs</strong>: {mapped} mapped and {coverage.entries.length - mapped} explicitly excluded.
+        Aliases and session sub-IDs remain separate rows. Duplicate IDs across the four scope appendices appear once.</p>
+      <div style={{display: 'flex', flexWrap: 'wrap', gap: '1rem', marginBottom: '1rem'}}>
+        <label htmlFor="coverage-search">Search IDs, titles, modules or status<br />
+          <input id="coverage-search" type="search" value={query} onChange={event => setQuery(event.target.value)} style={{maxWidth: '100%', padding: '0.4rem'}} />
+        </label>
+        <label htmlFor="coverage-disposition">Show<br />
+          <select id="coverage-disposition" value={disposition} onChange={event => setDisposition(event.target.value)} style={{padding: '0.4rem'}}>
+            <option value="all">All announcements</option><option value="mapped">Mapped announcements</option><option value="excluded">Excluded announcements</option>
+          </select>
+        </label>
+      </div>
+      <p role="status">Showing {rows.length} of {coverage.entries.length} IDs.</p>
+      <div role="region" aria-label="Coverage table; scroll horizontally on narrow screens" tabIndex={0} style={{overflowX: 'auto', maxWidth: '100%'}}>
+        <table style={{minWidth: '760px', display: 'table', width: '100%', tableLayout: 'fixed'}}>
+          <caption>Curriculum mapping and explicit exclusions, from the public research snapshot</caption>
+          <thead><tr><th scope="col" style={{width: '32%'}}>ID and announcement</th><th scope="col" style={{width: '25%'}}>Class and reported status</th><th scope="col" style={{width: '28%'}}>Workshop target or exclusion</th><th scope="col" style={{width: '15%'}}>Public references</th></tr></thead>
+          <tbody>{rows.map(entry => {
+            const source = sourceById[entry.id];
+            return <tr key={entry.id}>
+              <th scope="row" style={{overflowWrap: 'anywhere'}}><code>{entry.id}</code><br />{source.title}</th>
+              <td style={{overflowWrap: 'anywhere'}}><strong>{source.classification}</strong><br />{source.status}</td>
+              <td>{entry.exclusionReason ? <><strong>Excluded.</strong> {entry.exclusionReason}</> : <ul style={{paddingLeft: '1.1rem', marginBottom: 0}}>{entry.moduleIds.map(id => {
+                const module = moduleById[id];
+                return <li key={id}><Link to={module.docPath}>{id} {module.title}</Link><br /><small>{module.availability === 'available' ? 'Available module' : 'Planned module'}{module.lastValidated ? '; last validated ' + module.lastValidated : '; no validation date recorded'}</small></li>;
+              })}</ul>}</td>
+              <td><ul style={{paddingLeft: '1.1rem', marginBottom: 0}}>{source.sources.map(ref => <li key={ref.url}><a href={ref.url} title={ref.label}>{ref.label}</a></li>)}</ul></td>
+            </tr>;
+          })}</tbody>
+        </table>
+      </div>
+      {rows.length === 0 && <p>No rows match. Clear the search or choose all announcements.</p>}
+    </section>
+  );
+}
+
+<CoverageMatrix />
+
+The source inventory and mappings are maintained in `website/data/ignite-coverage.json`. The coverage CI check requires every
+reviewed public ID to have a real module target or a nonempty exclusion reason. It also detects duplicate IDs, unknown modules,
+changed inventory and non-public records. Run it locally from the repository root:
+
+```shell
+python scripts/check_coverage.py
+```
