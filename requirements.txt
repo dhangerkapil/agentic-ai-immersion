@@ -1234,6 +1234,8 @@ mcp==2.3.0 \
 mcp-types==2.3.0 \
     --hash=sha256:968efdbdaedfab06adae40d378a34395f1090c5921d4be3c9cde283aaf76d91d \
     --hash=sha256:d1e46549edb35ee19a94940fcee6d1addd7e589ab7ea92dda83f5d84781fc362
+microsoft-copilot-sdk==2.0.14 \
+    --hash=sha256:e6541e2be14174a789a82987f47606bc2db3d87fabadd39432fd630e8d6b2af9
 microsoft-opentelemetry==1.6.0 \
     --hash=sha256:6c328cff0330ca4909c790900abd2bd80a62a6a840b83388864592a4c796beae \
     --hash=sha256:77b82f9d75d357e31bf5a71f6a1bb006a84c81a7f6c3c509eae274d953456a5a

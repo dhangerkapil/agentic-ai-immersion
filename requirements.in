@@ -56,3 +56,6 @@ microsoft-opentelemetry==1.6.0
 opentelemetry-api==1.45.1
 opentelemetry-sdk==1.45.1
 opentelemetry-exporter-otlp==1.45.1
+
+# T1-12: Copilot SDK (preview); base package only, no telemetry extras.
+microsoft-copilot-sdk==2.0.14
