@@ -19,7 +19,19 @@
       "url": "https://github.com/microsoft/ignite26-BRK300"
     }
   ],
-  "requires": [],
+  "requires": [
+    "RC-PYTHON",
+    "RC-PINS",
+    "RC-ENV",
+    "RC-AZURE-LOGIN",
+    "RC-FOUNDRY-ENDPOINT",
+    "RC-MODEL-CHAT",
+    "RC-MODEL-EMBEDDING",
+    "RC-REGION-QUOTA",
+    "RC-RBAC",
+    "RC-SEARCH",
+    "RC-PREVIEW"
+  ],
   "dependencies": [
     "T0-01"
   ],
