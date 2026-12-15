@@ -34,9 +34,15 @@ An Azure subscription where you can create a Foundry project, the model deployme
 
 ## How much does it cost?
 
-The workshop is free. You pay for the Azure resources you create, mainly model tokens, Azure AI Search and storage. A typical
-day of the core modules costs a few dollars of model usage. Delete the resource group when you finish; every notebook also
-cleans up the agents it creates.
+The workshop is free. You pay for the Azure resources you use: model tokens, plus services such as Azure AI Search, storage and
+Application Insights. Some of these bill by the hour whether or not anyone uses them, so cost depends on your region, pricing
+tier, cohort size and how long the resources exist. Estimate it with the
+[Azure pricing calculator](https://azure.microsoft.com/pricing/calculator/) before the event.
+
+Every notebook runs a cleanup cell that deletes only the agents, conversations and other objects that run created. When you
+finish, remove only what you created for the workshop, such as the workshop's Foundry project and its model deployments.
+Delete a resource group only if it was created for the workshop and holds nothing else; a shared resource group can contain
+other teams' workloads.
 
 ## Which region and models should I use?
 

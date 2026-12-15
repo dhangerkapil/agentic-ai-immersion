@@ -74,7 +74,7 @@ advisory [GHSA-764m-3ppc-5m73](https://github.com/advisories/GHSA-764m-3ppc-5m73
 - **Evaluators, rubrics and a decision judge:** [T4-03](/docs/workshop-guide/evaluate-observe-improve/t4-03).
 - **Simulation and trace-to-dataset:** [T4-04](/docs/workshop-guide/evaluate-observe-improve/t4-04).
 - **Scheduled evaluation rules and human feedback:** [T4-05](/docs/workshop-guide/evaluate-observe-improve/t4-05).
-- **Insights and the agent optimizer:** [T4-06](/docs/workshop-guide/evaluate-observe-improve/t4-06) (labelled preview).
+- **Insights and the agent optimizer:** [T4-06](/docs/workshop-guide/evaluate-observe-improve/t4-06) (labelled mixed: some parts are preview).
 - **Red teaming through the evaluations API:** [T4-07](/docs/workshop-guide/evaluate-observe-improve/t4-07).
 
 ### T5 Secure and govern
@@ -87,7 +87,7 @@ advisory [GHSA-764m-3ppc-5m73](https://github.com/advisories/GHSA-764m-3ppc-5m73
 ### T6 Ship and operate
 
 - **Hosted agents deployed from code**, with sessions: [T6-01](/docs/workshop-guide/ship-and-operate/t6-01).
-- **Skills** for hosted agents (labelled preview): [T6-02](/docs/workshop-guide/ship-and-operate/t6-02).
+- **Skills** for hosted agents (labelled mixed: some parts are preview): [T6-02](/docs/workshop-guide/ship-and-operate/t6-02).
 - **AgentOps** with code deploy and an evaluation gate: [T6-04](/docs/workshop-guide/ship-and-operate/t6-04).
 - **FinOps:** token cost and budgets per business line: [T6-05](/docs/workshop-guide/ship-and-operate/t6-05).
 

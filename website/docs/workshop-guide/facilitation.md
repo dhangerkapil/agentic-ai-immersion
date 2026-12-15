@@ -37,6 +37,11 @@ This is the complete runbook for [T1-01 Basics](/docs/workshop-guide/build-agent
 `azure-ai-agents/1-basics.ipynb`. The scenario is a financial services advisor at Contoso Bank that answers general banking
 questions with a disclaimer. Cell numbers below refer to the notebook's sections in order.
 
+The steps below match the notebook as checked on 2026-12-14, which calls `responses.create(...)` with an `agent_reference`.
+The notebook is planned to move to the agent-bound client, `project_client.get_openai_client(agent_name=...)`. If the
+notebook's headings or calls differ from this table, follow the notebook and the runbook on the
+[T1-01 module page](/docs/workshop-guide/build-agents-and-tools/t1-01); the five-column standard stays the same.
+
 | Step | Where to click | Prompt or cell | Behind the scenes | Point at | Say |
 |---|---|---|---|---|---|
 | 1 | Terminal in the dev container | `az login --use-device-code`, then `az account show` | The Azure CLI stores an Entra ID token. The notebook's `AzureCliCredential` reuses it; no keys exist anywhere. | The subscription name and tenant in `az account show` (blur the IDs if you share your screen). | "Everything today signs in with your own identity. That is what your auditors will ask for first." |

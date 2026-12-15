@@ -164,8 +164,19 @@ Add about 25 % for breaks, sign-in problems and discussion. A track session is e
 
 ## Agendas
 
-Pick one of three formats during the scoping call. All times are local and include breaks. Only schedule modules the
-[tracker](/workshop) shows as available; replace a planned module with another available module from the same track.
+Pick one of three formats during the scoping call. All times are local and include breaks. Each day keeps its module time
+under about 6 h 25 min, so the 25 % allowance above fits in an 8-hour day.
+
+The agendas show the full release. Some modules in them are still **planned** (marked † below). Before you fix the agenda,
+check the [tracker](/workshop): for every planned module, use the substitute in this table, or another available module of
+about the same length from the same track.
+
+| Planned module | Use until it is available | Time |
+|---|---|---|
+| † [T0-01](/docs/workshop-guide/foundations/t0-01) Readiness check | Walk through the [prerequisites checklist](#prerequisites-and-permissions-checklist) together, with `az account show` and `az role assignment list --assignee <you>` | 30 min |
+| † [T3-01](/docs/workshop-guide/orchestrate-and-connect/t3-01) Toolboxes | [T3-02](/docs/workshop-guide/orchestrate-and-connect/t3-02) Agent to agent (A2A) | 30 min |
+| † [T5-01](/docs/workshop-guide/secure-and-govern/t5-01) Guardrails and prompt shields | [T4-07](/docs/workshop-guide/evaluate-observe-improve/t4-07) Red-team security testing (T5 has no other available 30-minute module yet) | 30 min |
+| Any other planned module | Drop it and use the time as buffer, or move it to a follow-up session | — |
 
 ### Core (1 day)
 
@@ -175,45 +186,90 @@ For a first look. It covers one module from most tracks and ends with a roadmap.
 |---|---|---|
 | 08:30 | Arrival and sign-in check (`az login`, kernel, `.env`) | — |
 | 09:00 | Kickoff | — |
-| 09:45 | Readiness results and fixes | [T0-01](/docs/workshop-guide/foundations/t0-01) |
+| 09:45 | Readiness results and fixes | † [T0-01](/docs/workshop-guide/foundations/t0-01) |
 | 10:15 | Your first agent | [T1-01](/docs/workshop-guide/build-agents-and-tools/t1-01) |
 | 10:45 | Break | — |
 | 11:00 | Tools tour | [T1-02](/docs/workshop-guide/build-agents-and-tools/t1-02) |
 | 11:30 | MCP tools | [T1-06](/docs/workshop-guide/build-agents-and-tools/t1-06) |
 | 12:10 | Lunch | — |
 | 13:00 | Grounded answers with Foundry IQ | [T2-01](/docs/workshop-guide/knowledge-memory-context/t2-01) |
-| 13:30 | Shared tools with a toolbox | [T3-01](/docs/workshop-guide/orchestrate-and-connect/t3-01) |
+| 13:30 | Shared tools with a toolbox | † [T3-01](/docs/workshop-guide/orchestrate-and-connect/t3-01) |
 | 14:00 | Agent evaluations | [T4-02](/docs/workshop-guide/evaluate-observe-improve/t4-02) |
 | 14:50 | Break | — |
-| 15:00 | Guardrails and prompt shields | [T5-01](/docs/workshop-guide/secure-and-govern/t5-01) |
+| 15:00 | Guardrails and prompt shields | † [T5-01](/docs/workshop-guide/secure-and-govern/t5-01) |
 | 15:30 | Bring your own use case: roadmap | [T8-01](/docs/workshop-guide/bring-your-own-use-case/t8-01) |
 | 16:00 | Closeout and survey | — |
 | 16:30 | End | — |
 
 ### Standard (2 days)
 
-For a team that will build a prototype. Day 1 builds; day 2 makes it trustworthy and ready to ship.
+For a team that will build a prototype. Day 1 builds; day 2 makes it trustworthy and ready to ship. Module time is 5 h 35 min on
+day 1 and 6 h 05 min on day 2, including kickoff, roadmap and closeout.
 
-| Day | Morning | Afternoon |
+**Day 1**
+
+| Time | Session | Module |
 |---|---|---|
-| **Day 1** | Kickoff (45 min); [T0-01](/docs/workshop-guide/foundations/t0-01); [T1-01](/docs/workshop-guide/build-agents-and-tools/t1-01) to [T1-06](/docs/workshop-guide/build-agents-and-tools/t1-06) (about 3 h 10 min) | [T2-01](/docs/workshop-guide/knowledge-memory-context/t2-01), [T2-04](/docs/workshop-guide/knowledge-memory-context/t2-04), [T2-07](/docs/workshop-guide/knowledge-memory-context/t2-07); [T3-01](/docs/workshop-guide/orchestrate-and-connect/t3-01) to [T3-03](/docs/workshop-guide/orchestrate-and-connect/t3-03) |
-| **Day 2** | Recap (15 min); [T4-01](/docs/workshop-guide/evaluate-observe-improve/t4-01), [T4-02](/docs/workshop-guide/evaluate-observe-improve/t4-02), [T4-07](/docs/workshop-guide/evaluate-observe-improve/t4-07); [T5-01](/docs/workshop-guide/secure-and-govern/t5-01), [T5-06](/docs/workshop-guide/secure-and-govern/t5-06) | [T6-01](/docs/workshop-guide/ship-and-operate/t6-01), [T6-04](/docs/workshop-guide/ship-and-operate/t6-04); [T7-01](/docs/workshop-guide/models-and-multimodal/t7-01); [T8-01](/docs/workshop-guide/bring-your-own-use-case/t8-01) roadmap (60 min); closeout (30 min) |
+| 08:30 | Arrival and sign-in check | — |
+| 09:00 | Kickoff | — |
+| 09:45 | Readiness results and fixes | † [T0-01](/docs/workshop-guide/foundations/t0-01) |
+| 10:15 | Your first agent | [T1-01](/docs/workshop-guide/build-agents-and-tools/t1-01) |
+| 10:45 | Break | — |
+| 11:00 | Tools tour; file search | [T1-02](/docs/workshop-guide/build-agents-and-tools/t1-02), [T1-03](/docs/workshop-guide/build-agents-and-tools/t1-03) |
+| 12:00 | Lunch | — |
+| 12:45 | Web search; Azure AI Search | [T1-04](/docs/workshop-guide/build-agents-and-tools/t1-04), [T1-05](/docs/workshop-guide/build-agents-and-tools/t1-05) |
+| 13:45 | MCP tools | [T1-06](/docs/workshop-guide/build-agents-and-tools/t1-06) |
+| 14:25 | Break | — |
+| 14:40 | Grounded answers with Foundry IQ | [T2-01](/docs/workshop-guide/knowledge-memory-context/t2-01) |
+| 15:10 | Agent memory | [T2-04](/docs/workshop-guide/knowledge-memory-context/t2-04) |
+| 15:50 | Catch-up and questions | — |
+| 16:30 | End | — |
 
-**Agent Framework variant.** For a cohort that builds with Agent Framework rather than the Foundry SDK directly, swap T1-02 to
-T1-05 for [T1-10](/docs/workshop-guide/build-agents-and-tools/t1-10), T3-02 and T3-03 for
-[T3-06](/docs/workshop-guide/orchestrate-and-connect/t3-06), and add [T5-09](/docs/workshop-guide/secure-and-govern/t5-09) on day 2.
+**Day 2**
+
+| Time | Session | Module |
+|---|---|---|
+| 09:00 | Recap | — |
+| 09:15 | Shared tools with a toolbox | † [T3-01](/docs/workshop-guide/orchestrate-and-connect/t3-01) |
+| 09:45 | Multi-agent workflows | [T3-03](/docs/workshop-guide/orchestrate-and-connect/t3-03) |
+| 10:15 | Break | — |
+| 10:30 | Telemetry and tracing | [T4-01](/docs/workshop-guide/evaluate-observe-improve/t4-01) |
+| 11:30 | Agent evaluations | [T4-02](/docs/workshop-guide/evaluate-observe-improve/t4-02) |
+| 12:20 | Lunch | — |
+| 13:05 | Guardrails and prompt shields | † [T5-01](/docs/workshop-guide/secure-and-govern/t5-01) |
+| 13:35 | Hosted agents from code | [T6-01](/docs/workshop-guide/ship-and-operate/t6-01) |
+| 14:05 | AgentOps: deploy with an evaluation gate | [T6-04](/docs/workshop-guide/ship-and-operate/t6-04) |
+| 14:35 | Break | — |
+| 14:50 | Bring your own use case: roadmap | [T8-01](/docs/workshop-guide/bring-your-own-use-case/t8-01) |
+| 15:50 | Closeout and survey | — |
+| 16:30 | End | — |
+
+If the room is ahead of time, add one 30-minute module from this list: [T2-07](/docs/workshop-guide/knowledge-memory-context/t2-07) †, [T3-02](/docs/workshop-guide/orchestrate-and-connect/t3-02),
+[T4-07](/docs/workshop-guide/evaluate-observe-improve/t4-07), [T5-06](/docs/workshop-guide/secure-and-govern/t5-06) † or [T7-01](/docs/workshop-guide/models-and-multimodal/t7-01).
+
+**Agent Framework variant.** For a cohort that builds with Agent Framework rather than the Foundry SDK directly: on day 1, run
+[T1-10](/docs/workshop-guide/build-agents-and-tools/t1-10) (120 min) in place of T1-02 to T1-05 (also 120 min). On day 2, run [T3-06](/docs/workshop-guide/orchestrate-and-connect/t3-06) (110 min) in place
+of T3-01 and T3-03, run [T5-09](/docs/workshop-guide/secure-and-govern/t5-09) (110 min) in place of T5-01, T6-01 and T6-04, and drop T4-01 so the day stays at
+about 6 h 15 min of module time. Shift the clock times to match.
 
 ### Deep dive (3 to 4 days)
 
-For a platform team that wants the full Core path and selected electives. Use one track pair per day and keep the last
-afternoon for the roadmap.
+For a platform team that wants every Core module and some electives. The table lists module time per day; each day keeps the
+same 08:30 to 16:30 frame, breaks and lunch as the Standard agenda.
 
-| Day | Content | Notes |
-|---|---|---|
-| **Day 1** | Kickoff; all of T0 Core and T1 Core | T1 Core is the longest block; split it around lunch. |
-| **Day 2** | T2 Core and T3 Core | Add T2 electives (knowledge graphs, Work IQ, Fabric) only if their prerequisites passed the readiness check. |
-| **Day 3** | T4 Core and T5 Core | Bring the risk, compliance and security attendees for this day. |
-| **Day 4** (optional) | T6 Core, T7 Core, chosen electives and demos; T8 roadmap; closeout | Electives need extra tenants, licences or capacity; confirm them at the scoping call. |
+| Day | Core modules (Foundry SDK path) | Module time | Agent Framework path adds | Module time with it |
+|---|---|---|---|---|
+| **Day 1** | Kickoff (45 min); T0-01 †; T1-01 to T1-06; T2-01; T2-04 | 5 h 35 min | T1-10 in place of T1-02 to T1-05 | 5 h 35 min |
+| **Day 2** | T1-11 †; T2-07 †; T3-01 † to T3-04; T4-01; T4-02 | 4 h 50 min | T2-03, T2-11 | 6 h 20 min |
+| **Day 3** | T4-03 † to T4-07; T5-01 †, T5-02 †, T5-06 † | 4 h 00 min | T3-06 | 5 h 50 min |
+| **Day 4** | T6-01, T6-02, T6-04, T6-05 †; T7-01, T7-02 †; T8-01 roadmap (60 min); closeout (30 min) | 4 h 30 min | T5-09 | 6 h 20 min |
+
+On the Foundry SDK path, days 2 to 4 leave 1.5 to 2.5 hours each for electives. Add an elective only if its prerequisites
+passed the readiness check; electives need extra tenants, licences or capacity, so confirm them at the scoping call. Bring
+the risk, compliance and security attendees on day 3.
+
+**3-day version.** Run days 1 and 2, then on day 3 run T4-07, T5-01 †, T5-02 †, T5-06 †, T6-01, T6-04, the roadmap and closeout
+(about 4 h 30 min on the SDK path). Move the rest of T4, T6 and T7 to a follow-up session.
 
 Demo-tier modules are instructor-led only. Run them from the facilitator's environment and do not ask attendees to reproduce
 them.
@@ -235,7 +291,7 @@ Confirm each item at the scoping call and verify it with the readiness check.
 - [ ] Model deployments for a chat model, a smaller and a smallest tier for routing, and an embedding model. The `.env.example`
       names are `gpt-5.4`, `gpt-5.4-mini`, `gpt-5.4-nano` and `text-embedding-3-large`. If a model is not available in your
       region, deploy the closest one and set the names in `.env`.
-- [ ] [Quota](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/quota) for the cohort size in the chosen region.
+- [ ] [Quota](https://learn.microsoft.com/azure/ai-foundry/how-to/quota) for the cohort size in the chosen region.
       Plan for every attendee calling the chat model at the same time.
 - [ ] Azure AI Search, Application Insights and a storage account connected to the project.
 
