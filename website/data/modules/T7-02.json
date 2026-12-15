@@ -42,7 +42,7 @@
   ],
   "lastValidated": "2026-12-15",
   "docPath": "/docs/workshop-guide/models-and-multimodal/t7-02",
-  "statusNote": "GA (Decisions API on gpt-6-luna not offered in East US 2)",
+  "statusNote": "GA (optional Azure OpenAI Decisions API skipped: its only model is below the GPT 6.1 floor)",
   "tierNote": "",
   "changeType": "New"
 }

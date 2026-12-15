@@ -13,7 +13,7 @@ More T2 modules (Foundry IQ knowledge graphs, Work IQ, Fabric data agent, Azure 
 ## Before you start
 
 1. Run the readiness check (module T0-01) and fix the checks this track needs.
-2. Fill the repo-root `.env` from `.env.example`. `4-content-understanding` reads `FOUNDRY_PROJECT_ENDPOINT`, `AZURE_TENANT_ID` (or `TENANT_ID`) and `MODEL_DEPLOYMENT_NAME_MINI` (falls back to `AZURE_AI_MODEL_DEPLOYMENT_NAME`).
+2. Fill the repo-root `.env` from `.env.example`. `4-content-understanding` reads `FOUNDRY_PROJECT_ENDPOINT`, `AZURE_TENANT_ID` (or `TENANT_ID`) and `AZURE_AI_LIGHT_MODEL_DEPLOYMENT_NAME` (falls back to `AZURE_AI_MODEL_DEPLOYMENT_NAME`).
 3. Select the `agentic-ai-immersion` Jupyter kernel.
 
 ## Services and deployments

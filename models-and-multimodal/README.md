@@ -16,7 +16,7 @@ More T7 modules (Foundry Local; open models on managed compute as a presenter De
 ## Before you start
 
 1. Run the readiness check (module T0-01) and fix the checks this track needs.
-2. Fill the repo-root `.env` from `.env.example`. This track reads `FOUNDRY_PROJECT_ENDPOINT`, `AZURE_TENANT_ID` (or `TENANT_ID`), `AZURE_AI_MODEL_DEPLOYMENT_NAME`, `MODEL_DEPLOYMENT_NAME_MINI`, and the variables under `# --- new in Ignite 2026 upgrade ---`.
+2. Fill the repo-root `.env` from `.env.example`. This track reads `FOUNDRY_PROJECT_ENDPOINT`, `AZURE_TENANT_ID` (or `TENANT_ID`), `AZURE_AI_MODEL_DEPLOYMENT_NAME`, `AZURE_AI_LIGHT_MODEL_DEPLOYMENT_NAME`, `AZURE_AI_AGENTIC_MODEL_DEPLOYMENT_NAME`, `CLAUDE_MODEL_DEPLOYMENT_NAME`, and the variables under `# --- new in Ignite 2026 upgrade ---`.
 3. Select the `agentic-ai-immersion` Jupyter kernel.
 
 ## Model deployments
@@ -24,12 +24,12 @@ More T7 modules (Foundry Local; open models on managed compute as a presenter De
 | Notebook | Deployment | Notes |
 |---|---|---|
 | 1-decision-models | `Microsoft-Decision-1.1` | Required. Called at `POST {resource}/providers/microsoft/v1/systemone`. |
-| 1-decision-models | `gpt-6-luna` | Optional, for the Decisions API. Not offered in East US 2; the notebook prints SKIP there. |
-| 1-decision-models | your mini chat model | The generative comparison. |
-| 2-model-bake-off | your chat deployments (`AZURE_AI_MODEL_DEPLOYMENT_NAME`, `MODEL_DEPLOYMENT_NAME_MINI`, `MODEL_DEPLOYMENT_NAME_NANO`) | The candidates. |
-| 2-model-bake-off | optional partner model (`BAKEOFF_PARTNER_DEPLOYMENT`, for example `claude-sonnet-5-5`) | Anthropic Messages API on the same resource; needs an eligible subscription. |
+| 1-decision-models | none by default (`DECISIONS_API_DEPLOYMENT_NAME`) | Optional Decisions API. Learn lists only `gpt-6-luna`, below the workshop's GPT 6.1 floor, so the workshop doesn't deploy it and the notebook prints SKIP. |
+| 1-decision-models | your light chat model (`AZURE_AI_LIGHT_MODEL_DEPLOYMENT_NAME`, else `AZURE_AI_MODEL_DEPLOYMENT_NAME`) | The generative comparison. |
+| 2-model-bake-off | your chat deployments (`AZURE_AI_MODEL_DEPLOYMENT_NAME` = `gpt-6.2-sol`, `AZURE_AI_LIGHT_MODEL_DEPLOYMENT_NAME`, `AZURE_AI_AGENTIC_MODEL_DEPLOYMENT_NAME` = `gpt-6.2-astra`) | The candidates. |
+| 2-model-bake-off | optional partner model (`CLAUDE_MODEL_DEPLOYMENT_NAME` = `claude-sonnet-5-5`, or `BAKEOFF_PARTNER_DEPLOYMENT`) | Anthropic Messages API on the same resource; needs an eligible subscription. |
 | 2-model-bake-off | `Microsoft-Decision-1.1` | The judge. |
-| 3-fine-tuning-rft | your mini chat model | The baseline. Training needs an RFT-capable model (for example `o4-mini`) in a supported region. |
+| 3-fine-tuning-rft | your light chat model (`AZURE_AI_LIGHT_MODEL_DEPLOYMENT_NAME`, else `AZURE_AI_MODEL_DEPLOYMENT_NAME`) | The baseline. Training needs `RFT_BASE_MODEL` (no default): a GA RFT base from Learn's supported models table, in a supported region. On 2026-12-15 no GPT 6.1 or later model supports RFT; the GA OpenAI base listed is `o4-mini`. |
 | 4-voice-and-speech | managed `gpt-realtime` (no deployment of your own; override with `FOUNDRY_VOICE_AGENT_MODEL`) | The voice agent model. |
 
 ## References
