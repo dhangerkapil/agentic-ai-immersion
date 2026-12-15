@@ -4,7 +4,8 @@ The toolbox definition lives in source control and is deployed through CI
 (.github/workflows/build-deploy.yml). Because the toolbox endpoint is stable, the
 agent picks up tool changes without redeployment.
 
-Requires the preview Toolboxes feature (azure-ai-projects >= 2.2.0, allow_preview=True).
+Uses the GA `project_client.toolboxes` operations and toolbox tool models in
+azure-ai-projects 2.12 (no `allow_preview` needed).
 Run via CI or locally:  python src/tools/toolbox_config.py
 
 Learn more: https://learn.microsoft.com/azure/foundry/agents/how-to/tools/toolbox
@@ -12,29 +13,34 @@ Learn more: https://learn.microsoft.com/azure/foundry/agents/how-to/tools/toolbo
 import os
 
 from azure.ai.projects import AIProjectClient
-from azure.ai.projects.models import CodeInterpreterTool, WebSearchTool
+from azure.ai.projects.models import CodeInterpreterToolboxTool, ToolboxTool, WebSearchToolboxTool
 from azure.identity import DefaultAzureCredential
 from dotenv import load_dotenv
 
 load_dotenv()
 
 TOOLBOX_NAME = os.environ.get("TOOLBOX_NAME", "benefits-concierge-tools")
+TOOLBOX_DESCRIPTION = "Tools for the employee benefits concierge: web search + code interpreter."
+
+
+def toolbox_tools() -> list[ToolboxTool]:
+    """The versioned tool set. Each tool needs a unique name when more than one is present."""
+    return [
+        WebSearchToolboxTool(name="web_search"),
+        CodeInterpreterToolboxTool(name="code_interpreter"),
+    ]
 
 
 def main() -> None:
     endpoint = os.environ["FOUNDRY_PROJECT_ENDPOINT"]
-    with AIProjectClient(endpoint=endpoint, credential=DefaultAzureCredential(), allow_preview=True) as client:
-        # Each tool needs a unique 'name' identifier when more than one is present.
-        version = client.beta.toolboxes.create_version(
+    with AIProjectClient(endpoint=endpoint, credential=DefaultAzureCredential()) as client:
+        version = client.toolboxes.create_version(
             TOOLBOX_NAME,
-            description="Tools for the employee benefits concierge: web search + code interpreter.",
-            tools=[
-                WebSearchTool(name="web_search"),
-                CodeInterpreterTool(name="code_interpreter"),
-            ],
+            description=TOOLBOX_DESCRIPTION,
+            tools=toolbox_tools(),
         )
         print(f"Created toolbox '{TOOLBOX_NAME}' version: {version.version}")
-        client.beta.toolboxes.update(TOOLBOX_NAME, default_version=version.version)
+        client.toolboxes.update(TOOLBOX_NAME, default_version=version.version)
         print(f"Default version of '{TOOLBOX_NAME}' is now: {version.version}")
 
 

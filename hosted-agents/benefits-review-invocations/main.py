@@ -18,10 +18,6 @@ from __future__ import annotations
 
 import logging
 import os
-import warnings
-
-# Silence the SDK ExperimentalWarning emitted at import time (preview features).
-warnings.simplefilter("ignore")
 
 from agent_framework import Agent
 from agent_framework.foundry import FoundryChatClient

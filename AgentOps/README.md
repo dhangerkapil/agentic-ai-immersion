@@ -26,18 +26,23 @@ AgentOps/
 │   └── tools/       toolbox_config.py              (versioned Foundry Toolbox, "toolbox-as-code")
 ├── tests/           unit / integration / smoke
 ├── infra/           main.bicep + environments/{dev,test,prod}.parameters.json
-├── scripts/         validate_agent.py + smoke_test.py
+├── scripts/         validate_agent.py + deploy_agent.py (code deploy / rollback) + smoke_test.py
 ├── .github/         workflows/{validate,build-deploy,rollback}.yml + CODEOWNERS
-├── Dockerfile
+├── Dockerfile       (optional: local container run; CI uses code deploy)
 └── docs/architecture.md
 ```
 
 ## Pipeline (commit → production)
 
 1. **validate.yml** (on PR) — validate config + prompts, run unit tests.
-2. **build-deploy.yml** (on merge) — build the image **once**, push to ACR, deploy to **dev**, smoke-test.
-3. Promotion to **test** then **prod** reuses the *same image tag* behind GitHub **Environment approval gates** (reference job in `build-deploy.yml`).
-4. **rollback.yml** (manual) — redeploy a previous known-good image tag.
+2. **build-deploy.yml** (on merge) — publish the versioned toolbox, **code-deploy** the agent to **dev** with
+   `scripts/deploy_agent.py deploy` (`agents.create_version_from_code(...)` with a `HostedAgentDefinition`:
+   runtime `python_3_13`, remote build, protocol `responses` **2.0.0**), route 100% of traffic to the new
+   version with `agents.update_details(...)`, then smoke-test. No image and no container registry.
+3. Promotion to **test** then **prod** runs the same steps against each environment's project behind GitHub
+   **Environment approval gates** (reference job in `build-deploy.yml`).
+4. **rollback.yml** (manual) — `scripts/deploy_agent.py rollback --version <n>` routes all traffic back to an
+   existing known-good version (`update_details`). Versions are never deleted, so nothing is rebuilt.
 
 > **Activating the workflows:** they live here for self-containment. GitHub Actions only runs
 > workflows from the **repository root** `.github/workflows/`. To run this pipeline, either use
@@ -78,7 +83,10 @@ cp AgentOps/.github/workflows/*.yml .github/workflows/
 | Kind | Name | Purpose |
 |------|------|---------|
 | Secret | `AZURE_CLIENT_ID` / `AZURE_TENANT_ID` / `AZURE_SUBSCRIPTION_ID` | OIDC federated login (no stored passwords) |
-| Variable | `FOUNDRY_PROJECT_DEV` (+ `_TEST` / `_PROD`) | Target Foundry project per environment |
+| Variable | `FOUNDRY_PROJECT_ENDPOINT` (set per GitHub Environment: dev / test / prod) | Target Foundry project endpoint |
+| Variable | `AZURE_AI_MODEL_DEPLOYMENT_NAME`, `TOOLBOX_NAME` (optional) | Model deployment and versioned toolbox name |
+
+The deploying identity needs the **Azure AI User** role on the project.
 
 The agent uses **managed identity / Entra** at runtime (no API keys). Secrets, if any, come from
 **Azure Key Vault**.
@@ -93,5 +101,5 @@ The agent uses **managed identity / Entra** at runtime (no API keys). Secrets, i
 
 ## 📚 Learn more
 - [OIDC from GitHub to Azure](https://learn.microsoft.com/azure/developer/github/connect-from-azure-openid-connect)
-- [Azure Container Registry](https://learn.microsoft.com/azure/container-registry/)
+- [Deploy a hosted agent from code](https://learn.microsoft.com/azure/foundry/agents/how-to/deploy-hosted-agent)
 - [OpenGitOps principles](https://opengitops.dev/)

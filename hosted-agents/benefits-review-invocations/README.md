@@ -22,13 +22,13 @@ Run the full host server with `pip install -r requirements.txt && python main.py
 ## Deploy to Azure
 
 Follow the shared [Microsoft Foundry source-code deployment prerequisites](../README.md#deploy-to-microsoft-foundry-azure), then run the following from the repository root. This deploys the
-checked-in name `benefits-review-invocations` with Python 3.14 remote build and Invocations 1.0.0.
+checked-in name `benefits-review-invocations` with Python 3.13 remote build and Invocations 2.0.0.
 
 ```powershell
 Push-Location hosted-agents/benefits-review-invocations
 
 # First deployment in this directory only. Skip init when the azd environment is already configured.
-azd ai agent init --no-prompt --project-id $ProjectResourceId --agent-name benefits-review-invocations --model-deployment gpt-5.4-mini --protocol invocations --deploy-mode code --runtime python_3_14 --entry-point main.py --dep-resolution remote_build
+azd ai agent init --no-prompt --project-id $ProjectResourceId --agent-name benefits-review-invocations --model-deployment gpt-5.4-mini --protocol invocations --deploy-mode code --runtime python_3_13 --entry-point main.py --dep-resolution remote_build
 azd up
 
 Pop-Location
@@ -40,7 +40,7 @@ change creates a new version, so select the latest active version in the portal.
 
 ## Test the Azure deployment
 
-This is the **Invocations** protocol: send one structured benefits program, get one Markdown review back. The payload must be **JSON with a `message` field** (a plain string returns HTTP 500 — the server calls `request.json()`).
+This is the **Invocations** protocol: send one structured benefits program, get one Markdown review back. The payload must be **JSON with a `message` field** (a plain string returns HTTP 500 — the server calls `request.json()`). The reply is JSON `{"response": "..."}`. The next `azure-ai-agentserver-invocations` release changes the request body to `{"messages": [...]}`; this sample pins the current release, so keep `{"message": ...}` until you bump that pin.
 
 ```powershell
 $Endpoint = $env:FOUNDRY_PROJECT_ENDPOINT.TrimEnd("/")

@@ -25,18 +25,13 @@ from __future__ import annotations
 
 import logging
 import os
-import warnings
 from pathlib import Path
 from typing import Final
 
-# Silence the SDK ExperimentalWarning emitted at import time (preview features).
-warnings.simplefilter("ignore")
-
-import httpx
-from agent_framework import Agent, MCPStreamableHTTPTool
+from agent_framework import Agent
 from agent_framework.foundry import FoundryChatClient
-from agent_framework_foundry_hosting import ResponsesHostServer
-from azure.identity import DefaultAzureCredential, get_bearer_token_provider
+from agent_framework_foundry_hosting import FoundryToolbox, ResponsesHostServer
+from azure.identity import DefaultAzureCredential
 from dotenv import load_dotenv
 
 load_dotenv()
@@ -101,23 +96,6 @@ def _project_endpoint() -> str:
     return os.environ["FOUNDRY_PROJECT_ENDPOINT"]
 
 
-def _toolbox_endpoint(toolbox_name: str) -> str:
-    """Resolve the Foundry Toolbox MCP endpoint URL from the project endpoint."""
-    project_endpoint = _project_endpoint().rstrip("/")
-    return f"{project_endpoint}/toolboxes/{toolbox_name}/mcp?api-version=v1"
-
-
-class _ToolboxAuth(httpx.Auth):
-    """Inject a fresh Entra bearer token on every Toolbox MCP request."""
-
-    def __init__(self, token_provider) -> None:
-        self._get_token = token_provider
-
-    def auth_flow(self, request):
-        request.headers["Authorization"] = f"Bearer {self._get_token()}"
-        yield request
-
-
 def main() -> None:
     """Embed skills, connect the toolbox, and start the Responses host server."""
     project_endpoint = _project_endpoint()
@@ -137,21 +115,9 @@ def main() -> None:
     toolbox_name = _resolved_env("TOOLBOX_NAME")
     tools = None
     if toolbox_name:
-        token_provider = get_bearer_token_provider(credential, "https://ai.azure.com/.default")
-        http_client = httpx.AsyncClient(
-            auth=_ToolboxAuth(token_provider),
-            headers={"Foundry-Features": "Toolboxes=V1Preview"},
-            timeout=120.0,
-        )
-        toolbox = MCPStreamableHTTPTool(
-            name=toolbox_name,
-            url=_toolbox_endpoint(toolbox_name),
-            http_client=http_client,
-            load_prompts=False,
-        )
-        # Foundry Toolbox does not implement MCP ping; the default probe terminates the session.
-        toolbox._ping_available = False
-        tools = [toolbox]
+        # FoundryToolbox resolves the MCP endpoint from FOUNDRY_PROJECT_ENDPOINT + TOOLBOX_NAME
+        # (or TOOLBOX_ENDPOINT), adds the Entra token and the Toolboxes preview header.
+        tools = [FoundryToolbox(credential)]
         logger.info("Connected Toolbox '%s'.", toolbox_name)
     else:
         logger.info("Running without a Toolbox (TOOLBOX_NAME unset).")

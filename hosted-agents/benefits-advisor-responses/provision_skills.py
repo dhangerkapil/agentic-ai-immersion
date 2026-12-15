@@ -1,9 +1,9 @@
-"""Register the bundled SKILL.md skills with the Foundry project (beta.skills).
+"""Register the bundled SKILL.md skills with the Foundry project (project_client.skills).
 
 The agent embeds skill content locally at startup (see main.py), so this script is
 optional. Run it when you want the skills managed as first-class Foundry resources
-(visible in the portal, reusable across agents). Requires the preview Skills feature
-(azure-ai-projects >= 2.2.0, allow_preview=True) and `az login`.
+(visible in the portal, reusable across agents). Uses the GA `.skills` operations in
+azure-ai-projects 2.12 (no `allow_preview` needed) and `az login`.
 
 Run:  python hosted-agents/benefits-advisor-responses/provision_skills.py
 
@@ -12,10 +12,7 @@ Learn more: https://learn.microsoft.com/azure/ai-foundry/agents/concepts/skills
 from __future__ import annotations
 
 import os
-import warnings
 from pathlib import Path
-
-warnings.simplefilter("ignore")
 
 from azure.ai.projects import AIProjectClient
 from azure.ai.projects.models import SkillInlineContent
@@ -46,10 +43,10 @@ def _parse_skill(skill_md: Path) -> tuple[str, str, str]:
 
 def main() -> None:
     endpoint = os.environ["FOUNDRY_PROJECT_ENDPOINT"]
-    with AIProjectClient(endpoint=endpoint, credential=DefaultAzureCredential(), allow_preview=True) as client:
+    with AIProjectClient(endpoint=endpoint, credential=DefaultAzureCredential()) as client:
         for skill_md in sorted(SKILLS_DIR.glob("*/SKILL.md")):
             name, description, instructions = _parse_skill(skill_md)
-            version = client.beta.skills.create(
+            version = client.skills.create(
                 name,
                 inline_content=SkillInlineContent(description=description, instructions=instructions),
                 default=True,

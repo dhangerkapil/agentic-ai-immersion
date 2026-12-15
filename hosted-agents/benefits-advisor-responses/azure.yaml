@@ -24,7 +24,7 @@ services:
                     capacity: 100
                     name: GlobalStandard
             toolboxes:
-                - name: agent-tools
+                - name: benefits-advisor-tools
                   tools:
                     - name: web_search
                       type: web_search
