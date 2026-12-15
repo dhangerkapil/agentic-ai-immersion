@@ -1,0 +1,319 @@
+---
+title: Delivery guide
+sidebar_label: Delivery guide
+sidebar_position: 2
+slug: /workshop-guide/delivery-guide
+description: How to scope, prepare, run and close an Agentic AI Immersion workshop for a financial services cohort, with roles, the engagement model, time estimates and agendas.
+---
+
+import Link from '@docusaurus/Link';
+import {tracks, modules, formatMinutes} from '@site/src/lib/catalog';
+
+export const TIER_IDS = ['core', 'elective', 'demo'];
+
+export const sumMinutes = (list) => list.reduce((total, m) => total + (m.timeMinutes || 0), 0);
+
+export const TrackTimeTable = () => {
+  const rows = tracks.map((t) => {
+    const trackModules = modules.filter((m) => m.track === t.id);
+    const byTier = Object.fromEntries(
+      TIER_IDS.map((tier) => [tier, trackModules.filter((m) => m.tier === tier)]),
+    );
+    return {
+      track: t,
+      count: trackModules.length,
+      available: trackModules.filter((m) => m.availability === 'available').length,
+      byTier,
+      total: sumMinutes(trackModules),
+    };
+  });
+  const totalOf = (pick) => rows.reduce((sum, r) => sum + pick(r), 0);
+  return (
+    <table className="aai-table">
+      <thead>
+        <tr>
+          <th scope="col">Track</th>
+          <th scope="col">Modules (available)</th>
+          <th scope="col">Core</th>
+          <th scope="col">Electives</th>
+          <th scope="col">Demos</th>
+          <th scope="col">All modules</th>
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map((r) => (
+          <tr key={r.track.id}>
+            <th scope="row">
+              <Link to={r.track.docPath}>{`${r.track.id} · ${r.track.name}`}</Link>
+            </th>
+            <td>{`${r.count} (${r.available})`}</td>
+            {TIER_IDS.map((tier) => (
+              <td key={tier}>
+                {r.byTier[tier].length
+                  ? `${formatMinutes(sumMinutes(r.byTier[tier]))} · ${r.byTier[tier].length}`
+                  : '—'}
+              </td>
+            ))}
+            <td>{formatMinutes(r.total)}</td>
+          </tr>
+        ))}
+      </tbody>
+      <tfoot>
+        <tr>
+          <th scope="row">All tracks</th>
+          <td>{`${totalOf((r) => r.count)} (${totalOf((r) => r.available)})`}</td>
+          {TIER_IDS.map((tier) => (
+            <td key={tier}>{formatMinutes(totalOf((r) => sumMinutes(r.byTier[tier])))}</td>
+          ))}
+          <td>{formatMinutes(totalOf((r) => r.total))}</td>
+        </tr>
+      </tfoot>
+    </table>
+  );
+};
+
+# Delivery guide
+
+This guide is for the people who deliver the workshop. It follows the order of a real delivery: scope it, prepare the
+environment and the people, run the tracks, and close with a roadmap the attendees own.
+
+The structure is adapted from the public
+[Zero Trust Workshop delivery guide](https://microsoft.github.io/zerotrustassessment/docs/workshop-guidance/delivery-guide)
+(MIT). That guide has an engagement model and time estimates but no roles, agendas or facilitation detail, because its sessions
+are discussions. This workshop is hands-on, so this guide adds those parts.
+
+## Overview
+
+Attendees build, evaluate, secure and ship AI agents on [Microsoft Foundry](https://learn.microsoft.com/azure/ai-foundry/)
+with the [azure-ai-projects SDK](https://pypi.org/project/azure-ai-projects/) and
+[Microsoft Agent Framework](https://learn.microsoft.com/agent-framework/overview/agent-framework-overview). The workshop has two
+parts:
+
+1. **A readiness check** that runs before the event. It tests the Python environment, the `.env` settings, the Foundry
+   endpoint, model deployments, role assignments and the supporting Azure resources, and maps each check to the modules that
+   need it. See [T0-01 Readiness check](/docs/workshop-guide/foundations/t0-01).
+2. **Hands-on tracks** (T0 to T8). Each module is a notebook or a small project with steps, a validation cell and cleanup.
+   The last track turns what the cohort learned into a **First / Then / Next** roadmap for their own use case.
+
+## Purpose
+
+Use this guide to plan the format, assign roles, confirm prerequisites and run each session. Module pages hold the detail for
+each step, including a facilitator runbook. The [facilitation guide](/docs/workshop-guide/facilitation) explains the runbook
+standard with a worked example.
+
+## Ideal cohort
+
+The workshop fits a financial services team that:
+
+- has a concrete agent use case in banking, payments, lending, insurance, capital markets or wealth, and an owner for it;
+- has, or can get, an Azure subscription where it may create a Foundry project, model deployments and role assignments;
+- can bring developers who write Python, plus at least one person from risk, compliance or security for tracks T4 and T5;
+- wants to leave with a working prototype path and a backlog, not only a demo.
+
+Every module uses fictional companies (Contoso Bank, Woodgrove Bank, Fabrikam Insurance, Caldova Financial) and synthetic
+data. Attendees never need customer data, and they should not bring any.
+
+## Roles
+
+| Role | Who | Responsibilities |
+|---|---|---|
+| **Delivery lead** | The person accountable for the event | Runs the scoping call, picks the format and tracks, owns the agenda, opens and closes each day, and owns the closeout report. |
+| **Facilitator** | One per room or virtual session | Presents each module with its runbook, keeps time, runs the discussion prompts, and decides when to skip a step. |
+| **Proctor** | One per 8 to 10 attendees | Helps attendees with sign-in, kernels, `.env` values and errors; watches the tracker for **Blocked** modules. |
+| **Track SME** | One per track that goes deep (often T4, T5 or T6) | Answers product questions, explains preview limits, and checks that statements about GA or preview status are current. |
+| **Scribe** | One per session | Records decisions, open questions, blockers and roadmap items with owners. Feeds the closeout report. |
+| **Executive sponsor** | Customer leader who owns the outcome | Attends the kickoff and the roadmap session, confirms priorities and owners, and removes blockers after the event. |
+| **Attendees** | Developers, architects, data engineers, risk and compliance, security, platform and operations | Run the modules, record status and notes in the tracker, and contribute roadmap items. |
+
+One person can hold several roles in a small cohort. Keep the facilitator and proctor separate when there are more than ten
+attendees, so the session does not stall on one person's error.
+
+**Attendee roles by track.** Use this table to decide who must attend which session.
+
+| Track | Must attend | Should attend |
+|---|---|---|
+| T0 Foundations | Platform or cloud engineer, AI developer | Security admin |
+| T1 Build agents and tools | AI developers, solution architect | Business product owner |
+| T2 Knowledge, memory and context | AI developers, data engineer | Data governance or privacy officer |
+| T3 Orchestrate and connect | Solution architect, AI developers | Integration or API owner |
+| T4 Evaluate, observe and improve | AI developers, model risk or validation lead | QA lead, SRE |
+| T5 Secure and govern | Security architect, identity admin, compliance officer | CISO or delegate |
+| T6 Ship and operate | Platform engineer, DevOps, SRE | FinOps owner |
+| T7 Models and multimodal | AI developers, solution architect | Model risk lead |
+| T8 Bring your own use case | Everyone, plus the executive sponsor | — |
+
+## Engagement model
+
+| Phase | Objectives | Activities | Duration | Success criteria | Outputs |
+|---|---|---|---|---|---|
+| **Scoping call** | Agree why, who and when | Walk through the [Plan](/plan); confirm the use case and owner; pick the format and tracks; confirm the subscription, region and who can assign roles; agree how to share files. | 30 min | Format, dates, tracks and attendee list agreed; a named owner for the environment. | Scoping notes; draft agenda. |
+| **Readiness pre-work** | Remove environment problems before day one | The customer's platform owner runs the readiness check and fixes failures; results are shared with the delivery lead **one to two weeks before** the event. | 1 to 4 h, spread over the weeks before | Every check that a chosen Core module needs passes, or has an agreed workaround. | Readiness report (with identifiers masked); updated agenda. |
+| **Kickoff** | Align on goals and ways of working | Sponsor states the goal; delivery lead explains the agenda, the tracker and the rules (synthetic data only, Entra sign-in only); quick sign-in check. | 45 to 60 min | Every attendee signed in, with the tracker open. | Attendee list; confirmed goals. |
+| **Track sessions** | Build and understand each capability | For each module: why it matters, run the notebook, validate, discuss with the facilitator notes, clean up. | 2 to 3 h per track (see the time estimates) | Modules marked **Done** or **Skipped** with a reason; blockers recorded. | Tracker progress; notes; scribe log. |
+| **BYOUC roadmap** | Turn learning into a plan | Attendees write First / Then / Next items with owners in [T8-01](/docs/workshop-guide/bring-your-own-use-case/t8-01) and the tracker notes; sponsor confirms priorities. | 60 min | Every roadmap item has an owner and a next step. | Exported progress JSON; printed [report](/report). |
+| **Closeout and survey** | Confirm outcomes and follow-ups | Review the report, open blockers and owners; run the feedback survey; agree the follow-up date. | 15 to 30 min | Survey completed; follow-ups dated. | Closeout report; survey results. |
+
+## Time estimates per track
+
+These numbers come from the module catalog, so they update when a module changes. Each cell shows the time and the number of
+modules. Planned modules are listed but not yet runnable; check the tracker before you fix an agenda.
+
+<TrackTimeTable />
+
+Add about 25 % for breaks, sign-in problems and discussion. A track session is easier to run when it stays under three hours.
+
+## Agendas
+
+Pick one of three formats during the scoping call. All times are local and include breaks. Only schedule modules the
+[tracker](/workshop) shows as available; replace a planned module with another available module from the same track.
+
+### Core (1 day)
+
+For a first look. It covers one module from most tracks and ends with a roadmap.
+
+| Time | Session | Module |
+|---|---|---|
+| 08:30 | Arrival and sign-in check (`az login`, kernel, `.env`) | — |
+| 09:00 | Kickoff | — |
+| 09:45 | Readiness results and fixes | [T0-01](/docs/workshop-guide/foundations/t0-01) |
+| 10:15 | Your first agent | [T1-01](/docs/workshop-guide/build-agents-and-tools/t1-01) |
+| 10:45 | Break | — |
+| 11:00 | Tools tour | [T1-02](/docs/workshop-guide/build-agents-and-tools/t1-02) |
+| 11:30 | MCP tools | [T1-06](/docs/workshop-guide/build-agents-and-tools/t1-06) |
+| 12:10 | Lunch | — |
+| 13:00 | Grounded answers with Foundry IQ | [T2-01](/docs/workshop-guide/knowledge-memory-context/t2-01) |
+| 13:30 | Shared tools with a toolbox | [T3-01](/docs/workshop-guide/orchestrate-and-connect/t3-01) |
+| 14:00 | Agent evaluations | [T4-02](/docs/workshop-guide/evaluate-observe-improve/t4-02) |
+| 14:50 | Break | — |
+| 15:00 | Guardrails and prompt shields | [T5-01](/docs/workshop-guide/secure-and-govern/t5-01) |
+| 15:30 | Bring your own use case: roadmap | [T8-01](/docs/workshop-guide/bring-your-own-use-case/t8-01) |
+| 16:00 | Closeout and survey | — |
+| 16:30 | End | — |
+
+### Standard (2 days)
+
+For a team that will build a prototype. Day 1 builds; day 2 makes it trustworthy and ready to ship.
+
+| Day | Morning | Afternoon |
+|---|---|---|
+| **Day 1** | Kickoff (45 min); [T0-01](/docs/workshop-guide/foundations/t0-01); [T1-01](/docs/workshop-guide/build-agents-and-tools/t1-01) to [T1-06](/docs/workshop-guide/build-agents-and-tools/t1-06) (about 3 h 10 min) | [T2-01](/docs/workshop-guide/knowledge-memory-context/t2-01), [T2-04](/docs/workshop-guide/knowledge-memory-context/t2-04), [T2-07](/docs/workshop-guide/knowledge-memory-context/t2-07); [T3-01](/docs/workshop-guide/orchestrate-and-connect/t3-01) to [T3-03](/docs/workshop-guide/orchestrate-and-connect/t3-03) |
+| **Day 2** | Recap (15 min); [T4-01](/docs/workshop-guide/evaluate-observe-improve/t4-01), [T4-02](/docs/workshop-guide/evaluate-observe-improve/t4-02), [T4-07](/docs/workshop-guide/evaluate-observe-improve/t4-07); [T5-01](/docs/workshop-guide/secure-and-govern/t5-01), [T5-06](/docs/workshop-guide/secure-and-govern/t5-06) | [T6-01](/docs/workshop-guide/ship-and-operate/t6-01), [T6-04](/docs/workshop-guide/ship-and-operate/t6-04); [T7-01](/docs/workshop-guide/models-and-multimodal/t7-01); [T8-01](/docs/workshop-guide/bring-your-own-use-case/t8-01) roadmap (60 min); closeout (30 min) |
+
+**Agent Framework variant.** For a cohort that builds with Agent Framework rather than the Foundry SDK directly, swap T1-02 to
+T1-05 for [T1-10](/docs/workshop-guide/build-agents-and-tools/t1-10), T3-02 and T3-03 for
+[T3-06](/docs/workshop-guide/orchestrate-and-connect/t3-06), and add [T5-09](/docs/workshop-guide/secure-and-govern/t5-09) on day 2.
+
+### Deep dive (3 to 4 days)
+
+For a platform team that wants the full Core path and selected electives. Use one track pair per day and keep the last
+afternoon for the roadmap.
+
+| Day | Content | Notes |
+|---|---|---|
+| **Day 1** | Kickoff; all of T0 Core and T1 Core | T1 Core is the longest block; split it around lunch. |
+| **Day 2** | T2 Core and T3 Core | Add T2 electives (knowledge graphs, Work IQ, Fabric) only if their prerequisites passed the readiness check. |
+| **Day 3** | T4 Core and T5 Core | Bring the risk, compliance and security attendees for this day. |
+| **Day 4** (optional) | T6 Core, T7 Core, chosen electives and demos; T8 roadmap; closeout | Electives need extra tenants, licences or capacity; confirm them at the scoping call. |
+
+Demo-tier modules are instructor-led only. Run them from the facilitator's environment and do not ask attendees to reproduce
+them.
+
+## Prerequisites and permissions checklist
+
+Confirm each item at the scoping call and verify it with the readiness check.
+
+**Environment**
+
+- [ ] Python and the dev container or a local `.venv` built from the repo's pinned `requirements.txt`.
+- [ ] Azure CLI signed in with `az login`. The workshop uses Microsoft Entra ID only; it never creates or uses API keys.
+- [ ] A repo-root `.env` copied from `.env.example` and filled in. Never commit it.
+
+**Azure resources**
+
+- [ ] A [Foundry project](https://learn.microsoft.com/azure/ai-foundry/how-to/create-projects) dedicated to the workshop, so
+      attendee agents and evaluations stay apart from other workloads.
+- [ ] Model deployments for a chat model, a smaller and a smallest tier for routing, and an embedding model. The `.env.example`
+      names are `gpt-5.4`, `gpt-5.4-mini`, `gpt-5.4-nano` and `text-embedding-3-large`. If a model is not available in your
+      region, deploy the closest one and set the names in `.env`.
+- [ ] [Quota](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/quota) for the cohort size in the chosen region.
+      Plan for every attendee calling the chat model at the same time.
+- [ ] Azure AI Search, Application Insights and a storage account connected to the project.
+
+**Role assignments** (run `scripts/setup-permissions.ps1`, which assigns them idempotently and prints the undo for each)
+
+- [ ] Each attendee: **Foundry User** (role ID `53ca6127-db72-4b80-b1b0-d745d6d5456d`, formerly Azure AI User) on the Foundry account, **Cognitive Services OpenAI User**, **Storage Blob Data
+      Contributor** on the project storage, and **Search Index Data Contributor** and **Search Index Data Reader** on the
+      search service.
+- [ ] The project and search managed identities: the roles the script assigns for indexing and evaluation.
+- [ ] For hosted agents (T6): **Foundry Project Manager** to deploy, and **Foundry Agent Consumer** or **Foundry User** to
+      invoke, at project scope. See [Foundry RBAC](https://learn.microsoft.com/azure/ai-foundry/concepts/rbac-foundry).
+- [ ] Allow 5 to 15 minutes for new role assignments to take effect before the session.
+
+**Electives** (only for the modules you schedule)
+
+- [ ] Microsoft 365 admin consent and licences for Work IQ and Teams or Microsoft 365 publishing (T2-05, T6-03, T6-11).
+- [ ] Fabric capacity for Fabric data agents (T2-06).
+- [ ] API Management for the AI gateway (T5-04); Entra roles for agent identity (T5-03).
+- [ ] A Playwright workspace for browser automation (T1-07); partner-model eligibility for the model bake-off (T7-03).
+
+## Materials
+
+| Material | Where |
+|---|---|
+| Hub, plan, tracker and report | This site: [home](/), [Plan](/plan), [tracker](/workshop), [report](/report) |
+| Module pages with runbooks | The track sections of this guide |
+| Notebooks and projects | The [GitHub repository](https://github.com/dhangerkapil/agentic-ai-immersion) |
+| Readiness check | [T0-01](/docs/workshop-guide/foundations/t0-01) |
+| Use-case templates | `byouc/` and `USE-CASES.md` in the repository |
+| FAQs | [General](/docs/faq/general) and [instructor](/docs/faq/instructor) |
+
+## Facilitation tips
+
+- **Explain why first.** Open each module with the business reason on its page, then run the cells.
+- **Run it yourself the day before** in the same region and subscription. Previews change often; check each module's
+  **Last validated** date.
+- **Use the tracker as a signal.** Ask attendees to mark **Blocked** with a note rather than wait. Proctors watch for it.
+- **Keep one known-good environment** for demos, so a failure on an attendee's machine does not stop the room.
+- **Timebox errors.** If a fix takes more than five minutes, mark the module **Skipped** with the reason and move on.
+- **Park questions.** The scribe records product questions for the SME and roadmap ideas for T8.
+- **Say what is preview.** Use the badge on the module page; never present a preview feature as GA.
+- See the [facilitation guide](/docs/workshop-guide/facilitation) for the runbook standard and per-track discussion prompts.
+
+## Troubleshooting runbook
+
+Consolidated from the folder READMEs. Module pages list module-specific errors.
+
+| Symptom | Likely cause | Fix |
+|---|---|---|
+| 401 or 403 right after setup | New role assignments have not propagated | Wait 5 to 15 minutes and re-run the cell. Confirm with `az role assignment list --assignee <you>`. |
+| Authentication fails or uses the wrong tenant | Stale or wrong `az login` session | `az login --tenant <tenant>` (or `--use-device-code`), then `az account show` to confirm the subscription. |
+| `Model is required` from Agent Framework | `FOUNDRY_MODEL` not set | Set `FOUNDRY_MODEL` in the repo-root `.env` to your chat deployment name. |
+| Missing environment variable | The notebook reads the **repo-root** `.env` | Compare `.env` with `.env.example` and the notebook's setup cell. |
+| Import errors | Jupyter runs a different interpreter | Select the workshop kernel, or reinstall into the same interpreter with `pip install -r requirements.txt`. |
+| Kernel not listed | Kernel not registered | `python -m ipykernel install --user --name=agentic-ai-immersion`, then reload the editor. |
+| Script activation blocked on Windows | PowerShell execution policy | `Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser`. |
+| Evaluation stays queued | Model quota or deployment unavailable | Check the deployment's quota and capacity in the region. |
+| Cloud evaluation fails with a storage 403 | The project storage account blocks the evaluation service at the network layer | Use a project whose storage allows trusted Azure services, or ask the storage owner for a resource instance rule. Do not open public access. |
+| Trace IDs are all zeros | App Insights connection string not resolved | Get it with `project_client.telemetry.get_application_insights_connection_string()`. |
+| Telemetry not visible | Ingestion delay | Wait a few minutes or use Live Metrics. |
+| Hosted agent version is `failed` | Startup or packaging error | Read the version's `error.message`; keep the code package flat with explicit pins. |
+| `424 session_not_ready` on a hosted agent | Container did not become ready | Stream the session log stream, fix startup, deploy a new version. |
+| HTTP 500 from an Invocations endpoint | Body is not JSON | Send a JSON body, for example `{"message": "..."}`. |
+| Redis connection error | Redis not running or wrong connection string | Start Redis (the dev container includes it) and check the connection string. |
+| `azd ai agent` not found | Extension missing | [Install or update azd](https://learn.microsoft.com/azure/developer/azure-developer-cli/install-azd), then the agents extension. |
+
+## Outputs
+
+At the end, the cohort has:
+
+- working notebooks and agents in their own Foundry project, cleaned up or kept on purpose;
+- a progress export (`aai-progress-v1` JSON) for each attendee and a printed [report](/report);
+- a **First / Then / Next** roadmap with owners, ready to move into the team's backlog tool;
+- a list of blockers and open questions with owners and dates;
+- survey results.
+
+## Feedback and version history
+
+Collect feedback at the closeout with a short survey: what worked, what to cut, which module blocked, and what to add.
+Report content problems as [GitHub issues](https://github.com/dhangerkapil/agentic-ai-immersion/issues). Changes to the
+workshop are listed in the [version history](/docs/workshop-guide/version-history).

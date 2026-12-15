@@ -20,4 +20,46 @@ Use **Export JSON** in the [workshop tracker](/workshop) to keep a copy or move 
 
 No. Every notebook signs in with Microsoft Entra ID (`az login`). The workshop never creates or uses API keys.
 
-<!-- Task C2 completes this FAQ. -->
+## Who is this workshop for?
+
+Developers, architects and platform engineers who build agents on Microsoft Foundry. Read the
+[delivery guide](/docs/workshop-guide/delivery-guide#ideal-cohort) for the ideal cohort and the
+[attendee roles by track](/docs/workshop-guide/delivery-guide#roles).
+
+## What do I need before day one?
+
+An Azure subscription where you can create a Foundry project, the model deployments listed in the
+[prerequisites checklist](/docs/workshop-guide/delivery-guide#prerequisites-and-permissions-checklist), Python and the Azure CLI
+(or the dev container), and a signed-in `az login`. Finish the readiness pre-work one to two weeks before the workshop.
+
+## How much does it cost?
+
+The workshop is free. You pay for the Azure resources you create, mainly model tokens, Azure AI Search and storage. A typical
+day of the core modules costs a few dollars of model usage. Delete the resource group when you finish; every notebook also
+cleans up the agents it creates.
+
+## Which region and models should I use?
+
+Use a region where your models are available, such as East US 2. Deploy `gpt-5.4`, `gpt-5.4-mini`, `gpt-5.4-nano` and
+`text-embedding-3-large`. Some preview features are limited to fewer regions; module pages call this out.
+
+## Is any real data used?
+
+No. All sample data is synthetic. Never bring customer or personal data into the shared workshop environment. In the
+[bring-your-own-use-case](/docs/workshop-guide/bring-your-own-use-case) track, use synthetic or approved data only.
+
+## What do Preview and the status badges mean?
+
+Each module shows a status. Preview features can change before general availability, so a module may need an update after a
+service change. A module marked Blocked is known not to run today and says why. See
+[What's new: Ignite 2026](/docs/workshop-guide/whats-new-ignite-2026) for current status notes.
+
+## Can I work offline or at my own pace?
+
+You can read the site and notebooks offline, but the notebooks call Azure services and need a network connection. Every module
+stands alone with its own prerequisites, so you can work through tracks at your own pace.
+
+## How do I report a problem?
+
+Open an issue in the [GitHub repository](https://github.com/dhangerkapil/agentic-ai-immersion/issues) with the module ID (for
+example `T1-01`), the error and your SDK versions. Don't include secrets or tenant details.
