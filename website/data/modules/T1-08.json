@@ -20,9 +20,34 @@
     {
       "label": "azure-ai-projects samples",
       "url": "https://github.com/Azure/azure-sdk-for-python/tree/main/sdk/ai/azure-ai-projects/samples"
+    },
+    {
+      "label": "ComputerTool sample",
+      "url": "https://github.com/Azure/azure-sdk-for-python/blob/e5345c9da5382ac718401360bd48bda350e3e3c3/sdk/ai/azure-ai-projects/samples/agents/tools/sample_agent_computer_use.py"
+    },
+    {
+      "label": "Computer use",
+      "url": "https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/tools/computer-use"
+    },
+    {
+      "label": "CDP Target",
+      "url": "https://chromedevtools.github.io/devtools-protocol/tot/Target/"
+    },
+    {
+      "label": "CDP Input",
+      "url": "https://chromedevtools.github.io/devtools-protocol/tot/Input/"
     }
   ],
-  "requires": [],
+  "requires": [
+    "RC-PYTHON",
+    "RC-PINS",
+    "RC-ENV",
+    "RC-AZURE-LOGIN",
+    "RC-FOUNDRY-ENDPOINT",
+    "RC-MODEL-CHAT",
+    "RC-RBAC",
+    "RC-COMPUTER-USE"
+  ],
   "dependencies": [
     "T0-01"
   ],

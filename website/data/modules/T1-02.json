@@ -5,25 +5,51 @@
   "block": "T1-core",
   "tier": "core",
   "status": "mixed",
-  "availability": "available",
+  "availability": "planned",
   "level": 200,
   "timeMinutes": 30,
   "notebooks": [
-    "azure-ai-agents/2-code-interpreter.ipynb"
+    "azure-ai-agents/2-code-interpreter.ipynb",
+    "azure-ai-agents/16-tools-tour.ipynb"
   ],
   "fsiScenario": "Loan-operations toolbelt",
   "igniteIds": [],
   "codeSources": [
     {
-      "label": "Ignite LAB722 lab repo",
+      "label": "Ignite LAB722",
       "url": "https://github.com/microsoft/ignite26-LAB722"
     },
     {
       "label": "azure-ai-projects samples",
       "url": "https://github.com/Azure/azure-sdk-for-python/tree/main/sdk/ai/azure-ai-projects/samples"
+    },
+    {
+      "label": "Function tool",
+      "url": "https://github.com/Azure/azure-sdk-for-python/blob/e5345c9da5382ac718401360bd48bda350e3e3c3/sdk/ai/azure-ai-projects/samples/agents/tools/sample_agent_function_tool.py"
+    },
+    {
+      "label": "OpenAPI",
+      "url": "https://github.com/Azure/azure-sdk-for-python/blob/e5345c9da5382ac718401360bd48bda350e3e3c3/sdk/ai/azure-ai-projects/samples/agents/tools/sample_agent_openapi.py"
+    },
+    {
+      "label": "Shell toolbox (Preview)",
+      "url": "https://github.com/Azure/azure-sdk-for-python/blob/e5345c9da5382ac718401360bd48bda350e3e3c3/sdk/ai/azure-ai-projects/samples/agents/tools/sample_toolbox_with_shell.py"
+    },
+    {
+      "label": "Image generation",
+      "url": "https://github.com/Azure/azure-sdk-for-python/blob/e5345c9da5382ac718401360bd48bda350e3e3c3/sdk/ai/azure-ai-projects/samples/agents/tools/sample_agent_image_generation.py"
     }
   ],
-  "requires": [],
+  "requires": [
+    "RC-PYTHON",
+    "RC-PINS",
+    "RC-ENV",
+    "RC-AZURE-LOGIN",
+    "RC-FOUNDRY-ENDPOINT",
+    "RC-MODEL-CHAT",
+    "RC-RBAC",
+    "RC-PREVIEW"
+  ],
   "dependencies": [
     "T0-01"
   ],

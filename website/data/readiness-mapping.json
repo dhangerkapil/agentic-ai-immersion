@@ -710,7 +710,6 @@
       "id": "RC-GITHUB-COPILOT",
       "title": "GitHub Copilot CLI or SDK",
       "modules": [
-        "T1-09",
         "T1-12"
       ],
       "description": "The Copilot exercise needs its CLI or SDK, an authenticated account and entitlement. Binary presence alone is not a license check. This checker does not automate that verification and returns UNKNOWN.",
