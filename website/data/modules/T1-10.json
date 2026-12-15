@@ -4,7 +4,7 @@
   "track": "T1",
   "block": "T1-core",
   "tier": "core",
-  "status": "ga",
+  "status": "mixed",
   "availability": "available",
   "level": 200,
   "timeMinutes": 120,
@@ -20,7 +20,7 @@
     "agent-framework/agents/azure-ai-agents/9-azure-ai-with-existing-multi-turn-thread.ipynb",
     "agent-framework/skills/1-agent-with-skills.ipynb"
   ],
-  "fsiScenario": "Existing scenarios. Notebooks 5 and 6 move off classic agents.",
+  "fsiScenario": "Synthetic banking, lending and investment assistants with explicit tool, session and cleanup evidence.",
   "igniteIds": [],
   "codeSources": [
     {
@@ -28,13 +28,21 @@
       "url": "https://github.com/microsoft/agent-framework/tree/main/python/samples"
     }
   ],
-  "requires": [],
+  "requires": [
+    "RC-PYTHON",
+    "RC-PINS",
+    "RC-ENV",
+    "RC-AZURE-LOGIN",
+    "RC-FOUNDRY-ENDPOINT",
+    "RC-MODEL-CHAT",
+    "RC-RBAC"
+  ],
   "dependencies": [
     "T0-01"
   ],
   "lastValidated": null,
   "docPath": "/docs/workshop-guide/build-agents-and-tools/t1-10",
-  "statusNote": "GA",
+  "statusNote": "Stable core; hosted tool and skills availability varies. Eight agent lessons passed live execution; file search is blocked by storage authorization.",
   "tierNote": "",
   "changeType": "Upgrade"
 }

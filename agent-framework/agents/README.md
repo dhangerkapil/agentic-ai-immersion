@@ -1,6 +1,6 @@
 # 🤖 Agents
 
-This folder contains examples demonstrating how to create and use agents with Azure AI using the Microsoft Agent Framework.
+These nine notebooks use Agent Framework core **1.27.0**, Foundry **2.0.0** and Python **3.13** to demonstrate synthetic financial-services scenarios. The committed notebooks use `Agent(client=FoundryChatClient(...))` and named Foundry agent versions where the lesson needs them. See [module T1-10](../../website/docs/workshop-guide/01-build-agents-and-tools/T1-10.md) for validation status and facilitator instructions.
 
 ## 🧠 What is the Agent Framework?
 
@@ -14,32 +14,32 @@ All notebooks are in the `azure-ai-agents/` folder:
 |---|----------|-------------|
 | 1 | [`1-azure-ai-basic.ipynb`](azure-ai-agents/1-azure-ai-basic.ipynb) | Basic agent usage with automatic lifecycle management |
 | 2 | [`2-azure-ai-with-explicit-settings.ipynb`](azure-ai-agents/2-azure-ai-with-explicit-settings.ipynb) | Creating agents with explicit configuration |
-| 3 | [`3-azure-ai-with-existing-ai-agent.ipynb`](azure-ai-agents/3-azure-ai-with-existing-ai-agent.ipynb) | Working with pre-existing agents using agent IDs |
+| 3 | [`3-azure-ai-with-existing-ai-agent.ipynb`](azure-ai-agents/3-azure-ai-with-existing-ai-agent.ipynb) | Reusing a named Foundry agent version |
 | 4 | [`4-azure-ai-with-function-tools.ipynb`](azure-ai-agents/4-azure-ai-with-function-tools.ipynb) | Function tool integration patterns |
 | 5 | [`5-azure-ai-with-code-interpreter.ipynb`](azure-ai-agents/5-azure-ai-with-code-interpreter.ipynb) | Python code execution capabilities |
 | 6 | [`6-azure-ai-with-file-search.ipynb`](azure-ai-agents/6-azure-ai-with-file-search.ipynb) | Document-based question answering |
-| 7 | [`7-azure-ai-with-web-search.ipynb`](azure-ai-agents/7-azure-ai-with-web-search.ipynb) | Web search integration using WebSearchTool |
-| 8 | [`8-azure-ai-with-hosted-mcp.ipynb`](azure-ai-agents/8-azure-ai-with-hosted-mcp.ipynb) | Model Context Protocol (MCP) server integration |
-| 9 | [`9-azure-ai-with-existing-multi-turn-thread.ipynb`](azure-ai-agents/9-azure-ai-with-existing-multi-turn-thread.ipynb) | Managing multi-turn conversation threads |
+| 7 | [`7-azure-ai-with-web-search.ipynb`](azure-ai-agents/7-azure-ai-with-web-search.ipynb) | Web search through the public tool factory |
+| 8 | [`8-azure-ai-with-hosted-mcp.ipynb`](azure-ai-agents/8-azure-ai-with-hosted-mcp.ipynb) | Remote MCP tools with explicit approval handling |
+| 9 | [`9-azure-ai-with-existing-multi-turn-thread.ipynb`](azure-ai-agents/9-azure-ai-with-existing-multi-turn-thread.ipynb) | Managing multi-turn agent sessions |
 
 ## 🚀 Prerequisites
 
-1. **Azure CLI Authentication**:
+1. Install the repository-root hashed `requirements.txt` into Python 3.13 and select the `agentic-ai-immersion` kernel. Run the [readiness check](../../scripts/Test-WorkshopReadiness.ps1).
+
+2. **Azure CLI Authentication** (Entra ID only):
    ```bash
    az login
    ```
 
-2. **Environment Variables** (in root `.env` file):
+3. **Environment Variables** (in root `.env` file):
    ```
    FOUNDRY_PROJECT_ENDPOINT=your-project-endpoint
    AZURE_AI_MODEL_DEPLOYMENT_NAME=gpt-5.4
    ```
 
-3. **For Web Search** (optional):
-   ```
-   # Web search uses WebSearchTool - no additional connection needed
-   # The tool is automatically available through the Foundry project
-   ```
+4. Check the prerequisites in each tool notebook. A deployed model does not guarantee that every hosted tool is enabled for the selected project and region. Keep missing prerequisites and runtime failures visible rather than treating them as a successful run.
+
+Run each notebook from a fresh kernel through **Validate** and **Cleanup**. Temporary agent versions, uploaded files and vector stores are removed by the notebook that creates them. Model calls consume tokens and quota; run one lesson at a time. Use only synthetic data.
 
 ## 🎓 Learning Path
 
@@ -53,4 +53,6 @@ All notebooks are in the `azure-ai-agents/` folder:
 
 - [Agent Framework Documentation](https://learn.microsoft.com/en-us/agent-framework/overview/agent-framework-overview)
 - [Agent Framework GitHub](https://github.com/microsoft/agent-framework)
+- [Foundry integration 2.0.0](https://pypi.org/project/agent-framework-foundry/2.0.0/)
+- [Public Foundry samples](https://github.com/microsoft/agent-framework/tree/python-1.27.0/python/samples/02-agents/providers/foundry)
 

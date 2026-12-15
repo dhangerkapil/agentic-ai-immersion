@@ -2,7 +2,7 @@
 
 [← Back to main README](../README.md)
 
-Practical notebooks and reference material for building Microsoft Agent Framework solutions across agents, workflows, memory, middleware, and observability scenarios — all with **real-world business** use cases.
+Practical notebooks for building agents, workflows, memory, middleware and observability with **synthetic financial-services scenarios**. Use the repository's pinned Agent Framework core **1.27.0**, Foundry **2.0.0** and Python **3.13** environment.
 
 > 🧭 **New here?** Complete the [main README setup](../README.md#-getting-started) (venv, `az login`, repo-root `.env`, permissions) first — then come back.
 
@@ -21,37 +21,39 @@ Practical notebooks and reference material for building Microsoft Agent Framewor
 
 The Microsoft Agent Framework is the next generation of tooling from the Semantic Kernel and AutoGen teams. It provides a unified programming model for building intelligent agents, multi-agent workflows, and connected tools in both Python and .NET. These samples showcase core scenarios ranging from single-agent chat to advanced orchestration with state management, custom memory, and telemetry.
 
-All notebooks feature **business use cases** including application processing, compliance review, execution monitoring, customer service, and research workflows.
+All notebooks use fictional banking, lending, insurance or investment examples. Tools and generated data demonstrate the programming pattern; they do not make real transfers, trades or credit decisions.
 
-> The framework is currently in public preview. Expect APIs and package names to evolve.
+Core and Foundry integrations have stable releases; some integrations and service features remain preview. Check each notebook and [module page](../website/docs/workshop-guide/) for its feature status. See the [core 1.27.0](https://pypi.org/project/agent-framework-core/1.27.0/) and [Foundry 2.0.0](https://pypi.org/project/agent-framework-foundry/2.0.0/) releases.
 
 ## Prerequisites
 
 | Requirement | Details |
 |-------------|---------|
-| **Python** | 3.12+ (use the repo-root venv) |
+| **Python** | 3.13 (use the repo-root virtual environment and `agentic-ai-immersion` kernel) |
 | **Azure Subscription** | Access to Microsoft Foundry |
 | **Azure CLI** | 2.60+ with active `az login` session |
 | **Optional** | Redis (distributed threads), Application Insights (telemetry) |
 
 ## Environment Setup
 
-1. **Install packages** — Install the preview roll-up package or specific integrations as needed.
+1. **Install packages** — From the repository root, use `python -m pip install --require-hashes -r requirements.txt`. The lock installs explicit integration packages. Do not replace it with the roll-up package or change individual pins for a lesson.
 
 2. **Configure environment variables** — the notebooks read `.env` from the **repository root** (one level up). Copy `../.env.example` to `../.env` and fill in your Azure resources — no per-folder `.env` is needed:
    - `FOUNDRY_PROJECT_ENDPOINT` — Your Microsoft Foundry project endpoint
+   - `FOUNDRY_MODEL` — The deployed chat-model name used by Foundry examples
    - `AZURE_OPENAI_ENDPOINT` — Your Azure OpenAI endpoint
    - `AZURE_OPENAI_CHAT_DEPLOYMENT_NAME` — Model deployment name (e.g., gpt-5.4)
    - Additional variables as needed: `AZURE_AI_SEARCH_ENDPOINT`, Redis connection strings
-   - **Leave `AZURE_OPENAI_API_KEY` blank** — these notebooks use Entra ID (`az login`), not keys
+   - These notebooks use Entra ID (`az login` and `AzureCliCredential`); do not add API keys
 
-3. **Verify authentication** — Run `az account show` to confirm the CLI is signed in and targeting the correct subscription.
+3. **Verify authentication** — Run `az account show` to confirm the intended tenant and subscription. Run the [readiness check](../scripts/Test-WorkshopReadiness.ps1) and resolve the checks named by your module.
 
 ## Running the Notebooks
 
 1. Activate your Python virtual environment.
 2. Open the notebook you want to explore and execute the cells in order.
-3. Most notebooks include setup cells that validate credentials before the scenarios run.
+3. Run from a fresh kernel through **Validate** and **Cleanup**. Assertions check the lesson's behavior; printed model text alone is not a pass. Model requests consume deployment tokens and quota.
+4. Preserve an explicit SKIP or failure when a required service is unavailable. Redis needs a reachable Redis instance; tracing needs the configured telemetry destination. Do not mark a skipped lesson as validated.
 
 ---
 
@@ -65,13 +67,13 @@ Single-agent patterns for Azure AI. See [agents/README.md](agents/README.md) for
 |---|----------|-------------|
 | 1 | `1-azure-ai-basic.ipynb` | Basic agent usage with automatic lifecycle management |
 | 2 | `2-azure-ai-with-explicit-settings.ipynb` | Creating agents with explicit configuration |
-| 3 | `3-azure-ai-with-existing-ai-agent.ipynb` | Working with pre-existing agents using agent IDs |
+| 3 | `3-azure-ai-with-existing-ai-agent.ipynb` | Reusing a named Foundry agent version |
 | 4 | `4-azure-ai-with-function-tools.ipynb` | Function tool integration patterns |
 | 5 | `5-azure-ai-with-code-interpreter.ipynb` | Python code execution capabilities |
 | 6 | `6-azure-ai-with-file-search.ipynb` | Document-based question answering |
-| 7 | `7-azure-ai-with-web-search.ipynb` | Web search integration using WebSearchTool |
-| 8 | `8-azure-ai-with-hosted-mcp.ipynb` | Model Context Protocol (MCP) server integration |
-| 9 | `9-azure-ai-with-existing-multi-turn-thread.ipynb` | Managing multi-turn conversation threads |
+| 7 | `7-azure-ai-with-web-search.ipynb` | Web search through the public tool factory |
+| 8 | `8-azure-ai-with-hosted-mcp.ipynb` | Remote MCP tool and approval handling |
+| 9 | `9-azure-ai-with-existing-multi-turn-thread.ipynb` | Managing multi-turn agent sessions |
 
 **Learning Path**: 1 (Basic) → 2 (Explicit Settings) → 4 (Function Tools) → 5 (Code Interpreter) → 7 (Web Search) → 8 (MCP)
 
@@ -83,7 +85,7 @@ Agent Skills demonstrate file-based and code-defined skill patterns. See the not
 
 | Notebook | Use Case | Key Concepts |
 |----------|----------|--------------|
-| `1-agent-with-skills.ipynb` | **FSI Credit Risk + Compliance** | File-based skills, code-defined skills, SkillsProvider |
+| `1-agent-with-skills.ipynb` | **FSI Credit Risk + Compliance** | File-based skills, code-defined skills, explicit SkillsProvider approvals |
 
 ---
 
@@ -106,9 +108,9 @@ Conversation threading and persistence with business use cases. See [threads/REA
 
 | Notebook | Use Case | Key Concepts |
 |----------|----------|--------------|
-| `1-custom-chat-message-store-thread.ipynb` | **Compliance Audit Trail** | Custom ChatMessageStoreProtocol |
-| `2-redis-chat-message-store-thread.ipynb` | **Distributed Customer Sessions** | Redis persistence, scalable sessions |
-| `3-suspend-resume-thread.ipynb` | **Request Processing** | Thread serialization, cross-session resume |
+| `1-custom-chat-message-store-thread.ipynb` | **Compliance Audit Trail** | Custom HistoryProvider |
+| `2-redis-chat-message-store-thread.ipynb` | **Distributed Customer Sessions** | Redis history scoped by application and session |
+| `3-suspend-resume-thread.ipynb` | **Request Processing** | AgentSession serialization and resume |
 
 **Learning Path**: Custom Store → Suspend/Resume → Redis Store
 
@@ -123,7 +125,7 @@ Interception patterns for agents and workflows with business use cases. See [mid
 | `1-agent-and-run-level-middleware.ipynb` | Agent-level vs run-level middleware |
 | `2-function-based-middleware.ipynb` | Function-based patterns |
 | `3-class-based-middleware.ipynb` | Class-based inheritance |
-| `4-decorator-middleware.ipynb` | **Resource Rebalancing** |
+| `4-decorator-middleware.ipynb` | **Portfolio Rebalancing** |
 | `5-chat-middleware.ipynb` | **Customer Service Filtering** |
 | `6-exception-handling-with-middleware.ipynb` | **Data Recovery** |
 | `7-middleware-termination.ipynb` | **Compliance Screening** |
@@ -140,9 +142,9 @@ Operational telemetry with business use cases. See [observability/README.md](obs
 
 | Notebook | Use Case | Key Concepts |
 |----------|----------|--------------|
-| `1-agent-with-foundry-tracing.ipynb` | **Execution Monitoring** | Manual Azure Monitor setup, custom spans |
-| `2-azure-ai-agent-observability.ipynb` | **Customer Service Monitoring** | AzureAIAgentClient with auto-telemetry |
-| `3-workflow-observability.ipynb` | **Processing Pipeline** | Multi-stage workflow tracing |
+| `1-agent-with-foundry-tracing.ipynb` | **Execution Monitoring** | Explicit telemetry setup and custom spans |
+| `2-azure-ai-agent-observability.ipynb` | **Customer Service Monitoring** | FoundryChatClient with explicit instrumentation |
+| `3-workflow-observability.ipynb` | **Processing Pipeline** | Multi-stage tracing with invoke_workflow spans |
 
 **Learning Path**: Foundry Tracing → Agent Observability → Workflow Observability
 
@@ -184,10 +186,10 @@ Graph-based orchestration with business use cases. See [workflows/README.md](wor
 
 | Issue | Solution |
 |-------|----------|
-| **401 / 403 (Unauthorized / Forbidden)** | Almost always role propagation — RBAC takes **5–15 min** after [setup-permissions](../README.md#step-6-required-azure-rbac-roles--storage-access). Wait and re-run. |
+| **401 / 403 (Unauthorized / Forbidden)** | Check the tenant, endpoint, selected identity and scoped role assignments. A permission or network-policy failure needs its own diagnosis; it is not proof of delayed RBAC propagation. |
 | **Authentication failures** | Re-run `az login` and confirm Azure AI permissions |
 | **Missing environment variables** | Verify the **repo-root** `.env` mirrors the keys called out in notebook setup cells |
-| **Package import errors** | Ensure `agent-framework` packages installed in the same interpreter as Jupyter |
+| **Package import errors** | Install the hashed root lock in the same Python 3.13 interpreter as the selected Jupyter kernel |
 | **Redis connectivity** | Update connection string and confirm service is reachable |
 | **Application Insights delay** | Telemetry can take a few minutes; use Live Metrics Stream for real-time debugging |
 
@@ -198,4 +200,4 @@ Graph-based orchestration with business use cases. See [workflows/README.md](wor
 - [Azure AI Services](https://learn.microsoft.com/azure/ai-services/)
 - [Azure Monitor OpenTelemetry](https://learn.microsoft.com/en-us/azure/azure-monitor/app/opentelemetry-overview)
 
-> Keep an eye on release notes in the official documentation for API or package updates while the framework remains in preview.
+Keep the lock and notebooks together when updating versions. Clear notebook outputs before contributing changes; never commit credentials or real customer data.
