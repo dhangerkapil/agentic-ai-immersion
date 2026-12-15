@@ -1,82 +1,49 @@
-# 🔍 Observability
+# Agent Framework observability
 
-This folder contains examples demonstrating observability and tracing patterns with Azure AI agents using the Microsoft Agent Framework.
+These lessons show what a synthetic banking agent or workflow actually did. They capture OpenTelemetry spans locally and keep that evidence separate from Azure Monitor ingestion. The patterns come from the MIT-licensed [Agent Framework 1.27 observability samples](https://github.com/microsoft/agent-framework/tree/python-1.27.0/python/samples/02-agents/observability).
 
-## 🧠 What is Observability?
+| Notebook | Scenario | Validation |
+|---|---|---|
+| [1 · Manual Foundry tracing](1-agent-with-foundry-tracing.ipynb) | Simulated trade requests and prices | Two replies, synthetic tool invocations and a captured trade-session span |
+| [2 · Foundry client tracing](2-azure-ai-agent-observability.ipynb) | Synthetic account inquiries and tickets | Three replies in one session, tool invocations and a captured customer-session span |
+| [3 · Workflow tracing](3-workflow-observability.ipynb) | Two fixed local loan applications | Deterministic approve/deny outputs and an `invoke_workflow` span for each run |
 
-**Observability** enables you to monitor, trace, and debug AI agent applications using OpenTelemetry and Azure Application Insights. It's essential for building robust AI systems with compliance, auditing, and performance monitoring requirements.
+No lesson sends a trade or files a real support ticket. Notebook 3 uses only local Python executors and requires no Azure account or model call.
 
-## 📓 Available Notebooks
+## Validation
 
-| # | Notebook | Industry Use Case | Key Concepts |
-|---|----------|--------------|--------------|
-| 1 | [`1-agent-with-foundry-tracing.ipynb`](1-agent-with-foundry-tracing.ipynb) | Trade Execution Monitoring | Manual Azure Monitor setup, custom spans |
-| 2 | [`2-azure-ai-agent-observability.ipynb`](2-azure-ai-agent-observability.ipynb) | Customer Service Monitoring | AzureAIAgentClient with auto-telemetry |
-| 3 | [`3-workflow-observability.ipynb`](3-workflow-observability.ipynb) | Loan Processing Pipeline | Multi-stage workflow tracing |
+Validated on 2026-12-15: all three notebooks passed execution, including Validate and Cleanup. Lessons 1–2 used the configured Foundry model and asserted synthetic tool invocations, non-empty responses and locally exported agent/session spans. Lesson 3 ran locally and asserted both fixed loan decisions and `invoke_workflow` spans. Source hashes match those execution receipts. Azure Monitor portal ingestion was not verified; local span capture and exporter setup do not establish ingestion.
 
-## 🚀 Prerequisites
+## Prerequisites
 
-1. **Azure CLI Authentication**:
-   ```bash
-   az login
-   ```
+Use Python 3.13 and the repo's hashed requirements. Start each lesson in a fresh `agentic-ai-immersion` kernel: OpenTelemetry providers are configured once per process. Notebooks 1–2 require an Entra sign-in (`az login`), project/model RBAC and these repo-root `.env` settings:
 
-2. **Environment Variables** (in root `.env` file):
-   ```
-   FOUNDRY_PROJECT_ENDPOINT=your-project-endpoint
-   AZURE_AI_MODEL_DEPLOYMENT_NAME=gpt-5.4
-   ```
+```dotenv
+FOUNDRY_PROJECT_ENDPOINT=https://<account>.services.ai.azure.com/api/projects/<project>
+FOUNDRY_MODEL=<deployed-chat-model-name>
+```
 
-3. **Application Insights** (optional but recommended):
-   - Configure Application Insights in your Microsoft Foundry project
-   - Traces will be visible in Azure Portal > Application Insights > Transaction Search
+An existing Application Insights connection enables the Azure Monitor export path. The notebooks read that connection; they do not create or change project configuration. Export uses the signed-in Entra credential. If that connection is unavailable, the notebooks report the local-only fallback. [Azure Monitor supports Entra authentication](https://learn.microsoft.com/azure/azure-monitor/app/azure-ad-authentication).
 
-## 🎓 Learning Path
+## What to inspect
 
-| Level | Notebooks | Focus |
-|-------|-----------|-------|
-| **Beginner** | 1 (Foundry Tracing) | Manual `configure_azure_monitor()` setup, trace IDs |
-| **Intermediate** | 2 (Agent Observability) | `AzureAIAgentClient` with integrated telemetry |
-| **Advanced** | 3 (Workflow Observability) | Multi-executor pipeline with OTEL providers |
+Run setup, the synthetic request cell, **Validate**, then **Cleanup**. `enable_instrumentation(enable_sensitive_data=False)` keeps prompt/response capture disabled; assertions inspect actual exported spans. The workflow API remains `workflow.run(...)`, while the 1.27 invocation span is `invoke_workflow {name}`. See the [observability implementation](https://github.com/microsoft/agent-framework/blob/python-1.27.0/python/packages/core/agent_framework/observability.py).
 
-## 🔧 Observability Patterns
+For the optional cloud path, use the printed trace ID in the connected Application Insights resource's transaction search. Allow for ingestion delay. A successful local export or flush does not prove the trace is visible in the portal. The notebooks make no automatic portal-ingestion claim. See [Foundry tracing setup](https://learn.microsoft.com/azure/foundry/observability/how-to/trace-agent-setup).
 
-| Pattern | Description | Example Notebook |
-|---------|-------------|------------------|
-| **Manual Setup** | Configure Azure Monitor explicitly | 1 - Trade Execution |
-| **Integrated Telemetry** | Agent client handles observability | 2 - Customer Service |
-| **Workflow Tracing** | Track multi-stage pipelines | 3 - Loan Processing |
-| **Custom Spans** | Add business-specific trace context | All notebooks |
+## Cleanup and troubleshooting
 
-## 🔍 Key APIs Used
+The cleanup cell flushes and shuts down exporters and clears the in-memory capture. Run it after inspecting the spans, including after a failed validation cell. Restart the kernel before repeating the lesson. Agent clients and Entra credentials close in their context managers. Model calls and Azure Monitor ingestion can incur charges; local notebook 3 makes neither request.
 
-| API | Purpose | Notebook |
-|-----|---------|----------|
-| `configure_azure_monitor()` | Set up Azure Monitor exporter | 1, 2 |
-| `get_tracer().start_as_current_span()` | Create custom trace spans | 1, 2, 3 |
-| `format_trace_id()` | Get readable trace ID for debugging | 1, 2, 3 |
-| `configure_otel_providers()` | Set up OTEL for workflows | 3 |
-| `WorkflowBuilder` | Create observable workflow pipelines | 3 |
+- No spans: use a fresh kernel and check that earlier code did not explicitly disable instrumentation.
+- Local spans pass but the portal is empty: confirm the connection and Entra ingestion permissions, then search the correct time range and trace ID. Record this as an ingestion limitation until verified.
+- Auth/403: check sign-in and project/model RBAC. Azure Monitor ingestion RBAC is separate.
+- Keep sensitive-data capture disabled with customer data. All inputs here are synthetic; review exported attributes before sharing logs.
 
-## 📊 Telemetry Data Collected
+## References
 
-| Component | Spans | Events |
-|-----------|-------|--------|
-| **Agent** | `agent.run`, `agent.run_stream` | Tool calls, responses |
-| **Workflow** | `workflow.build`, `workflow.run` | Executor invocations |
-| **Executor** | `executor.process` | Message send/receive |
-
-## 💼 Industry Use Cases
-
-| Use Case | Business Value | Notebook |
-|----------|----------------|----------|
-| **Trade Execution Monitoring** | Audit trail for trades, compliance | 1 |
-| **Customer Service Monitoring** | Track support interactions, SLA metrics | 2 |
-| **Loan Processing Pipeline** | End-to-end visibility, bottleneck detection | 3 |
-
-## 📚 Related Resources
-
-- [Agent Framework Documentation](https://learn.microsoft.com/en-us/agent-framework/overview/agent-framework-overview)
-- [Azure Monitor OpenTelemetry](https://learn.microsoft.com/en-us/azure/azure-monitor/app/opentelemetry-overview)
-- [Application Insights](https://learn.microsoft.com/en-us/azure/azure-monitor/app/app-insights-overview)
-- [Agent Framework GitHub](https://github.com/microsoft/agent-framework)
+- [Foundry client tracing sample](https://github.com/microsoft/agent-framework/blob/python-1.27.0/python/samples/02-agents/observability/foundry_tracing.py)
+- [Manual local tracing sample](https://github.com/microsoft/agent-framework/blob/python-1.27.0/python/samples/02-agents/observability/advanced_manual_setup_console_output.py)
+- [Workflow tracing sample](https://github.com/microsoft/agent-framework/blob/python-1.27.0/python/samples/02-agents/observability/workflow_observability.py)
+- [Agent Framework observability](https://learn.microsoft.com/agent-framework/agents/observability)
+- [Azure Monitor OpenTelemetry](https://learn.microsoft.com/azure/azure-monitor/app/opentelemetry-overview)

@@ -24,6 +24,18 @@
     {
       "label": "microsoft-opentelemetry",
       "url": "https://github.com/microsoft/opentelemetry-distro-python"
+    },
+    {
+      "label": "Agent Framework 1.27 Foundry tracing sample (MIT)",
+      "url": "https://github.com/microsoft/agent-framework/blob/python-1.27.0/python/samples/02-agents/observability/foundry_tracing.py"
+    },
+    {
+      "label": "Agent Framework 1.27 workflow observability sample (MIT)",
+      "url": "https://github.com/microsoft/agent-framework/blob/python-1.27.0/python/samples/02-agents/observability/workflow_observability.py"
+    },
+    {
+      "label": "Agent Framework 1.27 manual local tracing sample (MIT)",
+      "url": "https://github.com/microsoft/agent-framework/blob/python-1.27.0/python/samples/02-agents/observability/advanced_manual_setup_console_output.py"
     }
   ],
   "requires": [],
