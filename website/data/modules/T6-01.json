@@ -12,7 +12,7 @@
     "hosted-agents/benefits-review-invocations",
     "hosted-agents/benefits-advisor-responses"
   ],
-  "fsiScenario": "Benefits advisor deployed from code, with sessions, idle timeout and snapshots",
+  "fsiScenario": "Benefits review (Invocations) and benefits advisor (Responses) deployed from source code, with a Foundry Toolbox and Skills",
   "igniteIds": [
     "A352",
     "A353",
@@ -30,13 +30,23 @@
       "url": "https://github.com/microsoft/agent-framework/tree/main/python/samples"
     }
   ],
-  "requires": [],
+  "requires": [
+    "RC-PYTHON",
+    "RC-PINS",
+    "RC-ENV",
+    "RC-AZURE-LOGIN",
+    "RC-FOUNDRY-ENDPOINT",
+    "RC-MODEL-CHAT",
+    "RC-REGION-QUOTA",
+    "RC-RBAC",
+    "RC-PREVIEW"
+  ],
   "dependencies": [
     "T0-01"
   ],
   "lastValidated": null,
   "docPath": "/docs/workshop-guide/ship-and-operate/t6-01",
-  "statusNote": "GA (snapshots preview)",
+  "statusNote": "GA / preview",
   "tierNote": "",
   "changeType": "Upgrade"
 }

@@ -3,8 +3,8 @@
   "contentVersion": "1.0.0.0",
   "parameters": {
     "foundryAccountName": { "value": "kd-foundry" },
-    "modelName": { "value": "gpt-5.4-mini" },
-    "modelVersion": { "value": "2025-04-14" },
+    "modelName": { "value": "gpt-6.2-sol" },
+    "modelVersion": { "value": "2026-11-17" },
     "capacity": { "value": 20 }
   }
 }

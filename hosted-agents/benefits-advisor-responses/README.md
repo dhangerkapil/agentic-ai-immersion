@@ -35,7 +35,7 @@ python hosted-agents/benefits-advisor-responses/provision_skills.py
 Push-Location hosted-agents/benefits-advisor-responses
 
 # First deployment in this directory only. Skip init when the azd environment is already configured.
-azd ai agent init --no-prompt --project-id $ProjectResourceId --agent-name benefits-advisor-responses --model-deployment gpt-5.4-mini --protocol responses --deploy-mode code --runtime python_3_13 --entry-point main.py --dep-resolution remote_build
+azd ai agent init --no-prompt --project-id $ProjectResourceId --agent-name benefits-advisor-responses --model-deployment gpt-6.2-sol --protocol responses --deploy-mode code --runtime python_3_13 --entry-point main.py --dep-resolution remote_build
 azd up
 
 Pop-Location
@@ -43,7 +43,7 @@ Pop-Location
 
 Wait until the new version is **`active`** before testing. The source ZIP must contain `main.py`,
 `requirements.txt`, and `skills/*/SKILL.md` at its root. The deployment environment must contain
-`AZURE_AI_MODEL_DEPLOYMENT_NAME=gpt-5.4-mini`, `TOOLBOX_NAME=benefits-advisor-tools`, and
+`AZURE_AI_MODEL_DEPLOYMENT_NAME=gpt-6.2-sol`, `TOOLBOX_NAME=benefits-advisor-tools`, and
 `SKILL_NAMES=cost-analysis-methodology,regulatory-guidance`.
 
 ## Test the Azure deployment
@@ -84,10 +84,11 @@ More sample questions to try:
 
 Call from Python (OpenAI-compatible Responses endpoint):
 ```python
+import os
 from azure.ai.projects import AIProjectClient
 from azure.identity import DefaultAzureCredential
-c = AIProjectClient(endpoint="<project-endpoint>", credential=DefaultAzureCredential())
+c = AIProjectClient(endpoint="<project-endpoint>", credential=DefaultAzureCredential(), allow_preview=True)
 oai = c.get_openai_client(agent_name="benefits-advisor-responses")
-print(oai.responses.create(input="Benchmark dental coverage cost for 300 staff.", model="gpt-5.4-mini").output_text)
+print(oai.responses.create(input="Benchmark dental coverage cost for 300 staff.", model=os.environ["AZURE_AI_MODEL_DEPLOYMENT_NAME"]).output_text)
 ```
 Tool questions (#1, #4) need a Toolbox: redeploy with `TOOLBOX_NAME` set; without it the agent still answers from reasoning + skills.

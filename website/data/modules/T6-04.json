@@ -1,6 +1,6 @@
 {
   "id": "T6-04",
-  "title": "AgentOps: code deploy with an evaluation gate",
+  "title": "AgentOps: code deploy, smoke gate and rollback",
   "track": "T6",
   "block": "T6-core",
   "tier": "core",
@@ -11,7 +11,7 @@
   "notebooks": [
     "AgentOps"
   ],
-  "fsiScenario": "Benefits concierge CI/CD with an evaluation gate",
+  "fsiScenario": "Benefits concierge GitOps pipeline: code deploy, hosted smoke gate and version rollback",
   "igniteIds": [
     "A703"
   ],
@@ -21,7 +21,19 @@
       "url": "https://github.com/Azure/azure-sdk-for-python/tree/main/sdk/ai/azure-ai-projects/samples"
     }
   ],
-  "requires": [],
+  "requires": [
+    "RC-PYTHON",
+    "RC-PINS",
+    "RC-ENV",
+    "RC-AZURE-LOGIN",
+    "RC-FOUNDRY-ENDPOINT",
+    "RC-MODEL-CHAT",
+    "RC-REGION-QUOTA",
+    "RC-RBAC",
+    "RC-PREVIEW",
+    "RC-STORAGE-NETWORK",
+    "RC-APP-INSIGHTS"
+  ],
   "dependencies": [
     "T0-01"
   ],

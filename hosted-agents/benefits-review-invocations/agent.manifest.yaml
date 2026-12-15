@@ -22,5 +22,5 @@ template:
       value: "{{AZURE_AI_MODEL_DEPLOYMENT_NAME}}"
 resources:
   - kind: model
-    id: gpt-5.4-mini
+    id: gpt-6.2-sol
     name: AZURE_AI_MODEL_DEPLOYMENT_NAME

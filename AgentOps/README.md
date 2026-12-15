@@ -9,8 +9,11 @@ deployed by automation. No one deploys from their laptop.
 
 > **Scope:** a **single-project (dev)** deploy pipeline, with **test/prod promotion
 > documented as a reference**. Status: the code-deploy, rollback and hosted smoke paths are
-> unit-tested offline; a live deploy/invoke receipt is still pending (see
-> `docs/agentbus-ignite-upgrade/evidence/X3/SUMMARY.md`).
+> unit-tested offline, and a live run on 2026-12-15 (in an earlier workshop project, with a model
+> older than the workshop's current `gpt-6.2-sol` default) reached an active version, routed 100% of
+> traffic to it and passed the hosted smoke test. On that run's host the SDK upload was reset, so the
+> identical multipart request was sent with `curl`. A rerun with `gpt-6.2-sol` is pending, and
+> the GitHub workflows themselves were not run.
 
 ## Why GitOps for agents?
 

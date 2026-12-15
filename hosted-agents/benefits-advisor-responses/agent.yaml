@@ -22,7 +22,7 @@ environment_variables:
     - name: PYTHONNOUSERSITE
       value: "1"
     - name: AZURE_AI_MODEL_DEPLOYMENT_NAME
-      value: gpt-5.4-mini
+      value: gpt-6.2-sol
     - name: TOOLBOX_NAME
       value: benefits-advisor-tools
     - name: SKILL_NAMES

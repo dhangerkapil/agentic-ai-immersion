@@ -56,7 +56,7 @@ def load_instructions() -> str:
 def build_agent() -> Agent:
     """Build the agent from versioned prompts/config, optionally attaching the Toolbox."""
     cfg = load_config()
-    model = os.environ.get("AZURE_AI_MODEL_DEPLOYMENT_NAME") or cfg.get("model", "gpt-5.4-mini")
+    model = os.environ.get("AZURE_AI_MODEL_DEPLOYMENT_NAME") or cfg["model"]
     credential = DefaultAzureCredential()
 
     tools = None

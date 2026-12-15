@@ -10,10 +10,10 @@ param foundryAccountName string
 param location string = resourceGroup().location
 
 @description('Chat model to deploy for the agent.')
-param modelName string = 'gpt-5.4-mini'
+param modelName string = 'gpt-6.2-sol'
 
 @description('Model version.')
-param modelVersion string = '2025-04-14'
+param modelVersion string = '2026-11-17'
 
 @description('Provisioned capacity (thousands of tokens per minute).')
 param capacity int = 20
