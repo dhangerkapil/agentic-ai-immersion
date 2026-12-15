@@ -55,5 +55,6 @@ the features change. If the module no longer runs:
 1. Leave `lastValidated` at the last date it passed.
 2. Add the problem to `statusNote`, with the date and a link to a GitHub issue, for example
    `"Known issue (2026-12-14): search index creation returns 403; see issue #123"`. It shows next to the status badge.
-3. If attendees can't run any of it, set `availability` to `planned` so the tracker and the agendas stop offering it.
+3. If attendees can't run any of it, set `availability` to `planned`. The tracker then shows it with a planned
+   badge; it stays in the agendas, so the instructor swaps it out using the substitution table in the delivery guide.
 4. Run `node scripts/build-catalog.mjs` in `website/`; it validates the file against `website/data/schemas/module.schema.json`.

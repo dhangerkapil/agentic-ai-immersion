@@ -61,7 +61,8 @@ Planned for this release; see the note at the top of this page for what is done.
 
 - **Web search with Web IQ:** the web-search tool for prompt agents is powered by Web IQ
   ([Learn: web search tool](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/web-search)):
-  [T1-04](/docs/workshop-guide/build-agents-and-tools/t1-04).- **Shell, function, OpenAPI and image tools** in one tour: [T1-02](/docs/workshop-guide/build-agents-and-tools/t1-02)
+  [T1-04](/docs/workshop-guide/build-agents-and-tools/t1-04).
+- **Shell, function, OpenAPI and image tools** in one tour: [T1-02](/docs/workshop-guide/build-agents-and-tools/t1-02)
   (shell tool is preview).
 - **Browser automation and computer use** for systems with no API: [T1-07](/docs/workshop-guide/build-agents-and-tools/t1-07),
   [T1-08](/docs/workshop-guide/build-agents-and-tools/t1-08) (electives).
@@ -78,7 +79,8 @@ Planned for this release; see the note at the top of this page for what is done.
 
 - **Toolboxes:** one shared, versioned set of tools for several agents
   ([Learn: What is Toolbox](https://learn.microsoft.com/azure/foundry/agents/concepts/toolbox-overview)):
-  [T3-01](/docs/workshop-guide/orchestrate-and-connect/t3-01).- **Agent to agent (A2A)** delegation: [T3-02](/docs/workshop-guide/orchestrate-and-connect/t3-02).
+  [T3-01](/docs/workshop-guide/orchestrate-and-connect/t3-01).
+- **Agent to agent (A2A)** delegation: [T3-02](/docs/workshop-guide/orchestrate-and-connect/t3-02).
 - **Routines** for scheduled agent work (preview): [T3-04](/docs/workshop-guide/orchestrate-and-connect/t3-04).
 - **External agents** registered and traced in Foundry: [T3-05](/docs/workshop-guide/orchestrate-and-connect/t3-05).
 
@@ -96,7 +98,8 @@ Planned for this release; see the note at the top of this page for what is done.
 - **Policy controls, hooks and spec-driven tests:** [T5-02](/docs/workshop-guide/secure-and-govern/t5-02).
 - **Egress control** for hosted agents
   ([Learn: network egress controls](https://learn.microsoft.com/azure/foundry/agents/how-to/add-hosted-agent-guardrails#network-egress-controls)):
-  [T5-06](/docs/workshop-guide/secure-and-govern/t5-06).- Electives for agent identity, an AI gateway, tool policy and audit.
+  [T5-06](/docs/workshop-guide/secure-and-govern/t5-06).
+- Electives for agent identity, an AI gateway, tool policy and audit.
 
 ### T6 Ship and operate
 
@@ -111,7 +114,8 @@ Planned for this release; see the note at the top of this page for what is done.
 - **Model router** with cost comparison: [T7-01](/docs/workshop-guide/models-and-multimodal/t7-01).
 - **Decision models** with calibrated confidence scores
   ([Microsoft-Decision-1.1 GA announcement](https://aka.ms/decision-model-ga)):
-  [T7-02](/docs/workshop-guide/models-and-multimodal/t7-02).- Electives for model bake-offs, reinforcement fine-tuning, voice and Foundry Local.
+  [T7-02](/docs/workshop-guide/models-and-multimodal/t7-02).
+- Electives for model bake-offs, reinforcement fine-tuning, voice and Foundry Local.
 
 ### T8 Bring your own use case
 
