@@ -19,19 +19,28 @@
     "agent-framework/workflows/8-magentic-investment-research.ipynb",
     "agent-framework/workflows/9-workflow-as-agent-reflection-pattern.ipynb"
   ],
-  "fsiScenario": "Existing scenarios",
+  "fsiScenario": "Contoso Bank and Caldova Financial review synthetic loans, portfolios and customer communications with explicit workflow steps and review pauses.",
   "igniteIds": [],
   "codeSources": [
     {
-      "label": "Agent Framework Python samples",
-      "url": "https://github.com/microsoft/agent-framework/tree/main/python/samples"
+      "label": "Agent Framework 1.27 workflow samples (MIT)",
+      "url": "https://github.com/microsoft/agent-framework/tree/python-1.27.0/python/samples/03-workflows"
     }
   ],
-  "requires": [],
+  "requires": [
+    "RC-PYTHON",
+    "RC-PINS",
+    "RC-ENV",
+    "RC-AZURE-LOGIN",
+    "RC-FOUNDRY-ENDPOINT",
+    "RC-MODEL-CHAT",
+    "RC-REGION-QUOTA",
+    "RC-RBAC"
+  ],
   "dependencies": [
     "T0-01"
   ],
-  "lastValidated": null,
+  "lastValidated": "2026-12-15",
   "docPath": "/docs/workshop-guide/orchestrate-and-connect/t3-06",
   "statusNote": "GA",
   "tierNote": "",

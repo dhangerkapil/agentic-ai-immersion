@@ -1,87 +1,56 @@
-# 🔄 Workflows
+# Agent Framework workflows
 
-This folder contains examples demonstrating workflow orchestration patterns with Azure AI agents using the Microsoft Agent Framework.
+These nine lessons use synthetic banking and investment scenarios to make agent handoffs, review pauses and terminal outputs visible. They follow the MIT-licensed [Agent Framework 1.27 workflow samples](https://github.com/microsoft/agent-framework/tree/python-1.27.0/python/samples/03-workflows). No lesson makes a real credit decision, sends a payment or publishes a customer message.
 
-## 🧠 What are Workflows?
+## Lessons
 
-**Workflows** enable you to orchestrate multiple agents, executors, and human-in-the-loop interactions in complex business processes. They provide graph-based execution, streaming responses, and support for patterns like sequential processing, reflection, and multi-agent coordination.
+| Notebook | Synthetic scenario | What its assertions check |
+|---|---|---|
+| [1 · Streaming agents](1-azure-ai-agents-streaming.ipynb) | Contoso Bank credit-card application | The selected underwriter emits non-empty output |
+| [2 · Streaming portfolio review](2-azure-chat-agents-streaming.ipynb) | Caldova Financial portfolio concentration | The selected risk advisor emits non-empty output |
+| [3 · Sequential agents](3-sequential-agents-loan-application.ipynb) | Contoso Bank auto-loan application | Both participants return completed responses |
+| [4 · Custom executor](4-sequential-custom-executors-compliance.ipynb) | Loan advice with a workshop disclosure | A terminal AgentResponse includes the inserted disclosure |
+| [5 · Human input](5-credit-limit-with-human-input.ipynb) | Synthetic credit-limit request | The typed proposal is in range and the review terminates |
+| [6 · Workflow as agent](6-workflow-as-agent-human-in-the-loop-transaction-review.ipynb) | Woodgrove Bank transfer review | A request-info pause is correlated with its synthetic response |
+| [7 · Magentic plan review](7-magentic-compliance-review-with-human-input.ipynb) | Two fictional sustainable funds | A plan-review request occurs and the resumed run returns output |
+| [8 · Magentic research](8-magentic-investment-research.ipynb) | Fixed fictional portfolio | A bounded research run produces terminal output |
+| [9 · Reflection](9-workflow-as-agent-reflection-pattern.ipynb) | Synthetic savings-product explanation | The bounded review cycle returns text or an escalation |
 
-## 📓 Available Notebooks
+Non-empty model output establishes that the workflow ran; it does not establish factual accuracy, suitability or legal compliance. Notebook 4 checks insertion of a fixed disclosure string, not compliance with a regulation. Notebooks 7–8 use the supplied dataset and have no web-research tool.
 
-| # | Notebook | Industry Use Case | Key Concepts |
-|---|----------|--------------|--------------|
-| 1 | [`1-azure-ai-agents-streaming.ipynb`](1-azure-ai-agents-streaming.ipynb) | Real-time Trading Updates | Streaming with AzureAIAgentClient |
-| 2 | [`2-azure-chat-agents-streaming.ipynb`](2-azure-chat-agents-streaming.ipynb) | Customer Support Chat | Streaming with AzureOpenAIChatClient |
-| 3 | [`3-sequential-agents-loan-application.ipynb`](3-sequential-agents-loan-application.ipynb) | Loan Application Processing | Sequential agent pipeline |
-| 4 | [`4-sequential-custom-executors-compliance.ipynb`](4-sequential-custom-executors-compliance.ipynb) | Loan Advisory with Compliance | Custom executors after agents |
-| 5 | [`5-credit-limit-with-human-input.ipynb`](5-credit-limit-with-human-input.ipynb) | Credit Limit Approval | Human-in-the-loop decisions |
-| 6 | [`6-workflow-as-agent-human-in-the-loop-transaction-review.ipynb`](6-workflow-as-agent-human-in-the-loop-transaction-review.ipynb) | Wire Transfer Authorization | Workflow-as-agent with escalation |
-| 7 | [`7-magentic-compliance-review-with-human-input.ipynb`](7-magentic-compliance-review-with-human-input.ipynb) | Investment Plan Compliance Review | Magentic multi-agent with human approval |
-| 8 | [`8-magentic-investment-research.ipynb`](8-magentic-investment-research.ipynb) | Investment Research Analysis | Magentic multi-agent orchestration |
-| 9 | [`9-workflow-as-agent-reflection-pattern.ipynb`](9-workflow-as-agent-reflection-pattern.ipynb) | Customer Communication Quality | Reflection pattern with review loop |
+## Prerequisites and running
 
-## 🚀 Prerequisites
+Use Python 3.13 and the repo's hashed `requirements.txt`; do not install the `agent-framework` meta-package. Select the `agentic-ai-immersion` Jupyter kernel. Sign in with `az login` and set these values in the repo-root `.env`:
 
-1. **Azure CLI Authentication**:
-   ```bash
-   az login
-   ```
+```dotenv
+FOUNDRY_PROJECT_ENDPOINT=https://<account>.services.ai.azure.com/api/projects/<project>
+FOUNDRY_MODEL=<deployed-chat-model-name>
+```
 
-2. **Environment Variables** (in root `.env` file):
-   ```
-   AZURE_OPENAI_ENDPOINT=your-openai-endpoint
-   AZURE_OPENAI_CHAT_DEPLOYMENT_NAME=gpt-5.4
-   FOUNDRY_PROJECT_ENDPOINT=your-project-endpoint
-   ```
+The signed-in identity needs project and model access; see [Foundry RBAC](https://learn.microsoft.com/azure/ai-foundry/concepts/rbac-azure-ai-foundry). Each notebook loads the root environment with `load_dotenv(find_dotenv())` and uses synchronous `AzureCliCredential`. Readiness checks are listed in [module T3-06](https://dhangerkapil.github.io/agentic-ai-immersion/docs/workshop-guide/orchestrate-and-connect/t3-06).
 
-## 🎓 Learning Path
+Run cells in order, then **Validate** and **Cleanup**. Use a fresh kernel per lesson. Each notebook creates local agent/workflow objects and consumes model tokens, without deploying an agent. Function-owned clients close in `finally`; notebooks with a shared client have an explicit cleanup cell that should also be run after an error.
 
-| Level | Notebooks | Focus |
-|-------|-----------|-------|
-| **Beginner** | 1 (Streaming) → 2 (Chat Streaming) | Basic workflow and streaming patterns |
-| **Intermediate** | 3 (Sequential) → 4 (Custom Executors) | Agent pipelines and custom processing |
-| **Advanced** | 5, 6 (Human-in-the-loop) → 7, 8 (Magentic) → 9 (Reflection) | Complex orchestration patterns |
+Notebooks 5 and 7 request interactive review input. For automated validation, explicitly set `WORKSHOP_NONINTERACTIVE=1`: notebook 5 simulates a decline, and notebook 7 simulates plan approval. Both label this as a fixture, never a real human decision. Notebook 6 always uses a labeled synthetic manager response. These examples do not persist approval across a kernel restart; persistence is a separate [checkpointing pattern](https://learn.microsoft.com/agent-framework/workflows/checkpoints).
 
-## 🔧 Workflow Patterns
+## Current API patterns
 
-| Pattern | Description | Example Notebook |
-|---------|-------------|------------------|
-| **Streaming** | Real-time token streaming responses | 1, 2 |
-| **Sequential** | Linear agent-to-agent handoff | 3, 4 |
-| **Human-in-the-loop** | Pause for human approval/input | 5, 6, 7 |
-| **Magentic** | Multi-agent collaboration with manager | 7, 8 |
-| **Reflection** | Self-review and improvement loop | 9 |
-| **Workflow-as-Agent** | Embed workflow within agent interface | 6, 9 |
+Construct `Agent(client=FoundryChatClient(...), ...)`, build graph edges with `WorkflowBuilder(start_executor=...).add_edge(...)`, and consume `WorkflowEvent` values from `workflow.run(..., stream=True)`. The API method `workflow.run` is distinct from the telemetry span name `invoke_workflow`. See the [streaming sample](https://github.com/microsoft/agent-framework/blob/python-1.27.0/python/samples/03-workflows/agents/azure_ai_agents_streaming.py).
 
-## 🔍 Key APIs Used
+`SequentialBuilder(participants=[...])` carries conversation context between participants. A terminal custom executor yields an `AgentResponse`; see [the custom executor contract](https://github.com/microsoft/agent-framework/blob/python-1.27.0/python/samples/03-workflows/orchestrations/sequential_custom_executors.py). Human input uses `ctx.request_info` and `@response_handler`; `MagenticBuilder(enable_plan_review=True, ...)` exposes plan review. Each notebook links its matching public sample under **References**.
 
-| API | Purpose | Notebook |
-|-----|---------|----------|
-| `WorkflowBuilder` | Define workflow graph | All |
-| `register_executor()` | Add executors to workflow | 3, 4, 6, 9 |
-| `with_edge()` | Define execution flow | All |
-| `ctx.request_info()` | Request human input | 5, 6, 7 |
-| `@response_handler` | Handle human responses | 5, 6, 7 |
-| `MagenticBuilder` | Build multi-agent workflows | 7, 8 |
-| `AgentResponseUpdate` | Emit streaming responses | 6, 9 |
-| `AgentRunUpdateEvent` | Add events to context | 6, 9 |
+## Troubleshooting
 
-## 💼 Business Use Cases
+- Authentication or 403: repeat `az login` in the intended tenant and check project/model RBAC. Never substitute an API key.
+- 404 model/endpoint: check the project endpoint and deployment name, not the model family name.
+- 429: wait for the stated retry interval or use an approved deployment with quota. Magentic and reflection make several model calls.
+- A review waits: answer the displayed input, or deliberately opt into the labeled automation fixture before starting.
+- No output or a failed assertion: retain the error and rerun from a fresh kernel after fixing the cause. A printed progress line is not a pass.
 
-| Use Case | Business Value | Notebook |
-|----------|----------------|----------|
-| **Real-time Data Updates** | Stream live data and analysis | 1 |
-| **Customer Support Chat** | Interactive customer support | 2 |
-| **Application Processing** | End-to-end application workflow | 3 |
-| **Advisory with Compliance** | Custom compliance checks post-analysis | 4 |
-| **Approval Workflow** | Risk-based approval with human review | 5 |
-| **High-Value Authorization** | High-value transaction escalation | 6 |
-| **Plan Compliance Review** | Ensure compliance before execution | 7 |
-| **Multi-Agent Research** | Multi-analyst collaboration for research | 8 |
-| **Communication Quality** | Review and improve communications | 9 |
+## References
 
-## 📚 Related Resources
-
-- [Agent Framework Documentation](https://learn.microsoft.com/en-us/agent-framework/overview/agent-framework-overview)
-- [Workflow Orchestration Guide](https://learn.microsoft.com/en-us/agent-framework/user-guide/workflows/workflow-orchestration)
-- [Agent Framework GitHub](https://github.com/microsoft/agent-framework)
+- [Agent Framework workflow samples (1.27)](https://github.com/microsoft/agent-framework/tree/python-1.27.0/python/samples/03-workflows)
+- [Workflows overview](https://learn.microsoft.com/agent-framework/workflows/)
+- [Sequential orchestration](https://learn.microsoft.com/agent-framework/workflows/orchestrations/sequential)
+- [Human-in-the-loop](https://learn.microsoft.com/agent-framework/workflows/human-in-the-loop)
+- [Magentic orchestration](https://learn.microsoft.com/agent-framework/workflows/orchestrations/magentic)
