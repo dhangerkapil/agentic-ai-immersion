@@ -1,6 +1,6 @@
 {
   "id": "T2-02",
-  "title": "Foundry IQ knowledge graphs",
+  "title": "Foundry IQ knowledge graphs (doc only)",
   "track": "T2",
   "block": "T2-elective",
   "tier": "elective",
@@ -8,9 +8,7 @@
   "availability": "planned",
   "level": 300,
   "timeMinutes": 30,
-  "notebooks": [
-    "knowledge-and-data/1-foundry-iq-knowledge-graphs.ipynb"
-  ],
+  "notebooks": [],
   "fsiScenario": "AML beneficial-ownership entity graph (GQL)",
   "igniteIds": [
     "A407",
@@ -19,17 +17,34 @@
   ],
   "codeSources": [
     {
-      "label": "Ignite LAB673 lab repo",
+      "label": "Ignite LAB673 lab repo (entity graphs, GQL)",
       "url": "https://github.com/microsoft/ignite26-LAB673"
+    },
+    {
+      "label": "Microsoft IQ launch blog",
+      "url": "https://aka.ms/miq-ignitelaunchblog"
     }
   ],
-  "requires": [],
+  "requires": [
+    "RC-PYTHON",
+    "RC-PINS",
+    "RC-ENV",
+    "RC-AZURE-LOGIN",
+    "RC-FOUNDRY-ENDPOINT",
+    "RC-MODEL-CHAT",
+    "RC-MODEL-EMBEDDING",
+    "RC-REGION-QUOTA",
+    "RC-RBAC",
+    "RC-SEARCH",
+    "RC-STORAGE-NETWORK",
+    "RC-PREVIEW"
+  ],
   "dependencies": [
     "T0-01"
   ],
   "lastValidated": null,
   "docPath": "/docs/workshop-guide/knowledge-memory-context/t2-02",
-  "statusNote": "Preview",
+  "statusNote": "Design walkthrough; knowledge graphs preview, ontology private preview (Search API 2026-11-01-preview)",
   "tierNote": "",
-  "changeType": "New"
+  "changeType": "New (doc only)"
 }

@@ -8,7 +8,7 @@ The module pages in the workshop guide explain why each module matters, the step
 |---|---|---|---|---|
 | [`4-content-understanding.ipynb`](4-content-understanding.ipynb) | [T2-07 Content understanding](https://dhangerkapil.github.io/agentic-ai-immersion/docs/workshop-guide/knowledge-memory-context/t2-07) | Core | GA | Mortgage and KYC packet intake: Content Understanding `prebuilt-layout`, typed fields from your chat deployment, grounding checks and KYC routing rules |
 
-More T2 modules (Foundry IQ knowledge graphs, Work IQ, Fabric data agent, Azure SQL hybrid search, Azure HorizonDB, Cosmos DB rerank) are planned; each needs its own data service, listed on its module page.
+Azure SQL hybrid search (T2-08) and Cosmos DB rerank (T2-10) are planned as notebooks here. Foundry IQ knowledge graphs (T2-02), Work IQ (T2-05), Fabric data agent (T2-06), Azure HorizonDB (T2-09) and Fabric Real-Time Intelligence (T2-12) are doc-only design walkthroughs: each needs a service or preview enrolment the workshop environment doesn't have, and its module page lists what to set up.
 
 ## Before you start
 
