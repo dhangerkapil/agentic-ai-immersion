@@ -5,7 +5,7 @@
   "block": "T7-elective",
   "tier": "elective",
   "status": "mixed",
-  "availability": "planned",
+  "availability": "available",
   "level": 300,
   "timeMinutes": 30,
   "notebooks": [
@@ -52,7 +52,7 @@
   "dependencies": [
     "T0-01"
   ],
-  "lastValidated": null,
+  "lastValidated": "2026-12-15",
   "docPath": "/docs/workshop-guide/models-and-multimodal/t7-05",
   "statusNote": "GA (GPT Live, handoff and SIP preview; not used)",
   "tierNote": "",
