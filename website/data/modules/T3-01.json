@@ -5,7 +5,7 @@
   "block": "T3-core",
   "tier": "core",
   "status": "mixed",
-  "availability": "planned",
+  "availability": "available",
   "level": 300,
   "timeMinutes": 30,
   "notebooks": [
@@ -23,15 +23,32 @@
     {
       "label": "Ignite LTG1185 lab repo",
       "url": "https://github.com/microsoft/ignite26-LTG1185"
+    },
+    {
+      "label": "SDK toolbox CRUD (2.12 source)",
+      "url": "https://github.com/Azure/azure-sdk-for-python/blob/e5345c9da5382ac718401360bd48bda350e3e3c3/sdk/ai/azure-ai-projects/samples/toolboxes/sample_toolboxes_crud.py"
+    },
+    {
+      "label": "SDK toolbox search (2.12 source)",
+      "url": "https://github.com/Azure/azure-sdk-for-python/blob/e5345c9da5382ac718401360bd48bda350e3e3c3/sdk/ai/azure-ai-projects/samples/agents/tools/sample_toolboxes_with_search.py"
     }
   ],
-  "requires": [],
+  "requires": [
+    "RC-PYTHON",
+    "RC-PINS",
+    "RC-ENV",
+    "RC-AZURE-LOGIN",
+    "RC-FOUNDRY-ENDPOINT",
+    "RC-MODEL-CHAT",
+    "RC-RBAC",
+    "RC-PREVIEW"
+  ],
   "dependencies": [
     "T0-01"
   ],
-  "lastValidated": null,
+  "lastValidated": "2026-12-15",
   "docPath": "/docs/workshop-guide/orchestrate-and-connect/t3-01",
-  "statusNote": "CRUD GA; tool policy preview",
+  "statusNote": "Toolbox CRUD GA; tool search treated Preview because the pinned SDK sample still labels it preview; control-plane tool policy preview",
   "tierNote": "",
   "changeType": "New"
 }

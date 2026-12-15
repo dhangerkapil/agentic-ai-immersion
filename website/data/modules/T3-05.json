@@ -5,7 +5,7 @@
   "block": "T3-elective",
   "tier": "elective",
   "status": "ga",
-  "availability": "planned",
+  "availability": "available",
   "level": 300,
   "timeMinutes": 30,
   "notebooks": [
@@ -21,15 +21,31 @@
     {
       "label": "foundry-samples",
       "url": "https://github.com/microsoft-foundry/foundry-samples"
+    },
+    {
+      "label": "SDK external-agent registration (2.12 source)",
+      "url": "https://github.com/Azure/azure-sdk-for-python/blob/e5345c9da5382ac718401360bd48bda350e3e3c3/sdk/ai/azure-ai-projects/samples/agents/sample_external_agents_crud.py"
+    },
+    {
+      "label": "OpenTelemetry Python propagation",
+      "url": "https://opentelemetry.io/docs/languages/python/propagation/"
     }
   ],
-  "requires": [],
+  "requires": [
+    "RC-PYTHON",
+    "RC-PINS",
+    "RC-ENV",
+    "RC-AZURE-LOGIN",
+    "RC-FOUNDRY-ENDPOINT",
+    "RC-RBAC",
+    "RC-APP-INSIGHTS"
+  ],
   "dependencies": [
     "T0-01"
   ],
-  "lastValidated": null,
+  "lastValidated": "2026-12-15",
   "docPath": "/docs/workshop-guide/orchestrate-and-connect/t3-05",
-  "statusNote": "GA",
+  "statusNote": "External registration GA in SDK 2.12; metadata only, no hosted invocation endpoint",
   "tierNote": "App Insights",
   "changeType": "New"
 }
