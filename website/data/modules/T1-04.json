@@ -40,7 +40,7 @@
   "dependencies": [
     "T0-01"
   ],
-  "lastValidated": null,
+  "lastValidated": "2026-12-15",
   "docPath": "/docs/workshop-guide/build-agents-and-tools/t1-04",
   "statusNote": "GA (`WebIQPreviewTool` preview)",
   "tierNote": "",
