@@ -126,6 +126,17 @@ def test_deploy_failed_build_leaves_routing_untouched(monkeypatch):
     assert agents.updated == []
 
 
+def test_deploy_deleting_version_raises_without_routing(monkeypatch):
+    import pytest
+
+    deploy = _load_script("scripts/deploy_agent.py")
+    monkeypatch.setattr(deploy.time, "sleep", lambda _: None)
+    agents = _FakeAgents(["creating", "deleting"])
+    with pytest.raises(RuntimeError, match="deleting"):
+        deploy.deploy(_fake_client(agents), "concierge", "gpt-test", "")
+    assert agents.updated == []
+
+
 def test_wait_until_active_times_out(monkeypatch):
     import pytest
 
