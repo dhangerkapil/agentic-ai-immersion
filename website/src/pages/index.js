@@ -111,7 +111,7 @@ export default function Home() {
                   <span>{t.moduleCount} modules</span>
                   <span>{formatHours(t.timeMinutes)}</span>
                 </p>
-                <p className="aai-tile__tiers" aria-label={`${t.tiers.core} Core, ${t.tiers.elective} Elective, ${t.tiers.demo} Demo`}>
+                <p className="aai-tile__tiers">
                   <span className="aai-badge aai-badge--tier-core">{t.tiers.core} Core</span>
                   <span className="aai-badge aai-badge--tier-elective">{t.tiers.elective} Elective</span>
                   <span className="aai-badge aai-badge--tier-demo">{t.tiers.demo} Demo</span>
