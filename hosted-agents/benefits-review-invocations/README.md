@@ -40,7 +40,7 @@ change creates a new version, so select the latest active version in the portal.
 
 ## Test the Azure deployment
 
-This is the **Invocations** protocol: send one structured benefits program, get one Markdown review back. The payload must be **JSON with a `message` field** (a plain string returns HTTP 500 — the server calls `request.json()`). The reply is JSON `{"response": "..."}`. The next `azure-ai-agentserver-invocations` release changes the request body to `{"messages": [...]}`; this sample pins the current release, so keep `{"message": ...}` until you bump that pin.
+This is the **Invocations** protocol: send one structured benefits program, get one Markdown review back. The payload must be **JSON with a `message` field** (malformed JSON, a non-object body or a missing/non-string `message` returns HTTP 400 — the `agent-framework-foundry-hosting` Invocations parser validates the body). The reply is JSON `{"response": "..."}`. The request format is defined by `agent-framework-foundry-hosting`, not by `azure-ai-agentserver-invocations`; this sample pins the current release, so keep `{"message": ...}` and re-test the request body whenever you bump the `agent-framework-foundry-hosting` pin.
 
 ```powershell
 $Endpoint = $env:FOUNDRY_PROJECT_ENDPOINT.TrimEnd("/")

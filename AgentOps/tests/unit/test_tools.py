@@ -107,7 +107,7 @@ def test_deploy_uploads_named_zip_and_routes_only_after_active(monkeypatch):
 
     deploy = _load_script("scripts/deploy_agent.py")
     monkeypatch.setattr(deploy.time, "sleep", lambda _: None)
-    agents = _FakeAgents(["building", "building", "active"])
+    agents = _FakeAgents(["creating", "creating", "active"])
     assert deploy.deploy(_fake_client(agents), "concierge", "gpt-test", "") == "3"
     filename, _, content_type = _normalize_multipart_file_entry("code", agents.created_code, 0)
     assert filename == "concierge.zip" and content_type == "application/octet-stream"
@@ -120,7 +120,7 @@ def test_deploy_failed_build_leaves_routing_untouched(monkeypatch):
 
     deploy = _load_script("scripts/deploy_agent.py")
     monkeypatch.setattr(deploy.time, "sleep", lambda _: None)
-    agents = _FakeAgents(["building", "failed"])
+    agents = _FakeAgents(["creating", "failed"])
     with pytest.raises(RuntimeError, match="failed"):
         deploy.deploy(_fake_client(agents), "concierge", "gpt-test", "")
     assert agents.updated == []
@@ -132,7 +132,7 @@ def test_wait_until_active_times_out(monkeypatch):
     deploy = _load_script("scripts/deploy_agent.py")
     monkeypatch.setattr(deploy.time, "sleep", lambda _: None)
     with pytest.raises(TimeoutError):
-        deploy.wait_until_active(_fake_client(_FakeAgents(["building"])), "concierge", "3", timeout_seconds=0)
+        deploy.wait_until_active(_fake_client(_FakeAgents(["creating"])), "concierge", "3", timeout_seconds=0)
 
 
 def test_rollback_refuses_inactive_version():

@@ -52,7 +52,7 @@ PROTOCOL_VERSION = "2.0.0"
 PACKAGE_FILES = ("requirements.txt",)
 PACKAGE_DIRS = ("src",)
 ACTIVE = "active"
-TERMINAL_FAILURES = frozenset({"failed", "deleted", "canceled", "cancelled"})
+CREATING = "creating"
 BUILD_TIMEOUT_SECONDS = 1200
 POLL_SECONDS = 15
 SMOKE_PROMPT = "Which benefits categories do you help with? Answer in one sentence."
@@ -118,14 +118,14 @@ def wait_until_active(
     timeout_seconds: float = BUILD_TIMEOUT_SECONDS,
     poll_seconds: float = POLL_SECONDS,
 ) -> None:
-    """Poll the version until the remote build is active; raise on a terminal state or timeout."""
+    """Poll the version until the remote build is active; raise on any other non-creating state or timeout."""
     deadline = time.monotonic() + timeout_seconds
     while True:
         status = version_status(client, agent_name, version)
         print(f"Version {version} status: {status}")
         if status == ACTIVE:
             return
-        if status in TERMINAL_FAILURES:
+        if status != CREATING:
             raise RuntimeError(f"Agent '{agent_name}' version {version} ended with status '{status}'")
         if time.monotonic() >= deadline:
             raise TimeoutError(f"Agent '{agent_name}' version {version} not active after {timeout_seconds}s")

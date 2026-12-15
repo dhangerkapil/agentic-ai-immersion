@@ -28,6 +28,9 @@ jobs:
         working-directory: AgentOps
     env:
       FOUNDRY_PROJECT_ENDPOINT: ${{ vars.FOUNDRY_PROJECT_ENDPOINT }}
+      AZURE_AI_MODEL_DEPLOYMENT_NAME: ${{ vars.AZURE_AI_MODEL_DEPLOYMENT_NAME }}
+      # Pass the dispatch input through env (never inline it into the script text).
+      AGENT_VERSION: ${{ inputs.agent_version }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -41,4 +44,6 @@ jobs:
           tenant-id: ${{ secrets.AZURE_TENANT_ID }}
           subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
       - name: Route traffic to the known-good version
-        run: python scripts/deploy_agent.py rollback --version "${{ github.event.inputs.agent_version }}"
+        run: python scripts/deploy_agent.py rollback --version "$AGENT_VERSION"
+      - name: Hosted smoke test (confirms the rolled-back version serves)
+        run: python scripts/deploy_agent.py smoke --expect-version "$AGENT_VERSION"
