@@ -56,8 +56,11 @@ No. All sample data is synthetic. Never bring customer or personal data into the
 
 ## What do Preview and the status badges mean?
 
-Each module shows a status. Preview features can change before general availability, so a module may need an update after a
-service change. A module marked Blocked is known not to run today and says why. See
+Each module page shows three separate things. The **status badge** (GA, Preview or Mixed) is the state of the product
+features it uses; preview features can change before general availability. The **availability badge** (Available or Planned)
+says whether the module's content exists yet. The **Last validated** date says when it last ran end to end; a known problem
+is described next to the status badge. **Blocked**, like Done and Skipped, is only your own progress in the tracker, stored in
+your browser. See
 [What's new: Ignite 2026](/docs/workshop-guide/whats-new-ignite-2026) for current status notes.
 
 ## Can I work offline or at my own pace?

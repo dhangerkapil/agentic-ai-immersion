@@ -37,8 +37,9 @@ quota, so fix those early with the
 ## What do I do when a module fails in the room?
 
 Use the [troubleshooting runbook](/docs/workshop-guide/delivery-guide#troubleshooting-runbook). If you can't fix it in a few
-minutes, switch the attendee to pair with a neighbour and log the issue. If a module is marked Blocked, demo it from the
-recorded output or skip it, and say why.
+minutes, switch the attendee to pair with a neighbour, and ask them to mark the module **Blocked** in their tracker with a
+note. If the module page reports a known issue next to its status badge, demo it from your own environment or skip it, and
+say why.
 
 ## How do I run the demo modules?
 
@@ -48,4 +49,11 @@ permissions for them. The [facilitation guide](/docs/workshop-guide/facilitation
 ## How do I update a module's last-validated date?
 
 Run the module end to end, then update `lastValidated` in its `website/data/modules/<ID>.json` file and open a pull request with the run
-output. Keep the status label honest: if it no longer runs, mark it Blocked with the reason.
+output. Keep the labels honest. `status` (`ga`, `preview` or `mixed`) describes the product features, so change it only when
+the features change. If the module no longer runs:
+
+1. Leave `lastValidated` at the last date it passed.
+2. Add the problem to `statusNote`, with the date and a link to a GitHub issue, for example
+   `"Known issue (2026-12-14): search index creation returns 403; see issue #123"`. It shows next to the status badge.
+3. If attendees can't run any of it, set `availability` to `planned` so the tracker and the agendas stop offering it.
+4. Run `node scripts/build-catalog.mjs` in `website/`; it validates the file against `website/data/schemas/module.schema.json`.

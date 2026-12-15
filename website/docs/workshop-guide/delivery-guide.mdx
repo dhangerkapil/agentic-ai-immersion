@@ -158,7 +158,9 @@ attendees, so the session does not stall on one person's error.
 These numbers come from the module catalog, so they update when a module changes. Each cell shows the time and the number of
 modules. Planned modules are listed but not yet runnable; check the tracker before you fix an agenda.
 
-<TrackTimeTable />
+<div role="region" aria-label="Time estimates per track (scrolls horizontally)" tabIndex={0} style={{overflowX: 'auto'}}>
+  <TrackTimeTable />
+</div>
 
 Add about 25 % for breaks, sign-in problems and discussion. A track session is easier to run when it stays under three hours.
 
@@ -298,7 +300,7 @@ Confirm each item at the scoping call and verify it with the readiness check.
 **Role assignments** (run `scripts/setup-permissions.ps1`, which assigns them idempotently and prints the undo for each)
 
 - [ ] Each attendee: **Foundry User** (role ID `53ca6127-db72-4b80-b1b0-d745d6d5456d`, formerly Azure AI User) on the Foundry account, **Cognitive Services OpenAI User**, **Storage Blob Data
-      Contributor** on the project storage, and **Search Index Data Contributor** and **Search Index Data Reader** on the
+      Contributor** on the project storage, and **Search Service Contributor**, **Search Index Data Contributor** and **Search Index Data Reader** on the
       search service.
 - [ ] The project and search managed identities: the roles the script assigns for indexing and evaluation.
 - [ ] For hosted agents (T6): **Foundry Project Manager** to deploy, and **Foundry Agent Consumer** or **Foundry User** to
@@ -355,7 +357,7 @@ Consolidated from the folder READMEs. Module pages list module-specific errors.
 | Hosted agent version is `failed` | Startup or packaging error | Read the version's `error.message`; keep the code package flat with explicit pins. |
 | `424 session_not_ready` on a hosted agent | Container did not become ready | Stream the session log stream, fix startup, deploy a new version. |
 | HTTP 500 from an Invocations endpoint | Body is not JSON | Send a JSON body, for example `{"message": "..."}`. |
-| Redis connection error | Redis not running or wrong connection string | Start Redis (the dev container includes it) and check the connection string. |
+| Redis connection error | Redis not running or wrong connection string | The dev container does not include Redis. Start a local one with Docker: `docker run -d --name redis-workshop -p 6379:6379 redis:7-alpine` (see the repository README, Step 6), then check the connection string. |
 | `azd ai agent` not found | Extension missing | [Install or update azd](https://learn.microsoft.com/azure/developer/azure-developer-cli/install-azd), then the agents extension. |
 
 ## Outputs
