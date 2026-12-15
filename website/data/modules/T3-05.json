@@ -45,7 +45,7 @@
   ],
   "lastValidated": "2026-12-15",
   "docPath": "/docs/workshop-guide/orchestrate-and-connect/t3-05",
-  "statusNote": "External registration GA in SDK 2.12; metadata only, no hosted invocation endpoint",
+  "statusNote": "External registration GA in SDK 2.12; metadata only, no hosted invocation endpoint. The recorded live validation used the previous workshop environment. The new primary environment has not yet been validated for this module.",
   "tierNote": "App Insights",
   "changeType": "New"
 }
