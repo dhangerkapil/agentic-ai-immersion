@@ -5,7 +5,7 @@
   "block": "T1-core",
   "tier": "core",
   "status": "ga",
-  "availability": "planned",
+  "availability": "available",
   "level": 300,
   "timeMinutes": 30,
   "notebooks": [
@@ -17,15 +17,27 @@
   ],
   "codeSources": [
     {
-      "label": "Agent Framework Python samples",
-      "url": "https://github.com/microsoft/agent-framework/tree/main/python/samples"
+      "label": "Agent Framework 1.27 harness samples",
+      "url": "https://github.com/microsoft/agent-framework/tree/python-1.27.0/python/samples/02-agents/harness"
+    },
+    {
+      "label": "Approval with sessions",
+      "url": "https://github.com/microsoft/agent-framework/blob/python-1.27.0/python/samples/02-agents/tools/function_tool_with_approval_and_sessions.py"
     }
   ],
-  "requires": [],
+  "requires": [
+    "RC-PYTHON",
+    "RC-PINS",
+    "RC-ENV",
+    "RC-AZURE-LOGIN",
+    "RC-FOUNDRY-ENDPOINT",
+    "RC-MODEL-CHAT",
+    "RC-RBAC"
+  ],
   "dependencies": [
     "T0-01"
   ],
-  "lastValidated": null,
+  "lastValidated": "2026-12-15",
   "docPath": "/docs/workshop-guide/build-agents-and-tools/t1-11",
   "statusNote": "GA",
   "tierNote": "",

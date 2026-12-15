@@ -4,8 +4,8 @@
   "track": "T1",
   "block": "T1-elective",
   "tier": "elective",
-  "status": "mixed",
-  "availability": "planned",
+  "status": "preview",
+  "availability": "available",
   "level": 300,
   "timeMinutes": 30,
   "notebooks": [
@@ -18,17 +18,26 @@
   ],
   "codeSources": [
     {
-      "label": "copilot-sdk",
-      "url": "https://github.com/microsoft/copilot-sdk"
+      "label": "Copilot SDK Python API",
+      "url": "https://github.com/microsoft/copilot-sdk/blob/main/python/README.md"
+    },
+    {
+      "label": "Pinned Python package",
+      "url": "https://pypi.org/project/microsoft-copilot-sdk/2.0.14/"
     }
   ],
-  "requires": [],
+  "requires": [
+    "RC-PYTHON",
+    "RC-PINS",
+    "RC-PREVIEW",
+    "RC-GITHUB-COPILOT"
+  ],
   "dependencies": [
     "T0-01"
   ],
-  "lastValidated": null,
+  "lastValidated": "2026-12-15",
   "docPath": "/docs/workshop-guide/build-agents-and-tools/t1-12",
-  "statusNote": "GA per Book of News, Alpha on PyPI",
+  "statusNote": "Preview: announcement status and Python Alpha classifier conflict. Live Copilot/MCP passed 2026-12-15; OS sandbox isolation NOT TESTED.",
   "tierNote": "",
   "changeType": "New"
 }
