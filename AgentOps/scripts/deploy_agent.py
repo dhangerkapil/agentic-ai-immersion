@@ -3,12 +3,19 @@
 Deploy (CI on merge to main):
     python scripts/deploy_agent.py deploy
   Zips src/ + requirements.txt, calls agents.create_version_from_code(...) with a
-  HostedAgentDefinition (code configuration, protocol responses 2.0.0), then routes
-  100% of traffic to the new version with agents.update_details(...).
+  HostedAgentDefinition (code configuration, protocol responses 2.0.0), waits until the
+  remote build reports the version active, then routes 100% of traffic to it with
+  agents.update_details(...). A failed or timed-out build leaves routing unchanged.
 
 Rollback (manual workflow):
     python scripts/deploy_agent.py rollback --version <known-good version>
-  Routes 100% of traffic back to an existing version. Nothing is rebuilt or deleted.
+  Routes 100% of traffic back to an existing version whose status is active.
+  Nothing is rebuilt or deleted.
+
+Hosted smoke test (CI, after deploy):
+    python scripts/deploy_agent.py smoke
+  Sends one request to the agent's own endpoint (which routes 100% to the deployed
+  version) and requires a completed, non-empty response.
 
 Requires FOUNDRY_PROJECT_ENDPOINT and an Entra identity with the Azure AI User role.
 
@@ -21,6 +28,7 @@ import hashlib
 import io
 import json
 import os
+import time
 import zipfile
 from pathlib import Path
 
@@ -43,6 +51,12 @@ PROTOCOL = "responses"
 PROTOCOL_VERSION = "2.0.0"
 PACKAGE_FILES = ("requirements.txt",)
 PACKAGE_DIRS = ("src",)
+ACTIVE = "active"
+TERMINAL_FAILURES = frozenset({"failed", "deleted", "canceled", "cancelled"})
+BUILD_TIMEOUT_SECONDS = 1200
+POLL_SECONDS = 15
+SMOKE_PROMPT = "Which benefits categories do you help with? Answer in one sentence."
+SMOKE_MIN_CHARS = 10
 
 
 def load_config() -> dict:
@@ -86,24 +100,80 @@ def route_all_traffic(version: str) -> AgentEndpointConfig:
     )
 
 
+def code_stream(code: bytes, agent_name: str) -> io.BytesIO:
+    """The SDK requires the upload stream to carry a ``name`` ending in ``.zip`` (multipart filename)."""
+    stream = io.BytesIO(code)
+    stream.name = f"{agent_name}.zip"
+    return stream
+
+
+def version_status(client: AIProjectClient, agent_name: str, version: str) -> str:
+    return str(client.agents.get_version(agent_name=agent_name, agent_version=version)["status"])
+
+
+def wait_until_active(
+    client: AIProjectClient,
+    agent_name: str,
+    version: str,
+    timeout_seconds: float = BUILD_TIMEOUT_SECONDS,
+    poll_seconds: float = POLL_SECONDS,
+) -> None:
+    """Poll the version until the remote build is active; raise on a terminal state or timeout."""
+    deadline = time.monotonic() + timeout_seconds
+    while True:
+        status = version_status(client, agent_name, version)
+        print(f"Version {version} status: {status}")
+        if status == ACTIVE:
+            return
+        if status in TERMINAL_FAILURES:
+            raise RuntimeError(f"Agent '{agent_name}' version {version} ended with status '{status}'")
+        if time.monotonic() >= deadline:
+            raise TimeoutError(f"Agent '{agent_name}' version {version} not active after {timeout_seconds}s")
+        time.sleep(poll_seconds)
+
+
 def deploy(client: AIProjectClient, agent_name: str, model: str, toolbox_name: str) -> str:
     code = build_code_zip()
     details = client.agents.create_version_from_code(
         agent_name,
         definition=build_definition(model, toolbox_name),
-        code=io.BytesIO(code),
+        code=code_stream(code, agent_name),
         code_zip_sha256=hashlib.sha256(code).hexdigest(),
         description=f"Code deploy {os.environ.get('GITHUB_SHA', 'local')[:12]}",
     )
+    # Traffic moves only once the remote build is active; on failure the current routing is untouched.
+    wait_until_active(client, agent_name, details.version)
     client.agents.update_details(agent_name, agent_endpoint=route_all_traffic(details.version))
     print(f"Deployed '{agent_name}' version {details.version}; 100% of traffic routed to it.")
     return details.version
 
 
 def rollback(client: AIProjectClient, agent_name: str, version: str) -> None:
-    client.agents.get_version(agent_name, version)  # fail fast if the version does not exist
+    status = version_status(client, agent_name, version)
+    if status != ACTIVE:
+        raise RuntimeError(f"Refusing rollback: version {version} is '{status}', not '{ACTIVE}'")
     client.agents.update_details(agent_name, agent_endpoint=route_all_traffic(version))
     print(f"Rolled back '{agent_name}': 100% of traffic routed to version {version}.")
+
+
+def routed_versions(client: AIProjectClient, agent_name: str) -> list[tuple[str, int]]:
+    endpoint = client.agents.get(agent_name=agent_name).as_dict().get("agent_endpoint") or {}
+    rules = (endpoint.get("version_selector") or {}).get("version_selection_rules") or []
+    return [(str(r.get("agent_version")), int(r.get("traffic_percentage", 0))) for r in rules]
+
+
+def smoke(client: AIProjectClient, agent_name: str, model: str, expected_version: str = "") -> str:
+    """Invoke the hosted agent's endpoint and require a real answer from the routed version."""
+    if expected_version:
+        routes = routed_versions(client, agent_name)
+        if routes != [(expected_version, 100)]:
+            raise RuntimeError(f"Endpoint routing {routes} does not send 100% to version {expected_version}")
+    openai_client = client.get_openai_client(agent_name=agent_name)
+    response = openai_client.responses.create(input=SMOKE_PROMPT, model=model)
+    if response.status != "completed" or len(response.output_text.strip()) <= SMOKE_MIN_CHARS:
+        raise RuntimeError(f"Hosted smoke test failed: status={response.status!r}")
+    print("HOSTED SMOKE: PASS ->", response.output_text[:160])
+    return response.output_text
 
 
 def main() -> None:
@@ -112,6 +182,8 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("deploy")
+    sm = sub.add_parser("smoke", help="invoke the deployed hosted agent endpoint once")
+    sm.add_argument("--expect-version", default="", help="fail unless 100%% of traffic routes to this version")
     rb = sub.add_parser("rollback")
     rb.add_argument("--version", required=True)
     args = parser.parse_args()
@@ -120,12 +192,16 @@ def main() -> None:
     agent_name = os.environ.get("AGENT_NAME") or cfg["name"]
     model = os.environ.get("AZURE_AI_MODEL_DEPLOYMENT_NAME") or cfg["model"]
     toolbox_name = os.environ.get("TOOLBOX_NAME", "").strip()
-    with AIProjectClient(endpoint=os.environ["FOUNDRY_PROJECT_ENDPOINT"], credential=DefaultAzureCredential()) as client:
+    with AIProjectClient(
+        endpoint=os.environ["FOUNDRY_PROJECT_ENDPOINT"], credential=DefaultAzureCredential(), allow_preview=True
+    ) as client:
         if args.command == "deploy":
             version = deploy(client, agent_name, model, toolbox_name)
             if out := os.environ.get("GITHUB_OUTPUT"):
                 with open(out, "a", encoding="utf-8") as fh:
                     fh.write(f"agent_version={version}\n")
+        elif args.command == "smoke":
+            smoke(client, agent_name, model, args.expect_version)
         else:
             rollback(client, agent_name, args.version)
 

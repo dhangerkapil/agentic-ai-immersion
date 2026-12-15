@@ -7,14 +7,16 @@ agent** — an FSI **Employee Benefits Concierge**. Every artefact that affects 
 (prompt, config, tools, infra) is version-controlled, reviewed in a pull request, and
 deployed by automation. No one deploys from their laptop.
 
-> **Scope:** a working **single-project (dev)** deploy, with **test/prod promotion
-> documented as a reference**.
+> **Scope:** a **single-project (dev)** deploy pipeline, with **test/prod promotion
+> documented as a reference**. Status: the code-deploy, rollback and hosted smoke paths are
+> unit-tested offline; a live deploy/invoke receipt is still pending (see
+> `docs/agentbus-ignite-upgrade/evidence/X3/SUMMARY.md`).
 
 ## Why GitOps for agents?
 
 Prompts drift, tools change, models get upgraded — each can alter behaviour silently.
 Treating the agent definition as source code gives you review gates, automated validation,
-traceable deployments, and a tested rollback path.
+traceable deployments, and a rollback path.
 
 ## Repository structure
 
@@ -37,12 +39,14 @@ AgentOps/
 1. **validate.yml** (on PR) — validate config + prompts, run unit tests.
 2. **build-deploy.yml** (on merge) — publish the versioned toolbox, **code-deploy** the agent to **dev** with
    `scripts/deploy_agent.py deploy` (`agents.create_version_from_code(...)` with a `HostedAgentDefinition`:
-   runtime `python_3_13`, remote build, protocol `responses` **2.0.0**), route 100% of traffic to the new
-   version with `agents.update_details(...)`, then smoke-test. No image and no container registry.
+   runtime `python_3_13`, remote build, protocol `responses` **2.0.0**), wait until the remote build reports the
+   version **active**, route 100% of traffic to it with `agents.update_details(...)`, then run a **hosted** smoke
+   test (`deploy_agent.py smoke` calls the agent's own endpoint). A failed build leaves routing unchanged. No image
+   and no container registry.
 3. Promotion to **test** then **prod** runs the same steps against each environment's project behind GitHub
    **Environment approval gates** (reference job in `build-deploy.yml`).
 4. **rollback.yml** (manual) — `scripts/deploy_agent.py rollback --version <n>` routes all traffic back to an
-   existing known-good version (`update_details`). Versions are never deleted, so nothing is rebuilt.
+   existing known-good version that is **active** (`update_details`). Versions are never deleted, so nothing is rebuilt.
 
 > **Activating the workflows:** they live here for self-containment. GitHub Actions only runs
 > workflows from the **repository root** `.github/workflows/`. To run this pipeline, either use
@@ -55,7 +59,8 @@ AgentOps/
 # from AgentOps/, with the workshop venv active
 python scripts/validate_agent.py     # config + prompt validation (offline)
 pytest tests/unit -v                  # unit tests (offline)
-python scripts/smoke_test.py          # builds the agent + one live turn (needs az login)
+python scripts/smoke_test.py          # LOCAL: builds the agent in-process + one live model turn (needs az login)
+python scripts/deploy_agent.py smoke  # HOSTED: one request to the deployed agent endpoint (needs az login)
 ```
 
 Run the container locally: `pip install -r requirements.txt && python src/agents/agent.py`

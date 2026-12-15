@@ -58,8 +58,8 @@ jobs:
       - name: Code-deploy the agent to Foundry (dev)
         id: deploy
         run: python scripts/deploy_agent.py deploy
-      - name: Smoke test the deployment
-        run: python scripts/smoke_test.py
+      - name: Hosted smoke test (invokes the deployed agent endpoint)
+        run: python scripts/deploy_agent.py smoke --expect-version "${{ steps.deploy.outputs.agent_version }}"
 
   # --- Promotion to test/prod (reference) ---------------------------------------
   # Each environment is a separate Foundry project. Gate each promotion behind a
