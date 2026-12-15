@@ -28,7 +28,18 @@
       "url": "https://learn.microsoft.com/azure/foundry/openai/how-to/reinforcement-fine-tuning"
     }
   ],
-  "requires": [],
+  "requires": [
+    "RC-PYTHON",
+    "RC-PINS",
+    "RC-ENV",
+    "RC-AZURE-LOGIN",
+    "RC-FOUNDRY-ENDPOINT",
+    "RC-MODEL-CHAT",
+    "RC-REGION-QUOTA",
+    "RC-RBAC",
+    "RC-PREVIEW",
+    "RC-RFT"
+  ],
   "dependencies": [
     "T0-01"
   ],
