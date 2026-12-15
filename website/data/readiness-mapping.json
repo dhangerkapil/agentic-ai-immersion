@@ -712,8 +712,8 @@
       "modules": [
         "T1-12"
       ],
-      "description": "The Copilot exercise needs its CLI or SDK, an authenticated account and entitlement. Binary presence alone is not a license check. This checker does not automate that verification and returns UNKNOWN.",
-      "remediation": "Install the version required by the module and verify sign-in and Copilot entitlement in the intended account."
+      "description": "T1-12 needs the pinned Copilot SDK and matching runtime, Azure CLI sign-in and Azure model invocation access. It uses an Entra-authenticated Azure provider with GitHub model routing disabled; GitHub model entitlement is not required. This checker does not verify runtime compatibility or service access and returns UNKNOWN.",
+      "remediation": "Install the module's pinned SDK and matching runtime, configure its Azure endpoint and model, then verify Azure CLI sign-in and model invocation permission in the intended tenant."
     },
     {
       "id": "RC-LOCAL-MODEL",
