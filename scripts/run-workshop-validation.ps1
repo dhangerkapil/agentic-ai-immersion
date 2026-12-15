@@ -8,6 +8,14 @@
     SKIP and dry-run READY. Source notebooks and the committed validation report
     are not overwritten by default. Exit codes: 0 complete pass or valid plan,
     1 failures, 2 invalid input, 3 incomplete because items were skipped.
+.PARAMETER Timeout
+    Notebook execution limit per cell, in seconds (default 900). The entire
+    notebook command also has a wall-clock bound of Timeout + StartupTimeout
+    + 30 seconds (1110 seconds by default), including imports and all cells.
+    Hosted tests and pytest have a whole-command bound of Timeout + 30 seconds.
+.PARAMETER StartupTimeout
+    Maximum notebook kernel startup time, in seconds (default 180). This is
+    included in the whole-notebook bound; it is not an additional retry budget.
 .EXAMPLE
     pwsh -NoProfile -File scripts/run-workshop-validation.ps1 -DryRun
 .EXAMPLE

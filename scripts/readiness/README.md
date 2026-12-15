@@ -117,3 +117,7 @@ For the five Azure resource probes, use an ARM resource name rather than a URL. 
 Copilot, Foundry Local, computer use, browser automation, Entra agent identity, RFT and preview availability require separate verification and return `UNKNOWN`. A general preview prerequisite cannot establish entitlement for every feature.
 
 The checker exits 0 for a synthetic demo or when every selected prerequisite passes, 1 when a selected check is FAIL, UNKNOWN or SKIP, and 2 when input or report generation fails. An exit of 0 for T0-01 reflects that the readiness module has no prerequisites; it does not certify the rest of the workshop.
+
+## Validation runner time limits
+
+In scripts/run-workshop-validation.ps1, -Timeout is the notebook **per-cell** limit (900 seconds by default). The entire notebook command, including imports, kernel startup and every cell, must also finish within Timeout + StartupTimeout + 30 seconds: 1110 seconds with the defaults. Several individually valid cells can exceed this total and produce FAIL. -StartupTimeout defaults to 180 seconds and bounds kernel startup. Hosted tests and pytest use a total command limit of Timeout + 30 seconds. A timeout is not a cleanup receipt; follow the module cleanup instructions after an interrupted live run.
