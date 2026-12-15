@@ -24,7 +24,11 @@ from agent_framework_foundry_hosting import FoundryToolbox, ResponsesHostServer
 from azure.identity import DefaultAzureCredential
 from dotenv import load_dotenv
 
-load_dotenv()
+_AGENTOPS = Path(__file__).resolve().parent.parent.parent
+# Same order in every AgentOps entry point: AgentOps/.env wins, the repo-root .env fills gaps.
+# When hosted, neither file exists and the injected environment is used.
+load_dotenv(_AGENTOPS / ".env")
+load_dotenv(_AGENTOPS.parent / ".env")
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
 logger = logging.getLogger("benefits-concierge")

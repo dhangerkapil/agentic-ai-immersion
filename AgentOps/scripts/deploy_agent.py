@@ -177,8 +177,9 @@ def smoke(client: AIProjectClient, agent_name: str, model: str, expected_version
 
 
 def main() -> None:
-    load_dotenv(ROOT.parent / ".env")
+    # Same order in every AgentOps entry point: AgentOps/.env wins, the repo-root .env fills gaps.
     load_dotenv(ROOT / ".env")
+    load_dotenv(ROOT.parent / ".env")
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("deploy")
@@ -192,6 +193,7 @@ def main() -> None:
     agent_name = os.environ.get("AGENT_NAME") or cfg["name"]
     model = os.environ.get("AZURE_AI_MODEL_DEPLOYMENT_NAME") or cfg["model"]
     toolbox_name = os.environ.get("TOOLBOX_NAME", "").strip()
+    print(f"Agent '{agent_name}', model '{model}', TOOLBOX_NAME '{toolbox_name or '(none)'}'")
     with AIProjectClient(
         endpoint=os.environ["FOUNDRY_PROJECT_ENDPOINT"], credential=DefaultAzureCredential(), allow_preview=True
     ) as client:

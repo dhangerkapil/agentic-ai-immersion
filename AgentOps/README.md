@@ -60,14 +60,17 @@ AgentOps/
 
 ```bash
 # from AgentOps/, with the workshop venv active
+cp .env.example .env                  # once: sets TOOLBOX_NAME=benefits-concierge-tools (root .env names the advisor's Toolbox)
 python scripts/validate_agent.py     # config + prompt validation (offline)
 pytest tests/unit -v                  # unit tests (offline)
-python scripts/smoke_test.py          # LOCAL: builds the agent in-process + one live model turn (needs az login)
 python src/tools/toolbox_config.py    # publish the Toolbox named in TOOLBOX_NAME (skip if TOOLBOX_NAME is unset)
+python scripts/smoke_test.py          # LOCAL: builds the agent in-process + one live model turn (needs az login)
 python scripts/deploy_agent.py deploy # code-deploy a new version, wait for active, route 100% to it
 python scripts/deploy_agent.py smoke  # HOSTED: one request to the deployed agent endpoint (needs az login)
 ```
 
+Every entry point reads `AgentOps/.env` first and then the workshop root `.env` for anything still unset, so
+the Toolbox you publish is the one the agent uses. `deploy_agent.py` prints the `TOOLBOX_NAME` it resolved.
 The agent connects to the Toolbox named in `TOOLBOX_NAME` (the sample `.env.example` sets
 `benefits-concierge-tools`), so publish it before `smoke_test.py` or a deploy, or remove `TOOLBOX_NAME`
 for a tool-free run.

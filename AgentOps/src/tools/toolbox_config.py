@@ -11,13 +11,17 @@ Run via CI or locally:  python src/tools/toolbox_config.py
 Learn more: https://learn.microsoft.com/azure/foundry/agents/how-to/tools/toolbox
 """
 import os
+from pathlib import Path
 
 from azure.ai.projects import AIProjectClient
 from azure.ai.projects.models import CodeInterpreterToolboxTool, ToolboxTool, WebSearchToolboxTool
 from azure.identity import DefaultAzureCredential
 from dotenv import load_dotenv
 
-load_dotenv()
+_AGENTOPS = Path(__file__).resolve().parent.parent.parent
+# Same order in every AgentOps entry point: AgentOps/.env wins, the repo-root .env fills gaps.
+load_dotenv(_AGENTOPS / ".env")
+load_dotenv(_AGENTOPS.parent / ".env")
 
 TOOLBOX_NAME = os.environ.get("TOOLBOX_NAME", "benefits-concierge-tools")
 TOOLBOX_DESCRIPTION = "Tools for the employee benefits concierge: web search + code interpreter."
