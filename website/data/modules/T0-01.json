@@ -5,7 +5,7 @@
   "block": "T0-core",
   "tier": "core",
   "status": "ga",
-  "availability": "planned",
+  "availability": "available",
   "level": 100,
   "timeMinutes": 30,
   "notebooks": [
@@ -26,7 +26,7 @@
   ],
   "requires": [],
   "dependencies": [],
-  "lastValidated": null,
+  "lastValidated": "2026-12-15",
   "docPath": "/docs/workshop-guide/foundations/t0-01",
   "statusNote": "GA",
   "tierNote": "",
