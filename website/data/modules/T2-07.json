@@ -4,8 +4,8 @@
   "track": "T2",
   "block": "T2-core",
   "tier": "core",
-  "status": "mixed",
-  "availability": "planned",
+  "status": "ga",
+  "availability": "available",
   "level": 300,
   "timeMinutes": 30,
   "notebooks": [
@@ -22,17 +22,26 @@
       "url": "https://github.com/microsoft/ignite26-LAB664"
     },
     {
-      "label": "azure-ai-projects samples",
-      "url": "https://github.com/Azure/azure-sdk-for-python/tree/main/sdk/ai/azure-ai-projects/samples"
+      "label": "Learn: Content Understanding overview",
+      "url": "https://learn.microsoft.com/azure/ai-services/content-understanding/overview"
     }
   ],
-  "requires": [],
+  "requires": [
+    "RC-PYTHON",
+    "RC-PINS",
+    "RC-ENV",
+    "RC-AZURE-LOGIN",
+    "RC-FOUNDRY-ENDPOINT",
+    "RC-MODEL-CHAT",
+    "RC-RBAC",
+    "RC-CONTENT-UNDERSTANDING"
+  ],
   "dependencies": [
     "T0-01"
   ],
-  "lastValidated": null,
+  "lastValidated": "2026-12-15",
   "docPath": "/docs/workshop-guide/knowledge-memory-context/t2-07",
-  "statusNote": "GA (agentic mode preview)",
+  "statusNote": "GA (prebuilt-layout, API 2025-11-01); generative analyzers and agentic mode not used",
   "tierNote": "",
   "changeType": "New"
 }
