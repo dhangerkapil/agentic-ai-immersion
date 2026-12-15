@@ -29,7 +29,7 @@ single, generic FSI scenario — **employee benefits**. You supply the agent cod
 ## Prerequisites
 
 - An existing **Microsoft Foundry project** in a supported Azure region with `gpt-6.2-sol`
-   (or another compatible chat model) deployed.
+   (or another GPT 6.1 or later chat model) deployed.
 - **Azure CLI 2.80+** and the current **Azure Developer CLI (`azd`)**, signed in to the tenant and
    subscription that own the project.
 - The deploying identity needs **Foundry Project Manager** at project scope. For invocation only,

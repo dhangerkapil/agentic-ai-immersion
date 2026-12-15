@@ -51,6 +51,10 @@ Wait until the new version is **`active`** before testing. The source ZIP must c
 This is the **Responses** protocol: multi-turn, streaming, model-directed tools. Ask conversational questions; it computes/searches and replies with tables.
 
 ```powershell
+# Load the repo-root .env into this shell (run from anywhere inside the repo)
+Get-Content (Join-Path (git rev-parse --show-toplevel) ".env") |
+	Where-Object { $_ -match '^\s*([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(.*)$' } |
+	ForEach-Object { Set-Item "env:$($Matches[1])" $Matches[2].Trim().Trim('"') }
 $Endpoint = $env:FOUNDRY_PROJECT_ENDPOINT.TrimEnd("/")
 $Token = az account get-access-token --resource https://ai.azure.com --query accessToken -o tsv
 $Headers = @{ Authorization = "Bearer $Token"; "Content-Type" = "application/json" }
@@ -82,12 +86,16 @@ More sample questions to try:
 | 3 | `What is a P50 benefits cost benchmark and how do I move from P25 to P50?` | skills knowledge |
 | 4 | `Find current 2026 market trends for parental-leave top-ups and summarize.` | web_search (needs Toolbox) |
 
-Call from Python (OpenAI-compatible Responses endpoint):
+Call from Python (OpenAI-compatible Responses endpoint; save as a `.py` file inside the repo so
+`load_dotenv()` finds the repo-root `.env`):
 ```python
 import os
 from azure.ai.projects import AIProjectClient
 from azure.identity import DefaultAzureCredential
-c = AIProjectClient(endpoint="<project-endpoint>", credential=DefaultAzureCredential(), allow_preview=True)
+from dotenv import load_dotenv
+
+load_dotenv()
+c = AIProjectClient(endpoint=os.environ["FOUNDRY_PROJECT_ENDPOINT"], credential=DefaultAzureCredential(), allow_preview=True)
 oai = c.get_openai_client(agent_name="benefits-advisor-responses")
 print(oai.responses.create(input="Benchmark dental coverage cost for 300 staff.", model=os.environ["AZURE_AI_MODEL_DEPLOYMENT_NAME"]).output_text)
 ```

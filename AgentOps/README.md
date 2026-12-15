@@ -63,8 +63,17 @@ AgentOps/
 python scripts/validate_agent.py     # config + prompt validation (offline)
 pytest tests/unit -v                  # unit tests (offline)
 python scripts/smoke_test.py          # LOCAL: builds the agent in-process + one live model turn (needs az login)
+python src/tools/toolbox_config.py    # publish the Toolbox named in TOOLBOX_NAME (skip if TOOLBOX_NAME is unset)
+python scripts/deploy_agent.py deploy # code-deploy a new version, wait for active, route 100% to it
 python scripts/deploy_agent.py smoke  # HOSTED: one request to the deployed agent endpoint (needs az login)
 ```
+
+The agent connects to the Toolbox named in `TOOLBOX_NAME` (the sample `.env.example` sets
+`benefits-concierge-tools`), so publish it before `smoke_test.py` or a deploy, or remove `TOOLBOX_NAME`
+for a tool-free run.
+
+The `infra/environments/*.parameters.json` files are placeholders: set `foundryAccountName` to your own
+Foundry account, in a region that offers `gpt-6.2-sol` (the workshop uses eastus).
 
 Run the container locally: `pip install -r requirements.txt && python src/agents/agent.py`
 (serves the Responses protocol on port 8088).
