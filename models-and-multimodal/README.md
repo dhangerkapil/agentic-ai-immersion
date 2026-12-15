@@ -9,8 +9,9 @@ The module pages in the workshop guide explain why each module matters, the step
 | [`1-decision-models.ipynb`](1-decision-models.ipynb) | [T7-02 Decision models](https://dhangerkapil.github.io/agentic-ai-immersion/docs/workshop-guide/models-and-multimodal/t7-02) | Core | GA | A card-payment alert gate with calibrated probabilities from Microsoft-Decision-1.1 |
 | [`2-model-bake-off.ipynb`](2-model-bake-off.ipynb) | [T7-03 Model bake-off](https://dhangerkapil.github.io/agentic-ai-immersion/docs/workshop-guide/models-and-multimodal/t7-03) | Elective | Mixed | A SAR-narrative bake-off across chat and partner models, judged by a checklist and Decision-1.1 |
 | [`3-fine-tuning-rft.ipynb`](3-fine-tuning-rft.ipynb) | [T7-04 Reinforcement fine-tuning](https://dhangerkapil.github.io/agentic-ai-immersion/docs/workshop-guide/models-and-multimodal/t7-04) | Elective | Preview | Data set, grader and baseline for a card-dispute classifier; training job only when you opt in (`RFT_SUBMIT=1`) |
+| [`4-voice-and-speech.ipynb`](4-voice-and-speech.ipynb) | [T7-05 Voice and speech](https://dhangerkapil.github.io/agentic-ai-immersion/docs/workshop-guide/models-and-multimodal/t7-05) | Elective | GA | A card-dispute voice agent on the managed `gpt-realtime` model with a client-side tool call, a WAV of its replies and a QA check on the stored transcript (needs `azure-ai-projects[voice]`) |
 
-More T7 modules (voice, Foundry Local) are planned; see the [track page](https://dhangerkapil.github.io/agentic-ai-immersion/docs/workshop-guide/models-and-multimodal).
+More T7 modules (Foundry Local; open models on managed compute as a presenter Demo) are planned; see the [track page](https://dhangerkapil.github.io/agentic-ai-immersion/docs/workshop-guide/models-and-multimodal).
 
 ## Before you start
 
@@ -29,6 +30,7 @@ More T7 modules (voice, Foundry Local) are planned; see the [track page](https:/
 | 2-model-bake-off | optional partner model (`BAKEOFF_PARTNER_DEPLOYMENT`, for example `claude-sonnet-5-5`) | Anthropic Messages API on the same resource; needs an eligible subscription. |
 | 2-model-bake-off | `Microsoft-Decision-1.1` | The judge. |
 | 3-fine-tuning-rft | your mini chat model | The baseline. Training needs an RFT-capable model (for example `o4-mini`) in a supported region. |
+| 4-voice-and-speech | managed `gpt-realtime` (no deployment of your own; override with `FOUNDRY_VOICE_AGENT_MODEL`) | The voice agent model. |
 
 ## References
 

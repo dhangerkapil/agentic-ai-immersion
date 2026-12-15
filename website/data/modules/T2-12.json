@@ -15,14 +15,26 @@
     "A844",
     "A1140"
   ],
-  "codeSources": [],
-  "requires": [],
+  "codeSources": [
+    {
+      "label": "Fabric blog: Run proactive operations with Real-Time Intelligence (Ignite 2026)",
+      "url": "https://community.fabric.microsoft.com/t5/Fabric-Updates-Blog/Run-proactive-operations-with-Real-Time-Intelligence-in/ba-p/5414256"
+    },
+    {
+      "label": "Learn: Activator",
+      "url": "https://learn.microsoft.com/fabric/real-time-intelligence/data-activator/activator-introduction"
+    }
+  ],
+  "requires": [
+    "RC-FABRIC",
+    "RC-PREVIEW"
+  ],
   "dependencies": [
     "T0-01"
   ],
   "lastValidated": null,
   "docPath": "/docs/workshop-guide/knowledge-memory-context/t2-12",
-  "statusNote": "n/a",
+  "statusNote": "Design walkthrough; check each Fabric feature status on Learn (operations agent and business events announced at Ignite 2026)",
   "tierNote": "",
   "changeType": "Stretch (doc only)"
 }
