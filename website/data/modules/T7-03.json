@@ -5,7 +5,7 @@
   "block": "T7-elective",
   "tier": "elective",
   "status": "mixed",
-  "availability": "planned",
+  "availability": "available",
   "level": 300,
   "timeMinutes": 30,
   "notebooks": [
@@ -28,7 +28,7 @@
     "T0-01",
     "T7-02"
   ],
-  "lastValidated": null,
+  "lastValidated": "2026-12-15",
   "docPath": "/docs/workshop-guide/models-and-multimodal/t7-03",
   "statusNote": "Mixed",
   "tierNote": "partner models need an eligible subscription",

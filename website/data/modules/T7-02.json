@@ -5,7 +5,7 @@
   "block": "T7-core",
   "tier": "core",
   "status": "ga",
-  "availability": "planned",
+  "availability": "available",
   "level": 300,
   "timeMinutes": 30,
   "notebooks": [
@@ -31,7 +31,7 @@
   "dependencies": [
     "T0-01"
   ],
-  "lastValidated": null,
+  "lastValidated": "2026-12-15",
   "docPath": "/docs/workshop-guide/models-and-multimodal/t7-02",
   "statusNote": "GA (Decisions API on gpt-6-luna not offered in East US 2)",
   "tierNote": "",
