@@ -11,7 +11,7 @@
   "notebooks": [
     "models-and-multimodal/1-decision-models.ipynb"
   ],
-  "fsiScenario": "Payment-alert and KYC gate with calibrated probabilities",
+  "fsiScenario": "Card-payment alert gate with calibrated probabilities",
   "igniteIds": [
     "A232",
     "A1077",
@@ -19,8 +19,12 @@
   ],
   "codeSources": [
     {
-      "label": "MicroHack",
-      "url": "https://github.com/microsoft/MicroHack"
+      "label": "MicroHack decision-models challenge (MIT)",
+      "url": "https://github.com/microsoft/MicroHack/tree/main/03-Azure/01-04-AI/14_Decision_Models_Retail_Marketplace"
+    },
+    {
+      "label": "Learn: Decisions API",
+      "url": "https://learn.microsoft.com/azure/foundry/openai/how-to/decisions"
     }
   ],
   "requires": [],
@@ -29,7 +33,7 @@
   ],
   "lastValidated": null,
   "docPath": "/docs/workshop-guide/models-and-multimodal/t7-02",
-  "statusNote": "GA",
+  "statusNote": "GA (Decisions API on gpt-6-luna not offered in East US 2)",
   "tierNote": "",
   "changeType": "New"
 }

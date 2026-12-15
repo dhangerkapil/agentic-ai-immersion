@@ -15,13 +15,18 @@
   "igniteIds": [],
   "codeSources": [
     {
-      "label": "Microsoft Learn: Foundry documentation",
-      "url": "https://learn.microsoft.com/azure/ai-foundry/"
+      "label": "Learn: Foundry Models overview",
+      "url": "https://learn.microsoft.com/azure/foundry/concepts/foundry-models-overview"
+    },
+    {
+      "label": "Learn: use Claude models in Foundry",
+      "url": "https://learn.microsoft.com/azure/foundry/foundry-models/how-to/use-foundry-models-claude"
     }
   ],
   "requires": [],
   "dependencies": [
-    "T0-01"
+    "T0-01",
+    "T7-02"
   ],
   "lastValidated": null,
   "docPath": "/docs/workshop-guide/models-and-multimodal/t7-03",

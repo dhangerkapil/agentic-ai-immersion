@@ -11,7 +11,7 @@
   "notebooks": [
     "models-and-multimodal/3-fine-tuning-rft.ipynb"
   ],
-  "fsiScenario": "Reinforcement-fine-tune a dispute classifier",
+  "fsiScenario": "Card-dispute reason classifier: data, grader and baseline; opt-in reinforcement fine-tuning",
   "igniteIds": [
     "A249",
     "A250",
@@ -20,8 +20,12 @@
   ],
   "codeSources": [
     {
-      "label": "azure-ai-projects samples",
-      "url": "https://github.com/Azure/azure-sdk-for-python/tree/main/sdk/ai/azure-ai-projects/samples"
+      "label": "azure-ai-projects sample: sample_finetuning_reinforcement_job.py (MIT)",
+      "url": "https://github.com/Azure/azure-sdk-for-python/blob/main/sdk/ai/azure-ai-projects/samples/finetuning/sample_finetuning_reinforcement_job.py"
+    },
+    {
+      "label": "Learn: reinforcement fine-tuning",
+      "url": "https://learn.microsoft.com/azure/foundry/openai/how-to/reinforcement-fine-tuning"
     }
   ],
   "requires": [],

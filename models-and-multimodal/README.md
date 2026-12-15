@@ -1,0 +1,37 @@
+# Models and multimodal (track T7)
+
+Notebooks for track T7 of the workshop: choosing and shaping the right model for a financial-services job. Each notebook uses synthetic data, signs in with Microsoft Entra ID (`az login`, no keys), and ends with a **Validate** cell and a **Cleanup** cell.
+
+The module pages in the workshop guide explain why each module matters, the steps with expected output, and a facilitator runbook.
+
+| Notebook | Module | Tier | Status | What you build |
+|---|---|---|---|---|
+| [`1-decision-models.ipynb`](1-decision-models.ipynb) | [T7-02 Decision models](https://dhangerkapil.github.io/agentic-ai-immersion/docs/workshop-guide/models-and-multimodal/t7-02) | Core | GA | A card-payment alert gate with calibrated probabilities from Microsoft-Decision-1.1 |
+| [`2-model-bake-off.ipynb`](2-model-bake-off.ipynb) | [T7-03 Model bake-off](https://dhangerkapil.github.io/agentic-ai-immersion/docs/workshop-guide/models-and-multimodal/t7-03) | Elective | Mixed | A SAR-narrative bake-off across chat and partner models, judged by a checklist and Decision-1.1 |
+| [`3-fine-tuning-rft.ipynb`](3-fine-tuning-rft.ipynb) | [T7-04 Reinforcement fine-tuning](https://dhangerkapil.github.io/agentic-ai-immersion/docs/workshop-guide/models-and-multimodal/t7-04) | Elective | Preview | Data set, grader and baseline for a card-dispute classifier; training job only when you opt in (`RFT_SUBMIT=1`) |
+
+More T7 modules (voice, Foundry Local) are planned; see the [track page](https://dhangerkapil.github.io/agentic-ai-immersion/docs/workshop-guide/models-and-multimodal).
+
+## Before you start
+
+1. Run the readiness check (module T0-01) and fix the checks this track needs.
+2. Fill the repo-root `.env` from `.env.example`. This track reads `FOUNDRY_PROJECT_ENDPOINT`, `AZURE_TENANT_ID` (or `TENANT_ID`), `AZURE_AI_MODEL_DEPLOYMENT_NAME`, `MODEL_DEPLOYMENT_NAME_MINI`, and the variables under `# --- new in Ignite 2026 upgrade ---`.
+3. Select the `agentic-ai-immersion` Jupyter kernel.
+
+## Model deployments
+
+| Notebook | Deployment | Notes |
+|---|---|---|
+| 1-decision-models | `Microsoft-Decision-1.1` | Required. Called at `POST {resource}/providers/microsoft/v1/systemone`. |
+| 1-decision-models | `gpt-6-luna` | Optional, for the Decisions API. Not offered in East US 2; the notebook prints SKIP there. |
+| 1-decision-models | your mini chat model | The generative comparison. |
+| 2-model-bake-off | your chat deployments (`AZURE_AI_MODEL_DEPLOYMENT_NAME`, `_MINI`, `_NANO`) | The candidates. |
+| 2-model-bake-off | optional partner model (`BAKEOFF_PARTNER_DEPLOYMENT`, for example `claude-sonnet-5-5`) | Anthropic Messages API on the same resource; needs an eligible subscription. |
+| 2-model-bake-off | `Microsoft-Decision-1.1` | The judge. |
+| 3-fine-tuning-rft | your mini chat model | The baseline. Training needs an RFT-capable model (for example `o4-mini`) in a supported region. |
+
+## References
+
+- [Decisions API how-to (Learn)](https://learn.microsoft.com/azure/foundry/openai/how-to/decisions)
+- [Foundry Models sold directly by Azure (Learn)](https://learn.microsoft.com/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure)
+- [MicroHack: Decision Models challenge](https://github.com/microsoft/MicroHack/tree/main/03-Azure/01-04-AI/14_Decision_Models_Retail_Marketplace) (MIT)
