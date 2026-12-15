@@ -9,7 +9,7 @@
   "level": 300,
   "timeMinutes": 30,
   "notebooks": [],
-  "fsiScenario": "Risk-KPI Q&A over a lakehouse",
+  "fsiScenario": "Risk-KPI Q&A over a lakehouse (data agent) and counterparty-limit questions over an ontology",
   "igniteIds": [
     "A814",
     "A815",
@@ -24,7 +24,7 @@
   ],
   "codeSources": [
     {
-      "label": "Ignite PREL42 lab repo (fabriciq-dataagent-mcp.ipynb)",
+      "label": "Ignite PREL42 lab repo (fabriciq-dataagent-mcp.ipynb, fabriciq-ontology-mcp.ipynb)",
       "url": "https://github.com/microsoft/ignite26-PREL42"
     },
     {
