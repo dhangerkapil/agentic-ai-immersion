@@ -4,7 +4,7 @@
   "track": "T7",
   "block": "T7-demo",
   "tier": "demo",
-  "status": "preview",
+  "status": "mixed",
   "availability": "planned",
   "level": 400,
   "timeMinutes": 20,
@@ -17,14 +17,27 @@
     "A360",
     "A1020"
   ],
-  "codeSources": [],
+  "codeSources": [
+    {
+      "label": "Learn: managed compute in Microsoft Foundry",
+      "url": "https://learn.microsoft.com/azure/foundry/concepts/managed-compute-overview"
+    },
+    {
+      "label": "Learn: deploy open-source models with managed compute",
+      "url": "https://learn.microsoft.com/azure/foundry/how-to/deploy-models-managed"
+    },
+    {
+      "label": "Learn: adapter deployments (preview)",
+      "url": "https://learn.microsoft.com/azure/foundry/concepts/adapter-deployment-overview"
+    }
+  ],
   "requires": [],
   "dependencies": [
     "T0-01"
   ],
   "lastValidated": null,
   "docPath": "/docs/workshop-guide/models-and-multimodal/t7-07",
-  "statusNote": "Preview / limited",
-  "tierNote": "",
+  "statusNote": "Managed compute GA; LoRA adapters preview",
+  "tierNote": "presenter-led; needs managed compute GPU quota, billed per accelerator hour",
   "changeType": "New"
 }

@@ -11,7 +11,7 @@
   "notebooks": [
     "models-and-multimodal/4-voice-and-speech.ipynb"
   ],
-  "fsiScenario": "Card-dispute and first-notice-of-loss voice intake with handoff; call-QA transcripts",
+  "fsiScenario": "Card-dispute voice intake with a tool call and a call-QA transcript",
   "igniteIds": [
     "A379",
     "A907",
@@ -20,6 +20,10 @@
     "THRSP1120"
   ],
   "codeSources": [
+    {
+      "label": "azure-ai-projects voice agent samples",
+      "url": "https://github.com/Azure/azure-sdk-for-python/tree/main/sdk/ai/azure-ai-projects/samples/agents/voice"
+    },
     {
       "label": "Ignite LAB663 lab repo",
       "url": "https://github.com/microsoft/ignite26-LAB663"
@@ -33,13 +37,24 @@
       "url": "https://github.com/Azure/azure-sdk-for-python/tree/main/sdk/ai/azure-ai-projects/samples"
     }
   ],
-  "requires": [],
+  "requires": [
+    "RC-PYTHON",
+    "RC-PINS",
+    "RC-ENV",
+    "RC-AZURE-LOGIN",
+    "RC-FOUNDRY-ENDPOINT",
+    "RC-MODEL-CHAT",
+    "RC-REGION-QUOTA",
+    "RC-RBAC",
+    "RC-PREVIEW",
+    "RC-SPEECH"
+  ],
   "dependencies": [
     "T0-01"
   ],
   "lastValidated": null,
   "docPath": "/docs/workshop-guide/models-and-multimodal/t7-05",
-  "statusNote": "GA (GPT Live and SIP preview)",
+  "statusNote": "GA (GPT Live, handoff and SIP preview; not used)",
   "tierNote": "",
   "changeType": "New"
 }

@@ -25,7 +25,7 @@ More T7 modules (voice, Foundry Local) are planned; see the [track page](https:/
 | 1-decision-models | `Microsoft-Decision-1.1` | Required. Called at `POST {resource}/providers/microsoft/v1/systemone`. |
 | 1-decision-models | `gpt-6-luna` | Optional, for the Decisions API. Not offered in East US 2; the notebook prints SKIP there. |
 | 1-decision-models | your mini chat model | The generative comparison. |
-| 2-model-bake-off | your chat deployments (`AZURE_AI_MODEL_DEPLOYMENT_NAME`, `_MINI`, `_NANO`) | The candidates. |
+| 2-model-bake-off | your chat deployments (`AZURE_AI_MODEL_DEPLOYMENT_NAME`, `MODEL_DEPLOYMENT_NAME_MINI`, `MODEL_DEPLOYMENT_NAME_NANO`) | The candidates. |
 | 2-model-bake-off | optional partner model (`BAKEOFF_PARTNER_DEPLOYMENT`, for example `claude-sonnet-5-5`) | Anthropic Messages API on the same resource; needs an eligible subscription. |
 | 2-model-bake-off | `Microsoft-Decision-1.1` | The judge. |
 | 3-fine-tuning-rft | your mini chat model | The baseline. Training needs an RFT-capable model (for example `o4-mini`) in a supported region. |
