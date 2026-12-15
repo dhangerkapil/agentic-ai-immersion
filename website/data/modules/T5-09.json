@@ -19,19 +19,28 @@
     "agent-framework/middleware/8-override-result-with-middleware.ipynb",
     "agent-framework/middleware/9-shared-state-middleware.ipynb"
   ],
-  "fsiScenario": "Existing scenarios",
+  "fsiScenario": "Contoso Bank request screening, synthetic trade auditing and market-data response shaping",
   "igniteIds": [],
   "codeSources": [
     {
-      "label": "Agent Framework Python samples",
-      "url": "https://github.com/microsoft/agent-framework/tree/main/python/samples"
+      "label": "Agent Framework 1.27 middleware samples (Microsoft, MIT)",
+      "url": "https://github.com/microsoft/agent-framework/tree/python-1.27.0/python/samples/02-agents/middleware"
     }
   ],
-  "requires": [],
+  "requires": [
+    "RC-PYTHON",
+    "RC-PINS",
+    "RC-ENV",
+    "RC-AZURE-LOGIN",
+    "RC-FOUNDRY-ENDPOINT",
+    "RC-MODEL-CHAT",
+    "RC-REGION-QUOTA",
+    "RC-RBAC"
+  ],
   "dependencies": [
     "T0-01"
   ],
-  "lastValidated": null,
+  "lastValidated": "2026-12-15",
   "docPath": "/docs/workshop-guide/secure-and-govern/t5-09",
   "statusNote": "GA",
   "tierNote": "",
