@@ -9,7 +9,8 @@
   "level": 200,
   "timeMinutes": 30,
   "notebooks": [
-    "azure-ai-agents/10-hosted-agent-with-skills.ipynb"
+    "azure-ai-agents/10-hosted-agent-with-skills.ipynb",
+    "agent-framework/skills/1-agent-with-skills.ipynb"
   ],
   "fsiScenario": "FSI compliance and risk skills",
   "igniteIds": [
@@ -19,9 +20,21 @@
     {
       "label": "azure-ai-projects samples",
       "url": "https://github.com/Azure/azure-sdk-for-python/tree/main/sdk/ai/azure-ai-projects/samples"
+    },
+    {
+      "label": "Agent Framework 1.27 local skills approval sample",
+      "url": "https://github.com/microsoft/agent-framework/blob/python-1.27.0/python/samples/02-agents/skills/script_approval/script_approval.py"
     }
   ],
-  "requires": [],
+  "requires": [
+    "RC-PYTHON",
+    "RC-PINS",
+    "RC-ENV",
+    "RC-AZURE-LOGIN",
+    "RC-FOUNDRY-ENDPOINT",
+    "RC-MODEL-CHAT",
+    "RC-RBAC"
+  ],
   "dependencies": [
     "T0-01"
   ],

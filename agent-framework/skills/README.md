@@ -1,36 +1,19 @@
-# Agent Framework Skills
+# Agent Framework skills
 
-This section demonstrates how to use **Agent Skills** with the Microsoft Agent Framework. Skills are portable packages of instructions, scripts, and resources that give agents specialized capabilities.
+[Agent with skills](1-agent-with-skills.ipynb) uses a bundled credit calculator and a code-defined transaction screen on synthetic Contoso Bank inputs. Skills are Preview. The lesson follows the [1.27 script approval sample](https://github.com/microsoft/agent-framework/blob/python-1.27.0/python/samples/02-agents/skills/script_approval/script_approval.py).
 
-## Notebooks
+Run the notebook in Python 3.13 with the repository's pinned requirements, the `agentic-ai-immersion` kernel and `az login`. Set `FOUNDRY_PROJECT_ENDPOINT` and `FOUNDRY_MODEL` in the repository-root `.env`.
 
-| # | Notebook | Description |
-|---|----------|-------------|
-| 1 | [Agent with Skills](./1-agent-with-skills.ipynb) | File-based and code-defined skills for FSI (credit risk, compliance) |
+The first run leaves the `SkillsProvider` approval defaults intact. The host prints each request and sends an explicit `to_function_approval_response`. The decisions are a scripted demonstration for the exact bundled tools, not evidence that a person clicked Approve.
 
-## Skill Structure
+The next runs set `disable_load_skill_approval=True` and `disable_read_skill_resource_approval=True` for the trusted local source. `disable_run_skill_script_approval=False` keeps script approval enabled. The file script runner accepts only the checked-in credit calculator, validates its numeric arguments and executes Python without a shell. See [the auto-approval sample](https://github.com/microsoft/agent-framework/blob/python-1.27.0/python/samples/02-agents/skills/skills_auto_approval/skills_auto_approval.py) for the flag semantics.
 
-```
-fsi-skills/
-├── credit-risk-calculator/
-│   ├── SKILL.md              # Instructions + frontmatter
-│   └── scripts/
-│       └── calculate_risk.py # Executable script
-└── compliance-checker/
-    ├── SKILL.md              # Instructions + frontmatter
-    └── references/
-        └── REGULATIONS.md    # Reference material
-```
+| Source | Contents |
+|---|---|
+| `fsi-skills/credit-risk-calculator` | `SKILL.md` and `scripts/calculate_risk.py` |
+| `fsi-skills/compliance-checker` | `SKILL.md` and reference material |
+| `InlineSkill` in the notebook | Synthetic transaction threshold and `screen_transaction` script |
 
-## Key Concepts
+`FileSkillsSource` and `InMemorySkillsSource` are combined through `AggregatingSkillsSource` and `DeduplicatingSkillsSource`. The Validate cell checks actual script invocations and approvals for the code, file and combined paths. No cloud data resource is created; Cleanup closes the credential and clears the synthetic in-memory logs.
 
-- **Progressive Disclosure**: Skills advertise (name + description) → load (full instructions) → read resources → run scripts
-- **File-based Skills**: Discovered from `SKILL.md` files in directories
-- **Code-defined Skills**: Created inline with `Skill()` and decorated `@skill.resource` / `@skill.script`
-- **SkillsProvider**: Context provider that makes skills available to agents
-
-## Prerequisites
-
-- `microsoft-agent-framework` package installed
-- Azure CLI authenticated (`az login`)
-- `.env` with `FOUNDRY_PROJECT_ENDPOINT` and `AZURE_AI_MODEL_DEPLOYMENT_NAME`
+These fictional calculators are teaching examples, not lending or regulatory decisions. The [T1-10 guide](../../website/docs/workshop-guide/01-build-agents-and-tools/T1-10.md) includes this skills lesson with the Agent Framework agent exercises.

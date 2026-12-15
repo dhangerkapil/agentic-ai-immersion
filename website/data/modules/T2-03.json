@@ -16,15 +16,27 @@
   "igniteIds": [],
   "codeSources": [
     {
-      "label": "Ignite BRK300 lab repo",
-      "url": "https://github.com/microsoft/ignite26-BRK300"
+      "label": "Agent Framework 1.27 Python samples",
+      "url": "https://github.com/microsoft/agent-framework/tree/python-1.27.0/python/samples/02-agents"
     }
   ],
-  "requires": [],
+  "requires": [
+    "RC-PYTHON",
+    "RC-PINS",
+    "RC-ENV",
+    "RC-AZURE-LOGIN",
+    "RC-FOUNDRY-ENDPOINT",
+    "RC-MODEL-CHAT",
+    "RC-MODEL-EMBEDDING",
+    "RC-REGION-QUOTA",
+    "RC-RBAC",
+    "RC-SEARCH",
+    "RC-PREVIEW"
+  ],
   "dependencies": [
     "T0-01"
   ],
-  "lastValidated": null,
+  "lastValidated": "2026-12-15",
   "docPath": "/docs/workshop-guide/knowledge-memory-context/t2-03",
   "statusNote": "GA / preview",
   "tierNote": "",

@@ -38,7 +38,16 @@
       "url": "https://github.com/microsoft/agent-framework/blob/python-1.27.0/python/samples/02-agents/observability/advanced_manual_setup_console_output.py"
     }
   ],
-  "requires": [],
+  "requires": [
+    "RC-PYTHON",
+    "RC-PINS",
+    "RC-ENV",
+    "RC-AZURE-LOGIN",
+    "RC-FOUNDRY-ENDPOINT",
+    "RC-MODEL-CHAT",
+    "RC-RBAC",
+    "RC-APP-INSIGHTS"
+  ],
   "dependencies": [
     "T0-01"
   ],
