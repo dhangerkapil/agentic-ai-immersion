@@ -54,7 +54,7 @@
   ],
   "lastValidated": null,
   "docPath": "/docs/workshop-guide/evaluate-observe-improve/t4-01",
-  "statusNote": "External registration GA; cross-runtime views Preview. New notebook6 live verification pending; portal ingestion is separate.",
+  "statusNote": "Notebook 6 local trace/registration scope passed 2026-12-16; remote ingestion and separate companion sources remain outside this result.",
   "tierNote": "",
   "changeType": "Upgrade + New"
 }

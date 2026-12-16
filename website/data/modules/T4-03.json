@@ -44,7 +44,7 @@
   ],
   "lastValidated": null,
   "docPath": "/docs/workshop-guide/evaluate-observe-improve/t4-03",
-  "statusNote": "Preview. New notebook content complete; cloud execution pending. Optional Decision judge requires a separate deployment.",
+  "statusNote": "Service-managed safety-rubric judge does not honor the requested GPT 6.1 model floor; compliant live acceptance pending.",
   "tierNote": "",
   "changeType": "New"
 }

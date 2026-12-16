@@ -11,7 +11,7 @@
   "notebooks": [
     "observability-and-evaluations/10-agent-insights-and-optimizer-loop.ipynb"
   ],
-  "fsiScenario": "Optimize a disputes agent's instructions and tools against a rubric",
+  "fsiScenario": "Analyze synthetic dispute traces and compare agent instructions against a rubric",
   "igniteIds": [
     "A400",
     "A401",
@@ -44,7 +44,7 @@
   ],
   "lastValidated": null,
   "docPath": "/docs/workshop-guide/evaluate-observe-improve/t4-06",
-  "statusNote": "Source implemented; live validation pending. Insights GA; optimizer and handoff labeled Preview where SDK/Learn disagree.",
+  "statusNote": "Live trace export, ingestion and cleanup verified; analysis blocked by the service's 50,000 TPM minimum versus 10,000 allocated. Optimizer unvalidated. Insights GA; optimizer and handoff Preview where SDK/Learn disagree.",
   "tierNote": "",
   "changeType": "New"
 }

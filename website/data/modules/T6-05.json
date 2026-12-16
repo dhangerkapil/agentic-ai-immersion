@@ -44,9 +44,9 @@
   "dependencies": [
     "T0-01"
   ],
-  "lastValidated": null,
+  "lastValidated": "2026-12-16",
   "docPath": "/docs/workshop-guide/ship-and-operate/t6-05",
-  "statusNote": "Source implemented; live validation pending. Preview controls are read-only; local thresholds do not enforce a budget. Default rates are illustrative.",
+  "statusNote": "Two-call token/chargeback scope and cleanup passed; illustrative rates, no enforced cloud budget or billing reconciliation.",
   "tierNote": "",
   "changeType": "New"
 }

@@ -41,7 +41,7 @@
   ],
   "lastValidated": null,
   "docPath": "/docs/workshop-guide/evaluate-observe-improve/t4-04",
-  "statusNote": "Preview; live simulation and optional trace generation await validation. Audio evaluation is referenced only.",
+  "statusNote": "Preview; live simulation and trace generation verified 2026-12-16; full cleanup acceptance pending. Audio evaluation is referenced only.",
   "tierNote": "",
   "changeType": "New"
 }
