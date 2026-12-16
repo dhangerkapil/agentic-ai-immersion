@@ -47,9 +47,9 @@
   "dependencies": [
     "T0-01"
   ],
-  "lastValidated": null,
+  "lastValidated": "2026-12-16",
   "docPath": "/docs/workshop-guide/knowledge-memory-context/t2-10",
-  "statusNote": "Vector, full-text and hybrid RRF search; rerank with your chat deployment (built-in semantic reranker preview not used); MCP is a design walkthrough; live run pending a private network route (subscription policy disables public network access)",
+  "statusNote": "Vector, full-text and hybrid RRF search; rerank with your chat deployment (built-in semantic reranker preview not used); MCP is a design walkthrough; validated live over a private endpoint (subscription policy disables public network access)",
   "tierNote": "",
   "changeType": "New"
 }

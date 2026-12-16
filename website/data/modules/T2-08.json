@@ -42,9 +42,9 @@
   "dependencies": [
     "T0-01"
   ],
-  "lastValidated": null,
+  "lastValidated": "2026-12-16",
   "docPath": "/docs/workshop-guide/knowledge-memory-context/t2-08",
-  "statusNote": "VECTOR type and full-text search GA; DiskANN vector index (preview) not used; live run pending a private network route (subscription policy disables public network access)",
+  "statusNote": "VECTOR type and full-text search GA; DiskANN vector index (preview) not used; validated live over a private endpoint (subscription policy disables public network access)",
   "tierNote": "",
   "changeType": "New"
 }
