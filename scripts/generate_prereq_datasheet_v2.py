@@ -91,7 +91,7 @@ def page1_bg(canvas, doc):
     canvas.drawString(0.6 * inch, 0.38 * inch, "Agentic AI Immersion Workshop")
     canvas.setFont("Helvetica", 7.5)
     canvas.setFillColor(GRAY)
-    canvas.drawString(1.98 * inch, 0.38 * inch, "| Pre-requisites datasheet")
+    canvas.drawString(2.2 * inch, 0.38 * inch, "| Pre-requisites datasheet")
     canvas.drawRightString(W - 0.6 * inch, 0.38 * inch, f"Page {doc.page} of 2")
     canvas.restoreState()
 
@@ -104,7 +104,7 @@ def page2_bg(canvas, doc):
     canvas.drawString(0.6 * inch, 0.38 * inch, "Agentic AI Immersion Workshop")
     canvas.setFont("Helvetica", 7.5)
     canvas.setFillColor(GRAY)
-    canvas.drawString(1.98 * inch, 0.38 * inch, "| Pre-requisites datasheet | Updated September 2026")
+    canvas.drawString(2.2 * inch, 0.38 * inch, "| Pre-requisites datasheet | Updated December 2026")
     canvas.drawRightString(W - 0.6 * inch, 0.38 * inch,
                             f"github.com/dhangerkapil/agentic-ai-immersion  |  Page {doc.page} of 2")
     canvas.restoreState()
@@ -244,7 +244,7 @@ path_tbl = Table([
                "<b>F1 → Dev Containers: Reopen in Container</b>. Python, pinned packages, Azure CLI, azd, and "
                "Jupyter are pre-installed for you.", styles["body"]),
      Paragraph("Install the tools in the checklist below yourself, then run "
-               "<font face='Courier'>pip install -r requirements.txt</font> inside a virtual environment.",
+               "<font face='Courier'>pip install --require-hashes -r requirements.txt</font> inside a Python 3.13 virtual environment.",
                styles["body"])],
 ], colWidths=[3.4 * inch, 3.4 * inch])
 path_tbl.setStyle(TableStyle([
@@ -265,7 +265,7 @@ tool_rows = [
     ["Visual Studio Code", "Latest version, with the Python, Jupyter, and GitHub Copilot extensions installed."],
     ["Git &amp; GitHub account", "Git installed and signed in (git config / credential manager). Needed to clone the "
      "repo and use GitHub Copilot &mdash; test with a <font face='Courier'>git clone</font> before Day 1."],
-    ["Python 3.12+ (3.14 recommended)", "Matches the pinned dependency lock used by the Dev Container. Confirm with "
+    ["Python 3.13", "Matches the hash-pinned dependency lock used by the Dev Container. Confirm with "
      "<font face='Courier'>python --version</font>."],
     ["Azure CLI", "Installed and signed in via <font face='Courier'>az login</font>. Confirm the subscription with "
      "<font face='Courier'>az account show</font>."],
@@ -292,9 +292,9 @@ story.append(Paragraph(
 story.append(bullets([
     "Create a Foundry resource at <font face='Courier'>ai.azure.com</font> → <b>Create project</b> (region "
     "such as East&nbsp;US&nbsp;2 recommended for model availability).",
-    "Deploy <font face='Courier'>gpt-5.4</font>, <font face='Courier'>gpt-5.4-mini</font>, "
-    "<font face='Courier'>gpt-5.4-nano</font>, and <font face='Courier'>text-embedding-3-large</font> under "
-    "<b>Models + endpoints</b>; wait for status <i>Succeeded</i>.",
+    "Deploy <font face='Courier'>gpt-6.1-sol</font> (default, light and agentic roles) and "
+    "<font face='Courier'>text-embedding-3-large</font> under <b>Models + endpoints</b>; wait for status "
+    "<i>Succeeded</i>. Claude modules also need <font face='Courier'>claude-sonnet-5-5</font>.",
     "Add <b>Azure AI Search</b> and <b>Application Insights</b> connections under <b>Connections</b>.",
     "Copy <font face='Courier'>.env.example</font> to <font face='Courier'>.env</font> and fill in your endpoint, "
     "model names, and search endpoint.",
@@ -312,6 +312,7 @@ perm_rows = [
     ["Role", "Scope"],
     ["Foundry User", "Foundry account"],
     ["Cognitive Services OpenAI User", "Foundry account"],
+    ["Cognitive Services User", "Foundry account"],
     ["Storage Blob Data Contributor", "Project storage account"],
     ["Search Index Data Contributor", "Azure AI Search resource"],
     ["Search Index Data Reader", "Azure AI Search resource"],
@@ -327,12 +328,10 @@ left_col.append(Spacer(1, 6))
 
 left_col.extend(section_bar("Verify Your Setup", MS_GREEN))
 left_col.append(bullets([
-    "<font face='Courier'>pip install -r requirements.txt</font> completes without errors.",
+    "<font face='Courier'>pip install --require-hashes -r requirements.txt</font> completes without errors.",
     "<font face='Courier'>az account show</font> returns the subscription with your Foundry project.",
-    "The README's <font face='Courier'>AIProjectClient</font> verification snippet prints "
-    "<b>“Connected to Foundry.”</b>",
-    "<font face='Courier'>azure-ai-agents/1-basics.ipynb</font> runs cleanly in VS Code. A 401/403 means roles "
-    "are still propagating &mdash; wait and retry.",
+    "<font face='Courier'>scripts/Test-WorkshopReadiness.ps1</font> (or notebook T0-01) reports your modules "
+    "as ready. A 401/403 means roles are still propagating &mdash; wait and retry.",
 ], color=MS_GREEN))
 
 right_col = []
@@ -349,7 +348,7 @@ opt_items = [
     ("Agent Framework threads lab", "threads/2",
      "Local Redis: <font face='Courier'>docker run -d --name redis-workshop -p 6379:6379 redis:7-alpine</font>."),
     ("Model Router lab", "13-model-router.ipynb",
-     "The gpt-5.4-mini and gpt-5.4-nano deployments; the lab skips any tier that isn't deployed."),
+     "The light and agentic model roles in .env; the lab skips any tier that isn't configured."),
     ("AgentOps (GitOps CI/CD demo)", "AgentOps/",
      "A GitHub repo with Actions enabled, plus rights to configure Azure federated credentials for CI/CD."),
 ]

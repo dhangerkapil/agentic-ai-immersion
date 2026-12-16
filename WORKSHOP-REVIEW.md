@@ -1,4 +1,37 @@
-# 🧪 Workshop End-to-End Validation Review
+# Workshop review
+
+## Current review: Ignite 2026 upgrade (2026-12)
+
+**Scope:** the `ignite-2026-upgrade` branch. Execution results are **not** restated here: the per-module run results, including skipped and preview-only modules, are in [WORKSHOP-VALIDATION-REPORT.md](WORKSHOP-VALIDATION-REPORT.md), and each module page shows its last validated date. Release notes and known limitations are in [CHANGELOG.md](CHANGELOG.md).
+
+### Structure
+
+| Area | State |
+|---|---|
+| Entry point | [README.md](README.md) is a hub: hub site, Plan, readiness check, tracker and guide, plus a local `npm start` route for the site. |
+| Curriculum | Nine tracks (T0–T8), 67 modules with stable IDs: 56 available (33.5 hours) and 11 planned. Source of truth: `website/data/modules/*.json`; each page renders its header from it. |
+| Setup | Python 3.13 dev container, hash-pinned `requirements.txt` (`azure-ai-projects` 2.12.0, `agent-framework-core` 1.27.0), Entra ID only, `.env.example` grouped by section with every key the code reads. |
+| Readiness | `scripts/Test-WorkshopReadiness.ps1` and notebook T0-01 check settings, roles and resources per module (live, `-Offline`, `-Demo`). |
+| Models | GPT 6.1+ or Claude 5.5+ only, read from `.env`; interim default `gpt-6.1-sol` for all GPT roles. |
+| Contributing | `npm run new-module` scaffold and the checks to run, in [CONTRIBUTING.md](CONTRIBUTING.md). |
+
+### Consistency checks (2026-12-16)
+
+A scripted pass over all 67 module records and pages checked: front-matter id and `<ModuleHeader>` id match the record, the page slug matches `docPath`, every listed notebook exists, and planned modules carry no validation date. Result: 0 mismatches. A cross-check of `.env.example` against every key the code reads found no missing keys and no unused keys.
+
+### Open limitations
+
+- GPT 6.2 Sol and Astra can return empty output through the Foundry project Responses route ([azure-sdk-for-python #49169](https://github.com/Azure/azure-sdk-for-python/issues/49169), 2026-12-15); defaults stay on `gpt-6.1-sol`.
+- 11 planned modules have a page but no lesson yet.
+- Links in `USE-CASES.md` to new notebooks point at `main` and resolve once the branch is merged.
+- Modules that need resources outside a standard Foundry project print SKIP when their optional settings are blank; the validation report lists them.
+
+---
+
+## Earlier review: end-to-end validation (2026-06, before the upgrade)
+
+Kept for history. Versions, paths and the README steps below describe the June 2026 workshop, not the current branch.
+
 
 **Reviewer:** Independent first-time user (no prior knowledge of repo/tech)
 **Date:** 2026-06-28 (re-validated 2026-06-29 via self-driving runner)

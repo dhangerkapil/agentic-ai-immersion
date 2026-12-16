@@ -1,5 +1,7 @@
 # -*- coding: utf-8 -*-
-"""Generates the Agentic AI Immersion Workshop - Pre-Requisites Datasheet PDF."""
+"""Generates the Agentic AI Immersion Workshop - Pre-Requisites Datasheet PDF.
+
+Superseded by generate_prereq_datasheet_v2.py; kept for the legacy v1 layout only."""
 import os
 from reportlab.lib.pagesizes import LETTER
 from reportlab.lib.units import inch
@@ -147,9 +149,9 @@ story.append(Paragraph(
 story.append(bullets([
     "Create a Foundry resource at <font face='Courier'>ai.azure.com</font> → <b>Create project</b> (this creates the "
     "account, a project, and default storage). A region such as East&nbsp;US&nbsp;2 is recommended for model availability.",
-    "Deploy the following models under <b>Models + endpoints</b>: <font face='Courier'>gpt-5.4</font>, "
-    "<font face='Courier'>gpt-5.4-mini</font>, <font face='Courier'>gpt-5.4-nano</font>, and "
-    "<font face='Courier'>text-embedding-3-large</font>. Wait for each to reach status <i>Succeeded</i>.",
+    "Deploy the following models under <b>Models + endpoints</b>: <font face='Courier'>gpt-6.1-sol</font> "
+    "(default, light and agentic roles) and <font face='Courier'>text-embedding-3-large</font>; Claude modules "
+    "also need <font face='Courier'>claude-sonnet-5-5</font>. Wait for each to reach status <i>Succeeded</i>.",
     "Add <b>Azure AI Search</b> and <b>Application Insights</b> connections under the project's <b>Connections</b> "
     "tab (used by the search and observability labs).",
     "Copy <font face='Courier'>.env.example</font> to <font face='Courier'>.env</font> at the repo root and fill in "
@@ -209,8 +211,8 @@ opt_rows = [
      "Foundry) so evaluation traces and content-safety calls succeed."],
     ["Agent Framework threads lab (threads/2)", "A local Redis instance: "
      "<font face='Courier'>docker run -d --name redis-workshop -p 6379:6379 redis:7-alpine</font>."],
-    ["Model Router lab (13-model-router.ipynb)", "The gpt-5.4-mini and gpt-5.4-nano deployments from Section 3; "
-     "the lab skips any tier that isn't deployed."],
+    ["Model Router lab (13-model-router.ipynb)", "The light and agentic model roles in .env; "
+     "the lab skips any tier that isn't configured."],
     ["AgentOps (GitOps CI/CD demo)", "A GitHub repository with Actions enabled, plus permissions to configure "
      "Azure federated credentials for CI/CD deployment."],
 ]
