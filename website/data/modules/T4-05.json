@@ -38,9 +38,9 @@
   "dependencies": [
     "T0-01"
   ],
-  "lastValidated": null,
+  "lastValidated": "2026-12-16",
   "docPath": "/docs/workshop-guide/evaluate-observe-improve/t4-05",
-  "statusNote": "Last live run failed: matching-event query timed out at 120 seconds; schedule/manual evaluation and cleanup passed. Later exact lookup found the event.",
+  "statusNote": "Live validated: disabled schedule, two manual evaluation samples, exact synthetic feedback event via POST no-cache within 120 seconds, and cleanup. Scheduled timer firing and real human review remain untested.",
   "tierNote": "",
   "changeType": "New"
 }
