@@ -35,6 +35,40 @@ The notebook loads `.env`, prints missing variable **names**, and runs the helpe
 It never prints credentials. Group, snapshot, and capacity provisioning are
 prerequisites, not operations performed by this notebook.
 
+### Check the tenant before running a claim
+
+Use the [ACA CLI authentication checks](https://github.com/microsoft/azure-container-apps/blob/6dc92fe7779252e9341b81bb7aa7bdd902e6e997/plugin/skills/aca-sandboxes/references/reference.md#auth)
+in the same shell as the notebook. Replace the placeholders with your approved
+workshop values. Keep the results private.
+
+```sh
+az account show --subscription "<subscription>" --query "{tenant:tenantId,active:isDefault}"
+aca auth status --subscription "<subscription>"
+aca doctor --subscription "<subscription>" --resource-group "<resource-group>" --region "<region>" --sandbox-group "<group>"
+```
+
+In the 2026-12-16 test, Azure Resource Manager created the group and its scoped
+Data Owner assignment. The preview CLI listed public disks, then returned
+`403 CheckAccess` when creating the first sandbox. Its caller tenant differed
+from the subscription's home tenant. A successful sign-in or group lookup
+alone cannot confirm permission to run a claim.
+
+If you see this error, ask the group owner to confirm the signed-in identity,
+tenant and [group permissions](https://github.com/microsoft/azure-container-apps/blob/6dc92fe7779252e9341b81bb7aa7bdd902e6e997/docs/early/sandboxes-overview.md).
+Keep shared CLI defaults unchanged. Record the failed attempt, then skip the live
+exercise until an approved session can use the group. The test removed the
+temporary group and assignment before any snapshot or claim ran.
+
+### Compare the deployment options
+
+Suppose Fabrikam already operates a claims cluster. Compare the
+[AKS Agent Sandbox and Pod Snapshot extensions](https://github.com/Azure/substrate-aks)
+with the managed group used here. Who maintains the cluster, who approves the
+snapshot, and what state may a new claim inherit? For a desktop alternative,
+review [MXC](https://github.com/microsoft/mxc) and identify which operating
+systems need separate validation. Record a decision and a test owner for each
+option. This discussion installs no extensions and runs no desktop isolation test.
+
 ## What validation means
 
 `PASS` requires the returned snapshot ID and exact run labels to match, policy

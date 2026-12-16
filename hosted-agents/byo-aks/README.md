@@ -56,6 +56,16 @@ The required agent User pool uses Azure Linux, KataVmIsolation, at least one nod
 `AKSAzureLinux-V3katagen2-` image. Confirm the current exact requirements in the
 linked source; an otherwise healthy AKS cluster may not satisfy them.
 
+## Capacity discussion
+
+Fabrikam expects a surge of claims after a storm. Ask the platform team whether
+[AKS capacity and scheduling options](https://aka.ms/ai-infra-ignite26)
+such as Kueue or a managed GPU pool would help with batch work. The demo only
+checks the supplied cluster metadata. Record the workload that would justify
+each addition, the owner of the queue and the monthly budget. Leave these
+options unprovisioned. See the [sandbox comparison](../../agent-platform/sandboxes/README.md#compare-the-deployment-options)
+for the separate question of isolating each claim.
+
 ## Cost, cleanup, and approval boundary
 
 The demo incurs no new cloud-resource or model-call charges. Existing cluster

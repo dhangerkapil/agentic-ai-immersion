@@ -69,7 +69,7 @@ Hosted skill and GitHub Copilot bindings are separate Preview surfaces with thei
 
 ## Cost, cleanup and source
 
-For this repository, new app, storage and connector resources go only in `rg-agentic-ai-immersion-data`, tagged `project=agentic-ai-immersion`, `createdBy=agentbus`. Estimate selected region/SKU hosting, requests, storage, connector operations and model tokens before provisioning ([Functions pricing](https://azure.microsoft.com/pricing/details/functions/)). Use a 10-minute validation window and delete newly created resources and role assignments afterward, recording exact IDs and undo. Never delete shared resources or the resource group.
+Use a dedicated workshop resource group. Estimate hosting, requests, storage, connector operations and model tokens for the selected region and SKU before provisioning ([Functions pricing](https://azure.microsoft.com/pricing/details/functions/)). Use a 10-minute validation window and delete newly created resources and role assignments afterward, recording exact IDs and undo. Never delete shared resources or the resource group.
 
 The native tool is stateless; MCP/HTTP/connector contexts close automatically. Stop the local Functions host. If you separately invoke ClaimsChecklist, remove its dedicated durable session/task-hub state before removing the owned storage account. This notebook does not invoke that binding or claim its state was cleaned up.
 

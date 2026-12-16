@@ -2,7 +2,7 @@
 
 T6-09 pairs a synthetic incident review with a scoped [ARM MCP query](https://learn.microsoft.com/azure/azure-resource-manager/management/azure-resource-manager-mcp-tools). It does not deploy an SRE Agent or execute remediation.
 
-Open `../4-sre-agent-and-arm-mcp.ipynb` with the root Python 3.13 environment. Set `AZURE_TENANT_ID`, `AZURE_SUBSCRIPTION_ID` and `ARM_MCP_RESOURCE_GROUP` in the ignored root `.env`. Run `python agent-platform/sre-arm/readonly_mcp.py` from the repository root for the query alone.
+Open [the notebook](../4-sre-agent-and-arm-mcp.ipynb) with the root Python 3.13 environment. Set `AZURE_TENANT_ID`, `AZURE_SUBSCRIPTION_ID` and `ARM_MCP_RESOURCE_GROUP` in the ignored root `.env`. Once you have confirmed consent, set `ARM_MCP_RUN_LIVE=true` for the notebook. Without that flag the notebook runs the synthetic incident only. Running `python agent-platform/sre-arm/readonly_mcp.py` from the repository root directly requests the query when those three scope settings are present.
 
 ARM MCP uses delegated `MCP.Access` consent for its resource application. A management-plane token is insufficient. Follow the [supported-client quickstart](https://learn.microsoft.com/azure/azure-resource-manager/management/azure-resource-manager-mcp-quickstart) or [public-client OAuth setup](https://learn.microsoft.com/azure/azure-resource-manager/management/azure-resource-manager-mcp-other-clients). Prefer PKCE; do not put client secrets or access tokens in `.env`, notebook cells, source control or evidence. Azure CLI credential acquisition works only when this client is consented for that scope. Otherwise use the documented supported client and record the entitlement limitation.
 

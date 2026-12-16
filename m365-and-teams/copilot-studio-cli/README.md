@@ -58,6 +58,19 @@ pwsh -File m365-and-teams/copilot-studio-cli/workshop.ps1 -Step Test
 
 `Publish` uses `msagent agent deploy --publish`. Confirm the published agent and intended user access in the portal. `Test` uses `msagent test ask --plain --non-interactive` for one synthetic case and requires the configured current-model confirmation. It checks the case reference, missing photos, authorized-adjuster statement and absence of two prohibited claims. Those narrow assertions are not a complete safety evaluation; read the answer. The second case in `cases.json` is a facilitator-led challenge to review manually or use in a subsequent service evaluation ([live query semantics](https://learn.microsoft.com/en-us/copilot/managed-runtime/developer/agents/cli/live-testing)).
 
+## Release review without a tenant
+
+Use the [Copilot Studio documentation](https://learn.microsoft.com/microsoft-copilot-studio/) and the [deployment lifecycle](https://learn.microsoft.com/en-us/copilot/managed-runtime/developer/agents/cli/deploy) to review the two cases in `cases.json` with a facilitator. Record these decisions in the workshop tracker.
+
+| Decision | Evidence to request before release |
+|---|---|
+| Which agent and workflow belong in the release? | Identify the Git revision, the matching development target and the previous revision to restore. |
+| Who may share or invoke the agent? | Name an owner, the intended adjusters and the permitted scope of any agent account. |
+| Can one claim affect another? | Have the facilitator check the second case for facts carried over from the first. Specify which memory must be cleared. |
+| Can the assistant choose a model or delegate to another agent? | Record the selected model and any allowed handoff. Keep automatic selection and agent-to-agent connections out of this run unless their outcomes can be verified. |
+
+This review produces a release checklist. The CLI sample exercises one agent and one target. It does not configure a Git-backed release, publish a workflow, grant sharing rights or enable memory.
+
 ## Cleanup, troubleshooting and cost
 
 ```powershell
