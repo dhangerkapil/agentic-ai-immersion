@@ -5,7 +5,7 @@
   "block": "T5-elective",
   "tier": "elective",
   "status": "preview",
-  "availability": "planned",
+  "availability": "available",
   "level": 300,
   "timeMinutes": 30,
   "notebooks": [
@@ -19,17 +19,26 @@
   ],
   "codeSources": [
     {
-      "label": "Microsoft Learn: Foundry documentation",
-      "url": "https://learn.microsoft.com/azure/ai-foundry/"
+      "label": "Learn: govern tools in Microsoft Foundry (preview)",
+      "url": "https://learn.microsoft.com/azure/foundry/control-plane/govern-tools"
     }
   ],
-  "requires": [],
+  "requires": [
+    "RC-PYTHON",
+    "RC-PINS",
+    "RC-ENV",
+    "RC-AZURE-LOGIN",
+    "RC-FOUNDRY-ENDPOINT",
+    "RC-MODEL-CHAT",
+    "RC-RBAC",
+    "RC-PREVIEW"
+  ],
   "dependencies": [
     "T0-01"
   ],
-  "lastValidated": null,
+  "lastValidated": "2026-12-16",
   "docPath": "/docs/workshop-guide/secure-and-govern/t5-05",
-  "statusNote": "Preview",
+  "statusNote": "Preview. Live pass in a temporary project: file search allowed, web search refused at run time (HTTP 403). Azure Policy assignment not exercised (read-only)",
   "tierNote": "",
   "changeType": "New"
 }
