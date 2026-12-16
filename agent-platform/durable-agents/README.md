@@ -20,17 +20,27 @@ On Windows use `.venv\Scripts\python.exe`. This runtime is separate from the mai
 
 Use a dedicated task hub named `aai-x6-<your-suffix>` in the [Durable Task Scheduler](https://learn.microsoft.com/azure/azure-functions/durable/durable-task-scheduler/durable-task-scheduler). Azure requires a TLS endpoint and [Durable Task Data Contributor](https://learn.microsoft.com/azure/azure-functions/durable/durable-task-scheduler/identity). The caller also needs the project's model invocation role. Local development may use the official scheduler emulator at `http://localhost:8080`; that loopback-only connection uses no cloud credentials or API keys.
 
+To reproduce the **2026-12-16** restart test with Docker, use the [official scheduler emulator](https://github.com/microsoft/agent-framework-durable-extension/blob/ec5c712f2a1652bd513d531bdf706bee12d5e159/python/samples/README.md) with dynamic task hubs on loopback. The worker still calls your live Foundry model.
+
+```sh
+docker run --rm --name aai-x6-underwriting -p 127.0.0.1:8080:8080 -e DTS_USE_DYNAMIC_TASK_HUBS=true mcr.microsoft.com/dts/dts-emulator@sha256:e85c1dff91544917c64bba4c8084444106d62e842f190b5c1fa0f5ecfcf046a3
+```
+
+Keep this terminal open. Set `DTS_ENDPOINT=http://localhost:8080` for the emulator. After purging the orchestration, stop the container you started with Ctrl+C. The disposable container holds the agent session. The Azure scheduler test returned HTTP 403 before scheduling and remains unverified.
+
 Add these values to the repo-root ignored `.env`:
 
 ```dotenv
 DTS_ENDPOINT=<your-dedicated-scheduler-endpoint>
 DTS_TASKHUB=aai-x6-underwriting
+AZURE_TENANT_ID=<tenant-for-the-scheduler-and-project>
+AZURE_TOKEN_CREDENTIALS=AzureCliCredential
 X6_DURABLE_PYTHON=<absolute-path-to-this-runtime-python>
 FOUNDRY_PROJECT_ENDPOINT=<your-workshop-project-endpoint>
 AZURE_AI_MODEL_DEPLOYMENT_NAME=gpt-6.1-sol
 ```
 
-GPT 6.1 Sol is the interim default because of the [dated GPT 6.2 project-route issue](https://github.com/Azure/azure-sdk-for-python/issues/49169). Credentials come from Entra: the client uses Azure CLI; the worker uses DefaultAzureCredential (managed identity in hosted environments).
+GPT 6.1 Sol is the interim default while [GPT 6.2 project responses can be empty](https://github.com/Azure/azure-sdk-for-python/issues/49169). Use the public Azure scheduler's HTTPS endpoint under `durabletask.io`. For a local run, set the two identity variables above in the terminal running the notebook or worker. Both the scheduler and model clients use Azure CLI in the selected tenant. For a hosted model client, leave `AZURE_TOKEN_CREDENTIALS` unset so DefaultAzureCredential can use managed identity. The scheduler client in this sample requires Azure CLI for cloud runs.
 
 For this repository, new Azure resources belong in `rg-agentic-ai-immersion-data`, tagged `project=agentic-ai-immersion`, `createdBy=agentbus`. Record exact resource IDs and undo. Never change `rg-kd-foundry` or reuse a task hub holding other workloads. An emulator costs no Azure scheduler fee; cloud hosting/operations and model tokens are billed. Before provisioning, estimate a 10-minute run using the selected region/SKU and [pricing](https://azure.microsoft.com/pricing/details/functions/). Delete the test resources immediately afterward.
 

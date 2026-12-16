@@ -40,9 +40,9 @@
   "dependencies": [
     "T0-01"
   ],
-  "lastValidated": null,
+  "lastValidated": "2026-12-16",
   "docPath": "/docs/workshop-guide/ship-and-operate/t6-09",
-  "statusNote": "Preview. Synthetic incident checks pass. Live ARM query and SRE integration unverified.",
+  "statusNote": "The read-only ARM MCP query passed. SRE Agent and Teams integrations remain untested.",
   "tierNote": "",
   "changeType": "New"
 }

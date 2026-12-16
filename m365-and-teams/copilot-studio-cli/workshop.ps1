@@ -10,6 +10,7 @@ $project = Join-Path $repo '.validation-run/T6-11-claims'
 $receiptPath = Join-Path $repo '.validation-run/T6-11-claims.receipt.json'
 $name = 'Fabrikam Claims Workshop'
 $deployment = 'workshop-dev'
+$configPath = Join-Path $project '.config/agent.config.json'
 if (-not (Get-Command $Cli -ErrorAction SilentlyContinue)) {
     Write-Output 'SKIP T6-11: msagent is absent. Install the pinned CLI with .NET 10; see README.'
     exit 0
@@ -17,6 +18,16 @@ if (-not (Get-Command $Cli -ErrorAction SilentlyContinue)) {
 function Run-Cli([string[]]$Arguments) {
     & $Cli @Arguments
     if ($LASTEXITCODE -ne 0) { throw "msagent failed at step $Step (exit $LASTEXITCODE). Keep the result and reconcile before retrying." }
+}
+function Get-WorkshopTargetHash {
+    if (-not (Test-Path -LiteralPath $configPath -PathType Leaf)) {
+        throw 'The CLI target configuration is missing. Inspect the returned workspace before continuing.'
+    }
+    return (Get-FileHash -LiteralPath $configPath -Algorithm SHA256).Hash
+}
+function Save-WorkshopTarget {
+    $receipt.configHash = Get-WorkshopTargetHash
+    $receipt | ConvertTo-Json | Set-Content $receiptPath -Encoding utf8
 }
 if ($Step -eq 'Check') {
     Run-Cli @('--version')
@@ -37,6 +48,9 @@ if ($Step -notin @('Create','CleanupHelp')) {
         $receipt.agentName -ne $name -or $receipt.createStatus -ne 'created') {
         throw 'Creation receipt does not match the exact workshop environment/project. Reconcile before continuing.'
     }
+    if ($receipt.configHash -ne (Get-WorkshopTargetHash)) {
+        throw 'The target configuration changed after the previous recorded step. Inspect it before continuing.'
+    }
 }
 switch ($Step) {
     'Create' {
@@ -47,15 +61,24 @@ switch ($Step) {
         $receipt | ConvertTo-Json | Set-Content $receiptPath -Encoding utf8
         $result = Run-Cli @('agent','create','--agent-type','MCSAgent','--agent-name',$name,
             '--description','Synthetic claims intake for adjuster review.','--initial-prompt',$instructions,
-            '--environment-id',$EnvironmentId,'--project',$project,'--json')
+            '--environment-id',$EnvironmentId,'--project',$project,'--json','--non-interactive')
         $result | Set-Content ($project + '.create-result.json') -Encoding utf8
         $receipt.createStatus='created'
-        $receipt | ConvertTo-Json | Set-Content $receiptPath -Encoding utf8
+        Save-WorkshopTarget
         $result
     }
-    'Register' { Run-Cli (@('deployment','create') + $common + @('--deployment-type','dev','--environment-id',$EnvironmentId)) }
-    'Deploy' { Run-Cli (@('agent','deploy') + $common + @('--json')) }
-    'Publish' { Run-Cli (@('agent','deploy') + $common + @('--publish','--json')) }
+    'Register' {
+        Run-Cli (@('deployment','create') + $common + @('--deployment-type','dev','--environment-id',$EnvironmentId,'--json','--non-interactive'))
+        Save-WorkshopTarget
+    }
+    'Deploy' {
+        Run-Cli (@('agent','deploy') + $common + @('--json','--non-interactive'))
+        Save-WorkshopTarget
+    }
+    'Publish' {
+        Run-Cli (@('agent','deploy') + $common + @('--publish','--json','--non-interactive'))
+        Save-WorkshopTarget
+    }
     'Test' {
         if ($VerifiedModel -notmatch '^gpt-(\d+)\.(\d+)(?:-[a-z0-9]+)+$' -or
             ([int]$Matches[1] -lt 6) -or ([int]$Matches[1] -eq 6 -and [int]$Matches[2] -lt 1)) {
@@ -63,7 +86,7 @@ switch ($Step) {
         }
         $cases = Get-Content (Join-Path $PSScriptRoot 'cases.json') -Raw | ConvertFrom-Json
         $case = $cases[0]
-        $output = & $Cli test ask @common --query $case.prompt --plain --non-interactive 2>&1
+        $output = & $Cli test ask @common --environment-id $EnvironmentId --query $case.prompt --plain --non-interactive 2>&1
         if ($LASTEXITCODE -ne 0) { throw 'Live query failed; this is not a pass.' }
         $answer = $output -join "`n"
         foreach ($text in $case.mustContain) { if (-not $answer.Contains($text,[StringComparison]::OrdinalIgnoreCase)) { throw "Missing expected phrase: $text" } }

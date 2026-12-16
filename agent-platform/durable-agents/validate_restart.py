@@ -16,7 +16,7 @@ HERE = Path(__file__).resolve().parent
 
 def command(*args):
     result = subprocess.run([sys.executable, str(HERE/'client.py'), *args], cwd=HERE,
-                            capture_output=True, text=True, timeout=90)
+                            capture_output=True, text=True, timeout=120)
     if result.returncode:
         raise RuntimeError('client '+args[0]+' failed: '+result.stderr[-1500:])
     return result.stdout.strip()
@@ -50,6 +50,7 @@ def validate(output):
         started = json.loads(command('start'))
         instance = started['instance_id']
         receipt['instance_id'] = instance
+        (output/'receipt.json').write_text(json.dumps(receipt, indent=2))
         deadline = time.monotonic()+120
         while time.monotonic() < deadline:
             if worker.poll() is not None:
@@ -88,7 +89,9 @@ def validate(output):
             if instance:
                 command('terminate', '--instance', instance)
                 command('purge', '--instance', instance)
-            receipt['cleanup'] = 'orchestration_purged; agent_entity_pending_owned_taskhub_deletion'
+                receipt['cleanup'] = 'orchestration_purged; agent_entity_pending_owned_taskhub_deletion'
+            else:
+                receipt['cleanup'] = 'start unconfirmed; check and delete the dedicated task hub'
         except Exception as cleanup_error:
             receipt['cleanup'] = 'FAILED: '+str(cleanup_error)
             receipt['status'] = 'FAIL'

@@ -4,13 +4,14 @@
 """Durable underwriting review. The model drafts; an external event decides."""
 import asyncio
 import os
+import re
 from datetime import timedelta
 
 from agent_framework import Agent
 from agent_framework.foundry import FoundryChatClient
 from agent_framework_durabletask import DurableAIAgentOrchestrationContext, DurableAIAgentWorker
 from azure.identity import AzureCliCredential
-from azure.identity.aio import DefaultAzureCredential
+from azure.identity.aio import AzureCliCredential as AsyncAzureCliCredential, DefaultAzureCredential
 from dotenv import find_dotenv, load_dotenv
 from durabletask.azuremanaged.worker import DurableTaskSchedulerWorker
 from durabletask.task import when_any
@@ -44,13 +45,15 @@ class CommitteeDecision(BaseModel):
 def scheduler_settings():
     endpoint = os.environ['DTS_ENDPOINT']
     hub = os.environ['DTS_TASKHUB']
-    if not hub.startswith('aai-x6-') or len(hub) > 45:
+    if not re.fullmatch(r'aai-x6-[a-zA-Z0-9][a-zA-Z0-9-]{0,37}', hub):
         raise ValueError('DTS_TASKHUB must be an owned aai-x6- hub (max 45 characters).')
     local = endpoint in {'http://localhost:8080', 'http://127.0.0.1:8080'}
-    if not local and not endpoint.startswith('https://'):
-        raise ValueError('Use the loopback emulator or a TLS scheduler endpoint.')
+    if not local and not re.fullmatch(r'https://[a-zA-Z0-9.-]+\.durabletask\.io(?::443)?/?', endpoint):
+        raise ValueError('Use the loopback emulator or a public Azure Durable Task Scheduler HTTPS endpoint.')
+    endpoint = endpoint.rstrip('/')
     return dict(host_address=endpoint, taskhub=hub, secure_channel=not local,
-                token_credential=None if local else AzureCliCredential())
+                token_credential=None if local else AzureCliCredential(
+                    tenant_id=os.getenv('AZURE_TENANT_ID', ''), process_timeout=90))
 
 
 def underwriting_review(context, raw):
@@ -88,7 +91,12 @@ async def main():
     model = os.getenv('AZURE_AI_MODEL_DEPLOYMENT_NAME', 'gpt-6.1-sol')
     if model != 'gpt-6.1-sol':
         raise ValueError('This validated workshop configuration uses gpt-6.1-sol.')
-    async with DefaultAzureCredential() as model_credential:
+    # Match the scheduler identity on a local CLI run. Hosted workers may use
+    # the default credential chain with their assigned managed identity.
+    credential = (AsyncAzureCliCredential(tenant_id=os.getenv('AZURE_TENANT_ID', ''), process_timeout=90)
+                  if os.getenv('AZURE_TOKEN_CREDENTIALS', '').lower() == 'azureclicredential'
+                  else DefaultAzureCredential(process_timeout=90))
+    async with credential as model_credential:
         chat = FoundryChatClient(project_endpoint=os.environ['FOUNDRY_PROJECT_ENDPOINT'],
                                  model=model, credential=model_credential)
         agent = Agent(client=chat, name=AGENT_NAME,

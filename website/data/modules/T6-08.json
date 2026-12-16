@@ -49,9 +49,9 @@
   "dependencies": [
     "T0-01"
   ],
-  "lastValidated": null,
+  "lastValidated": "2026-12-16",
   "docPath": "/docs/workshop-guide/ship-and-operate/t6-08",
-  "statusNote": "Mixed status. Functions durable binding uses a release candidate. Live host and connector unverified.",
+  "statusNote": "The native MCP tool passed on a local Functions host. The durable binding uses a release candidate. Cloud deployment and managed connector remain untested.",
   "tierNote": "",
   "changeType": "New"
 }

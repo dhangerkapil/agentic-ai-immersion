@@ -22,7 +22,28 @@ The AgentFunctionApp binding uses durable storage even though ClaimsStatus itsel
 
 `host.json` sets `extensions.mcp.system.webhookAuthorizationLevel=Anonymous` to remove the function-key requirement. This **does not make an Azure deployment safe by itself**. Before Azure exposure, enable [built-in Entra MCP authorization](https://learn.microsoft.com/azure/app-service/configure-authentication-mcp), require authentication for every request, set unauthenticated behavior to HTTP 401, and restrict allowed audiences/clients. The app refuses Azure startup without `WEBSITE_AUTH_ENABLED=true`; the test client additionally reads ARM authsettingsV2 and rejects incorrect policy. Never use `x-functions-key` or a `code` parameter.
 
-Local host commands, with the isolated runtime activated and identity-based storage settings configured:
+## Run with local storage
+
+To reproduce the local test, install [Azurite](https://learn.microsoft.com/azure/storage/common/storage-use-azurite) 3.35.0 and Functions Core Tools 4.17.0. Start Azurite in a separate terminal using an empty temporary directory. Leave its three default ports free and keep it on loopback.
+
+```sh
+azurite --location "$(mktemp -d)" --disableTelemetry --skipApiVersionCheck
+```
+
+In a second shell, activate the isolated runtime in this folder. Set the following variables **only in that shell**. The development storage shortcut targets the local emulator. Azure hosting requires the identity-based settings above.
+
+```sh
+export FUNCTIONS_WORKER_RUNTIME=python
+export AzureWebJobsStorage=UseDevelopmentStorage=true
+export AzureWebJobsSecretStorageType=files
+func start --port 7071
+```
+
+Check that the host lists both MCP triggers. Run notebook sections 1, 2 and 4 with the URL and interpreter below. Section 3 skips if no test connector is configured. After the test, stop the Functions host and Azurite with Ctrl+C, then discard the temporary emulator directory. Core Tools may download an extension bundle on first use.
+
+## Test an endpoint
+
+If using dedicated identity-based storage instead, start the host with the isolated runtime activated and the approved storage settings configured.
 
 ```sh
 func start --port 7071

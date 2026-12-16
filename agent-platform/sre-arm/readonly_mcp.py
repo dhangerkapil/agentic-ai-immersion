@@ -13,7 +13,9 @@ import re
 from uuid import UUID
 
 ENDPOINT = "https://mcp.management.azure.com"
-SCOPE = "api://22bfbae3-f4e7-485f-be43-8cee15065084/MCP.Access"
+# AzureCliCredential translates /.default to the resource for az --resource.
+# Appending /MCP.Access here would turn a delegated permission into an audience.
+SCOPE = "api://22bfbae3-f4e7-485f-be43-8cee15065084/.default"
 READ_TOOLS = frozenset({"execute_query"})
 
 
@@ -107,10 +109,10 @@ async def run_inventory() -> dict:
     if missing_configuration():
         return {"status": "SKIP", "reason": "Missing " + ", ".join(missing_configuration())}
     tenant = os.environ["AZURE_TENANT_ID"]
-    with AzureCliCredential(tenant_id=tenant, process_timeout=40) as credential:
+    with AzureCliCredential(tenant_id=tenant, process_timeout=90) as credential:
         # Unexpected auth, protocol, schema and query errors must fail, not become PASS/SKIP.
         return await asyncio.wait_for(inventory(credential, tenant,
-            os.environ["AZURE_SUBSCRIPTION_ID"], os.environ["ARM_MCP_RESOURCE_GROUP"]), timeout=120)
+            os.environ["AZURE_SUBSCRIPTION_ID"], os.environ["ARM_MCP_RESOURCE_GROUP"]), timeout=180)
 
 
 if __name__ == "__main__":

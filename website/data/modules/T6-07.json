@@ -43,9 +43,9 @@
   "dependencies": [
     "T0-01"
   ],
-  "lastValidated": null,
+  "lastValidated": "2026-12-16",
   "docPath": "/docs/workshop-guide/ship-and-operate/t6-07",
-  "statusNote": "GA platform with isolated extension runtime. Live persistence and restart unverified.",
+  "statusNote": "Restart and approval passed with the local scheduler emulator and live Foundry. The Azure scheduler returned HTTP 403.",
   "tierNote": "",
   "changeType": "New"
 }
