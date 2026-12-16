@@ -5,7 +5,7 @@
   "block": "T5-elective",
   "tier": "elective",
   "status": "preview",
-  "availability": "planned",
+  "availability": "available",
   "level": 300,
   "timeMinutes": 30,
   "notebooks": [
@@ -16,14 +16,36 @@
     "A435",
     "THR996"
   ],
-  "codeSources": [],
-  "requires": [],
+  "codeSources": [
+    {
+      "label": "OpenTelemetry GenAI semantic conventions",
+      "url": "https://opentelemetry.io/docs/specs/semconv/gen-ai/"
+    },
+    {
+      "label": "Learn: Application Insights query REST API",
+      "url": "https://learn.microsoft.com/rest/api/application-insights/query/get"
+    },
+    {
+      "label": "Learn: Graph auditLogQuery (Purview Audit, optional)",
+      "url": "https://learn.microsoft.com/graph/api/security-auditcoreroot-post-auditlogqueries"
+    }
+  ],
+  "requires": [
+    "RC-PYTHON",
+    "RC-PINS",
+    "RC-ENV",
+    "RC-AZURE-LOGIN",
+    "RC-FOUNDRY-ENDPOINT",
+    "RC-MODEL-CHAT",
+    "RC-RBAC",
+    "RC-APP-INSIGHTS"
+  ],
   "dependencies": [
     "T0-01"
   ],
-  "lastValidated": null,
+  "lastValidated": "2026-12-16",
   "docPath": "/docs/workshop-guide/secure-and-govern/t5-07",
-  "statusNote": "Partial",
+  "statusNote": "Partial: live pass for the Application Insights timeline; the Purview Audit section is untested",
   "tierNote": "",
   "changeType": "New"
 }
