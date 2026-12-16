@@ -1,0 +1,11 @@
+{
+  "version": "2.0",
+  "extensionBundle": {
+    "id": "Microsoft.Azure.Functions.ExtensionBundle",
+    "version": "[4.38.1, 5.0.0)"
+  },
+  "extensions": {
+    "mcp": { "system": { "webhookAuthorizationLevel": "Anonymous" } },
+    "durableTask": { "hubName": "aaix6claims", "storageProvider": { "type": "AzureStorage" } }
+  }
+}

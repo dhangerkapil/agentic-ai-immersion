@@ -5,11 +5,12 @@
   "block": "T6-elective",
   "tier": "elective",
   "status": "preview",
-  "availability": "planned",
+  "availability": "available",
   "level": 300,
   "timeMinutes": 30,
   "notebooks": [
-    "agent-platform/1-sandboxed-execution.ipynb"
+    "agent-platform/1-sandboxed-execution.ipynb",
+    "agent-platform/sandboxes"
   ],
   "fsiScenario": "One sandbox per claim, with all egress denied",
   "igniteIds": [
@@ -21,17 +22,23 @@
   ],
   "codeSources": [
     {
-      "label": "Ignite LAB722 lab repo",
-      "url": "https://github.com/microsoft/ignite26-LAB722"
+      "label": "LAB722 sandbox lifecycle (pinned MIT source)",
+      "url": "https://github.com/microsoft/ignite26-LAB722/blob/ec4a7e09ccc8b47f5aea6f6e7a3b1ee45bf1fda7/src/reactor/sandboxes.py"
     }
   ],
-  "requires": [],
+  "requires": [
+    "RC-PYTHON",
+    "RC-ENV",
+    "RC-AZURE-LOGIN",
+    "RC-PREVIEW",
+    "RC-PINS"
+  ],
   "dependencies": [
     "T0-01"
   ],
   "lastValidated": null,
   "docPath": "/docs/workshop-guide/ship-and-operate/t6-06",
-  "statusNote": "Preview",
+  "statusNote": "Early Access. Local controls pass. Live setup returned HTTP 403. Egress remains unverified.",
   "tierNote": "",
   "changeType": "New"
 }

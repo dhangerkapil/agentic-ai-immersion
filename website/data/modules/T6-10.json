@@ -5,7 +5,7 @@
   "block": "T6-demo",
   "tier": "demo",
   "status": "preview",
-  "availability": "planned",
+  "availability": "available",
   "level": 400,
   "timeMinutes": 20,
   "notebooks": [
@@ -20,17 +20,23 @@
   ],
   "codeSources": [
     {
-      "label": "azd",
-      "url": "https://github.com/Azure/azure-dev"
+      "label": "azd BYO AKS project provider (pinned MIT source)",
+      "url": "https://github.com/Azure/azure-dev/blob/0731af2666140468638c09fd2680a51f073c3aff/cli/azd/extensions/azure.ai.projects/README.md#existing-aks-hosting"
     }
   ],
-  "requires": [],
+  "requires": [
+    "RC-PYTHON",
+    "RC-ENV",
+    "RC-AZURE-LOGIN",
+    "RC-PREVIEW",
+    "RC-AKS"
+  ],
   "dependencies": [
     "T0-01"
   ],
   "lastValidated": null,
   "docPath": "/docs/workshop-guide/ship-and-operate/t6-10",
-  "statusNote": "Preview (alpha)",
+  "statusNote": "Alpha preview. Read-only fixtures pass. No AKS deployment or live cluster validation.",
   "tierNote": "",
   "changeType": "New"
 }

@@ -1,0 +1,13 @@
+# Isolated Python 3.13 runtime. Keep the workshop's shared versions as constraints.
+-c ../durable-agents/constraints.txt
+agent-framework-azurefunctions==1.0.0
+azure-functions-durable==2.0.0rc2
+agent-framework-durabletask==1.0.0
+agent-framework-core==1.27.0
+agent-framework-foundry==2.0.0
+azure-functions==2.4.0
+azure-connectors==1.0.0
+azure-identity==1.27.1
+python-dotenv==1.2.2
+mcp==2.3.0
+python-dateutil==2.9.0.post0

@@ -5,7 +5,7 @@
   "block": "T6-elective",
   "tier": "elective",
   "status": "preview",
-  "availability": "planned",
+  "availability": "available",
   "level": 300,
   "timeMinutes": 30,
   "notebooks": [
@@ -30,13 +30,19 @@
       "url": "https://github.com/microsoft/sre-agent"
     }
   ],
-  "requires": [],
+  "requires": [
+    "RC-PYTHON",
+    "RC-PINS",
+    "RC-AZURE-LOGIN",
+    "RC-APP-INSIGHTS",
+    "RC-PREVIEW"
+  ],
   "dependencies": [
     "T0-01"
   ],
   "lastValidated": null,
   "docPath": "/docs/workshop-guide/ship-and-operate/t6-09",
-  "statusNote": "Preview",
+  "statusNote": "Preview. Synthetic incident checks pass. Live ARM query and SRE integration unverified.",
   "tierNote": "",
   "changeType": "New"
 }

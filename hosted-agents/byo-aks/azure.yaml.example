@@ -1,0 +1,10 @@
+# Configuration excerpt from Azure/azure-dev (MIT); see README source attribution.
+# Design review only. Do not provision this demo against a shared Foundry account.
+name: immersion-claims-aks-demo
+infra:
+  provider: microsoft.foundry
+services:
+  ai-project:
+    host: azure.ai.project
+    agentHosting:
+      clusterResourceId: ${AKS_CLUSTER_ID}

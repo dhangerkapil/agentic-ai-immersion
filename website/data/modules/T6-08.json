@@ -5,11 +5,13 @@
   "block": "T6-elective",
   "tier": "elective",
   "status": "mixed",
-  "availability": "planned",
+  "availability": "available",
   "level": 300,
   "timeMinutes": 30,
   "notebooks": [
-    "agent-platform/3-functions-mcp-and-connectors.ipynb"
+    "agent-platform/3-functions-mcp-and-connectors.ipynb",
+    "agent-platform/functions-mcp/function_app.py",
+    "agent-platform/functions-mcp/connector_probe.py"
   ],
   "fsiScenario": "Claims MCP tools hosted on Azure Functions",
   "igniteIds": [
@@ -24,17 +26,32 @@
   ],
   "codeSources": [
     {
-      "label": "Microsoft Learn: Foundry documentation",
-      "url": "https://learn.microsoft.com/azure/ai-foundry/"
+      "label": "Durable Agent Framework sample (MIT, pinned)",
+      "url": "https://github.com/microsoft/agent-framework-durable-extension/tree/ec5c712f2a1652bd513d531bdf706bee12d5e159"
+    },
+    {
+      "label": "Azure Connectors SDK (MIT, pinned)",
+      "url": "https://github.com/Azure/connectors-python-sdk/tree/8626100e6fe94c894e412539136fdef7f0b1020f"
     }
   ],
-  "requires": [],
+  "requires": [
+    "RC-PYTHON",
+    "RC-PINS",
+    "RC-ENV",
+    "RC-AZURE-LOGIN",
+    "RC-FOUNDRY-ENDPOINT",
+    "RC-MODEL-CHAT",
+    "RC-REGION-QUOTA",
+    "RC-RBAC",
+    "RC-FUNCTIONS",
+    "RC-PREVIEW"
+  ],
   "dependencies": [
     "T0-01"
   ],
   "lastValidated": null,
   "docPath": "/docs/workshop-guide/ship-and-operate/t6-08",
-  "statusNote": "Preview / GA",
+  "statusNote": "Mixed status. Functions durable binding uses a release candidate. Live host and connector unverified.",
   "tierNote": "",
   "changeType": "New"
 }

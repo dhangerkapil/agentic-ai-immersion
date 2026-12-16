@@ -5,11 +5,13 @@
   "block": "T6-elective",
   "tier": "elective",
   "status": "ga",
-  "availability": "planned",
+  "availability": "available",
   "level": 300,
   "timeMinutes": 30,
   "notebooks": [
-    "agent-platform/2-durable-agents.ipynb"
+    "agent-platform/2-durable-agents.ipynb",
+    "agent-platform/durable-agents/worker.py",
+    "agent-platform/durable-agents/client.py"
   ],
   "fsiScenario": "Underwriting agent that waits days for an approval",
   "igniteIds": [
@@ -23,17 +25,27 @@
   ],
   "codeSources": [
     {
-      "label": "Agent Framework Python samples",
-      "url": "https://github.com/microsoft/agent-framework/tree/main/python/samples"
+      "label": "Durable Agent Framework sample (MIT, pinned)",
+      "url": "https://github.com/microsoft/agent-framework-durable-extension/tree/ec5c712f2a1652bd513d531bdf706bee12d5e159"
     }
   ],
-  "requires": [],
+  "requires": [
+    "RC-PYTHON",
+    "RC-PINS",
+    "RC-ENV",
+    "RC-AZURE-LOGIN",
+    "RC-FOUNDRY-ENDPOINT",
+    "RC-MODEL-CHAT",
+    "RC-REGION-QUOTA",
+    "RC-RBAC",
+    "RC-FUNCTIONS"
+  ],
   "dependencies": [
     "T0-01"
   ],
   "lastValidated": null,
   "docPath": "/docs/workshop-guide/ship-and-operate/t6-07",
-  "statusNote": "GA",
+  "statusNote": "GA platform with isolated extension runtime. Live persistence and restart unverified.",
   "tierNote": "",
   "changeType": "New"
 }

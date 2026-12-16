@@ -5,7 +5,7 @@
   "block": "T6-elective",
   "tier": "elective",
   "status": "preview",
-  "availability": "planned",
+  "availability": "available",
   "level": 300,
   "timeMinutes": 30,
   "notebooks": [
@@ -20,14 +20,24 @@
     "A446",
     "BRK236"
   ],
-  "codeSources": [],
-  "requires": [],
+  "codeSources": [
+    {
+      "label": "Copilot Studio CLI quickstart",
+      "url": "https://learn.microsoft.com/en-us/copilot/managed-runtime/developer/agents/cli/quickstart"
+    }
+  ],
+  "requires": [
+    "RC-PYTHON",
+    "RC-PINS",
+    "RC-PREVIEW",
+    "RC-M365-CONSENT"
+  ],
   "dependencies": [
     "T0-01"
   ],
   "lastValidated": null,
   "docPath": "/docs/workshop-guide/ship-and-operate/t6-11",
-  "statusNote": "Preview",
+  "statusNote": "Preview CLI. Installed help verified. Live tenant publication unverified.",
   "tierNote": "licence",
   "changeType": "New"
 }

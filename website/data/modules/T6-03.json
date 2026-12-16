@@ -5,11 +5,12 @@
   "block": "T6-elective",
   "tier": "elective",
   "status": "preview",
-  "availability": "planned",
+  "availability": "available",
   "level": 300,
   "timeMinutes": 30,
   "notebooks": [
-    "hosted-agents/publish-to-teams-and-m365"
+    "m365-and-teams/1-publish-to-teams-and-m365.ipynb",
+    "m365-and-teams/publish-to-teams-and-m365"
   ],
   "fsiScenario": "Wealth-operations autopilot hired by two teams",
   "igniteIds": [
@@ -32,13 +33,23 @@
       "url": "https://github.com/microsoft/ignite26-brk301"
     }
   ],
-  "requires": [],
+  "requires": [
+    "RC-PYTHON",
+    "RC-PINS",
+    "RC-ENV",
+    "RC-AZURE-LOGIN",
+    "RC-FOUNDRY-ENDPOINT",
+    "RC-MODEL-CHAT",
+    "RC-RBAC",
+    "RC-PREVIEW",
+    "RC-M365-CONSENT"
+  ],
   "dependencies": [
     "T0-01"
   ],
   "lastValidated": null,
   "docPath": "/docs/workshop-guide/ship-and-operate/t6-03",
-  "statusNote": "Preview",
+  "statusNote": "Preview. Real SDK local controls pass. Live publication and Teams exchange unverified.",
   "tierNote": "M365 admin",
   "changeType": "New"
 }
