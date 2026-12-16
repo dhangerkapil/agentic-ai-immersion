@@ -12,7 +12,7 @@ import tempfile
 from pathlib import Path
 from types import SimpleNamespace
 import unittest
-from unittest.mock import patch
+from unittest.mock import MagicMock, patch
 
 SPEC = importlib.util.spec_from_file_location("check_readiness", Path(__file__).with_name("check_readiness.py"))
 readiness = importlib.util.module_from_spec(SPEC)
@@ -41,6 +41,75 @@ def mapping(*ids):
 
 
 class ReadinessTests(unittest.TestCase):
+    def test_module_only_requires_are_probed_before_selection(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            folder = root / "website/data/modules"
+            folder.mkdir(parents=True)
+            path = root / "map.json"
+            path.write_text(json.dumps(mapping("RC-ENV", "RC-AZURE-LOGIN")), encoding="utf-8")
+            (folder / "T1-01.json").write_text(json.dumps({"id": "T1-01", "requires": ["RC-ENV"]}))
+            extra = folder / "T2-08.json"
+            extra.write_text(json.dumps({"id": "T2-08", "requires": ["RC-AZURE-LOGIN"]}))
+            checks = readiness.load_mapping(path, root)
+            self.assertEqual(checks["checks"][0]["modules"], ["T1-01"])
+            self.assertEqual(checks["checks"][1]["modules"], ["T1-01", "T2-08"])
+            with patch.object(readiness.Probes, "login", return_value=("FAIL", "fixture")) as login:
+                report = readiness.evaluate(root, checks, ENV, modules=["T2-08"])
+            login.assert_called_once()
+            self.assertEqual(report["checks"][0]["status"], "SKIP")
+            self.assertEqual(report["checks"][1]["modules"], ["T2-08"])
+            self.assertEqual(report["checks"][1]["status"], "FAIL")
+            extra.write_text(json.dumps({"id": "T2-08", "requires": ["RC-UNKNOWN"]}))
+            with self.assertRaises(ValueError):
+                readiness.load_mapping(path, root)
+
+    def test_cli_failure_retries_only_the_verified_tenant_and_consumes_the_sdk_lists(self):
+        identity, projects, indexes = MagicMock(), MagicMock(), MagicMock()
+        sdk = {"azure.identity": identity, "azure.ai.projects": projects,
+               "azure.search.documents.indexes": indexes}
+        project = projects.AIProjectClient.return_value.__enter__.return_value
+        search = indexes.SearchIndexClient.return_value.__enter__.return_value
+        probes = readiness.Probes(ENV, timeout=47)
+        with patch.dict("sys.modules", sdk), patch.object(probes, "cli", side_effect=readiness.ProbeError("403")):
+            for operation in (probes.endpoint, probes.search):
+                with self.assertRaises(readiness.ProbeError):
+                    operation()
+            identity.AzureCliCredential.assert_not_called()
+            probes.login_ok = True
+            for operation in (probes.endpoint, probes.search):
+                status, message = operation()
+                self.assertEqual(status, "PASS")
+                self.assertIn("SDK", message)
+                identity.AzureCliCredential.assert_called_with(tenant_id=TENANT, process_timeout=47)
+            project.agents.list.assert_called_once_with(limit=1)
+            search.list_index_names.assert_called_once_with()
+            project.agents.list.return_value.__iter__.assert_called_once()
+            search.list_index_names.return_value.__iter__.assert_called_once()
+            self.assertEqual(projects.AIProjectClient.call_args.kwargs["endpoint"], ENV["FOUNDRY_PROJECT_ENDPOINT"])
+            self.assertEqual(indexes.SearchIndexClient.call_args.kwargs["endpoint"], ENV["AZURE_AI_SEARCH_ENDPOINT"])
+            for listing, operation in [(project.agents.list, probes.endpoint), (search.list_index_names, probes.search)]:
+                listing.return_value.__iter__.side_effect = RuntimeError("PRIVATE_fixture")
+                with self.assertRaises(readiness.ProbeError) as caught:
+                    operation()
+                self.assertNotIn("PRIVATE_fixture", str(caught.exception))
+
+    def test_data_notebook_hosts_resolve_to_their_own_arm_resources(self):
+        probes = readiness.Probes(ENV)
+        env = dict(ENV, AZURE_RESOURCE_GROUP="default-rg", AZURE_SQL_SERVER="bank-sql.database.windows.net",
+                   COSMOS_ENDPOINT="https://bankdata.documents.azure.com:443/", COSMOS_RESOURCE_GROUP="data-rg")
+        with patch.object(probes, "arm", return_value={"properties": {"state": "Ready"}}) as arm:
+            for cid, resource in [("RC-SQL", "default-rg/providers/Microsoft.Sql/servers/bank-sql"),
+                                  ("RC-COSMOS", "data-rg/providers/Microsoft.DocumentDB/databaseAccounts/bankdata")]:
+                self.assertEqual(readiness.optional_check(cid, env, probes)[0], "PASS")
+                self.assertEqual(arm.call_args.args[0], f"/subscriptions/{SUBSCRIPTION}/resourceGroups/{resource}")
+        with patch.object(probes, "arm") as arm:
+            for cid, bad in [("RC-SQL", {"AZURE_SQL_SERVER": "bank.database.windows.net.other.test"}),
+                             ("RC-COSMOS", {"COSMOS_ACCOUNT_NAME": "different"}),
+                             ("RC-COSMOS", {"COSMOS_ENDPOINT": "https://bank.documents.azure.com/other"})]:
+                self.assertEqual(readiness.optional_check(cid, dict(env, **bad), probes)[0], "FAIL")
+            arm.assert_not_called()
+
     def test_command_failure_hides_raw_cli_output(self):
         secret = "SECRET_ACCESS_TOKEN_fixture"
         with patch.object(readiness.subprocess, "run", return_value=SimpleNamespace(returncode=1, stdout=secret, stderr=secret + ENV["PROJECT_RESOURCE_ID"])):

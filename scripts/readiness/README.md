@@ -73,6 +73,10 @@ The readiness notebook `T0-01` has no readiness prerequisites: it must remain ru
 
 The mapping groups prerequisites at module level. A module containing several notebooks may therefore require prerequisites used by only one of those notebooks, such as Redis in `T2-11` or file-search storage in `T1-10`. Consult the module page when planning an individual exercise. Specialized models, API features, database permissions and admin consent remain explicit module validations; a successful general chat-deployment check does not validate them.
 
+If the CLI cannot list agents or Search indexes after the account check succeeds, readiness retries that read with the workshop SDK and AzureCliCredential scoped to the verified tenant. The report identifies a successful retry. If both reads fail, the result remains UNKNOWN. Shared CLI defaults stay unchanged.
+
+For Azure SQL, set AZURE_SQL_SERVER to the server hostname ending in .database.windows.net. For Cosmos DB, supply COSMOS_ENDPOINT and COSMOS_RESOURCE_GROUP as shown in the environment template. Readiness looks up the corresponding resource names in Azure Resource Manager. A successful lookup confirms the resource state only. Check database access separately from an authorized network.
+
 The report JSON has this outer shape:
 
 ```json

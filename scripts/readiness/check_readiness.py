@@ -180,12 +180,43 @@ class Probes:
         self.login_ok = True
         return "PASS", "Azure CLI can access the configured enabled subscription in the expected tenant."
 
+    def _sdk_list(self, service):
+        """Retry a failed CLI list with the verified tenant, without changing CLI defaults."""
+        if self.offline or not self.login_ok:
+            raise ProbeError("Cloud inspection requires a verified sign-in.")
+        try:
+            from azure.identity import AzureCliCredential
+
+            options = dict(retry_total=0, connection_timeout=self.timeout, read_timeout=self.timeout)
+            with AzureCliCredential(tenant_id=self.tenant, process_timeout=self.timeout) as credential:
+                if service == "foundry":
+                    from azure.ai.projects import AIProjectClient
+
+                    endpoint = self.env["FOUNDRY_PROJECT_ENDPOINT"].rstrip("/")
+                    with AIProjectClient(endpoint=endpoint, credential=credential, **options) as client:
+                        # Both lists are lazy. An empty first page is also a successful read.
+                        next(iter(client.agents.list(limit=1)), None)
+                elif service == "search":
+                    from azure.search.documents.indexes import SearchIndexClient
+
+                    endpoint = self.env["AZURE_AI_SEARCH_ENDPOINT"].rstrip("/")
+                    with SearchIndexClient(endpoint=endpoint, credential=credential, **options) as client:
+                        next(iter(client.list_index_names()), None)
+                else:
+                    raise ValueError("Unknown inspection service")
+        except Exception:
+            raise ProbeError("CLI and tenant-scoped SDK inspection failed. Check sign-in, access and connectivity.") from None
+
     def endpoint(self):
         if not self.login_ok:
             raise ProbeError("Sign-in or project configuration was not verified.")
         # Fixed Azure audience and strict hostname/path validation before attaching credentials.
         endpoint = self.env["FOUNDRY_PROJECT_ENDPOINT"].rstrip("/")
-        self.cli("rest", "--method", "get", "--url", endpoint + "/agents?api-version=v1&limit=1", "--resource", "https://ai.azure.com")
+        try:
+            self.cli("rest", "--method", "get", "--url", endpoint + "/agents?api-version=v1&limit=1", "--resource", "https://ai.azure.com")
+        except ProbeError:
+            self._sdk_list("foundry")
+            return "PASS", "Tenant-scoped SDK agent listing succeeded after the CLI probe failed. No model invocation was made."
         return "PASS", "Authenticated Foundry agent listing succeeded. No agent or model invocation was made."
 
     def deployments(self):
@@ -260,7 +291,11 @@ class Probes:
             return "FAIL", "Configure an HTTPS Azure AI Search endpoint."
         if not self.login_ok:
             raise ProbeError("Search data-plane inspection requires verified sign-in.")
-        self.cli("rest", "--method", "get", "--url", endpoint + "/indexes?api-version=2024-07-01&$select=name", "--resource", "https://search.azure.com")
+        try:
+            self.cli("rest", "--method", "get", "--url", endpoint + "/indexes?api-version=2024-07-01&$select=name", "--resource", "https://search.azure.com")
+        except ProbeError:
+            self._sdk_list("search")
+            return "PASS", "Tenant-scoped SDK index listing succeeded after the CLI probe failed. No index writes were tested."
         return "PASS", "Authenticated Search index listing succeeded; index creation and vectorizer identities were not tested."
 
     def connections(self):
@@ -360,6 +395,20 @@ def optional_check(check_id, env, probes):
         key, provider_type, api_version = resource_probes[check_id]
         name = env.get(key, "")
         group = env.get(key + "_RESOURCE_GROUP") or env.get("AZURE_RESOURCE_GROUP", "")
+        # The data notebooks use service hostnames. ARM needs the short resource name.
+        if check_id == "RC-SQL" and "." in name:
+            server = re.fullmatch(r"([a-z0-9-]+)\.database\.windows\.net", name, re.I)
+            if not server:
+                return "FAIL", "Set AZURE_SQL_SERVER to the server name or its database.windows.net hostname."
+            name = server[1]
+        if check_id == "RC-COSMOS":
+            group = env.get(key + "_RESOURCE_GROUP") or env.get("COSMOS_RESOURCE_GROUP") or group
+            endpoint = env.get("COSMOS_ENDPOINT", "")
+            if configured(endpoint):
+                account = re.fullmatch(r"https://([a-z0-9-]+)\.documents\.azure\.com(?::443)?/?", endpoint, re.I)
+                if not account or (configured(name) and name.lower() != account[1].lower()):
+                    return "FAIL", "Set a valid COSMOS_ENDPOINT that matches the optional account name."
+                name = account[1]
         if not configured(name) or not configured(group):
             return "SKIP", "Optional resource setup is missing: " + key + " and its resource group."
         if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.()-]*", name) or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.()-]*", group):
@@ -398,13 +447,27 @@ def load_mapping(path, root):
     mapping = json.loads(path.read_text(encoding="utf-8"))
     if mapping.get("schemaVersion") != 1 or not isinstance(mapping.get("checks"), list):
         raise ValueError("Unsupported readiness mapping schema.")
-    module_ids = {json.loads(p.read_text(encoding="utf-8"))["id"] for p in (root / "website/data/modules").glob("*.json")}
+    modules = [json.loads(p.read_text(encoding="utf-8")) for p in (root / "website/data/modules").glob("*.json")]
+    module_ids = {module["id"] for module in modules}
     seen = set()
     for check in mapping["checks"]:
         cid = check.get("id", "")
         if not re.fullmatch(r"RC-[A-Z0-9-]+", cid) or cid in seen or not isinstance(check.get("modules"), list) or not set(check["modules"]) <= module_ids:
             raise ValueError("Readiness mapping contains an invalid/duplicate check or unknown module.")
         seen.add(cid)
+    # Match validation_runner.load_catalog. A module can add a prerequisite
+    # without editing the central mapping. Include it before selecting probes.
+    by_id = {check["id"]: check for check in mapping["checks"]}
+    for module in modules:
+        required = module.get("requires", [])
+        if not isinstance(required, list) or not all(isinstance(cid, str) and cid in by_id for cid in required):
+            raise ValueError("Module contains invalid or unknown readiness checks.")
+        for cid in required:
+            scope = by_id[cid]["modules"]
+            if module["id"] not in scope:
+                scope.append(module["id"])
+    for check in mapping["checks"]:
+        check["modules"].sort()
     return mapping
 
 
