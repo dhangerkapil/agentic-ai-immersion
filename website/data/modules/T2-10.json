@@ -5,7 +5,7 @@
   "block": "T2-elective",
   "tier": "elective",
   "status": "mixed",
-  "availability": "planned",
+  "availability": "available",
   "level": 300,
   "timeMinutes": 30,
   "notebooks": [
@@ -23,14 +23,33 @@
     "A509",
     "A530"
   ],
-  "codeSources": [],
-  "requires": [],
+  "codeSources": [
+    {
+      "label": "Learn: hybrid search in Azure Cosmos DB for NoSQL",
+      "url": "https://learn.microsoft.com/azure/cosmos-db/gen-ai/hybrid-search"
+    },
+    {
+      "label": "Learn: vector search in Azure Cosmos DB for NoSQL",
+      "url": "https://learn.microsoft.com/azure/cosmos-db/nosql/vector-search"
+    }
+  ],
+  "requires": [
+    "RC-PYTHON",
+    "RC-PINS",
+    "RC-ENV",
+    "RC-AZURE-LOGIN",
+    "RC-FOUNDRY-ENDPOINT",
+    "RC-MODEL-CHAT",
+    "RC-MODEL-EMBEDDING",
+    "RC-RBAC",
+    "RC-COSMOS"
+  ],
   "dependencies": [
     "T0-01"
   ],
   "lastValidated": null,
   "docPath": "/docs/workshop-guide/knowledge-memory-context/t2-10",
-  "statusNote": "Mixed",
+  "statusNote": "Vector, full-text and hybrid RRF search; rerank with your chat deployment (built-in semantic reranker preview not used); MCP is a design walkthrough; live run pending a private network route (subscription policy disables public network access)",
   "tierNote": "",
   "changeType": "New"
 }
