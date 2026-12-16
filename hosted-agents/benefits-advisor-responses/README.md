@@ -28,6 +28,12 @@ Follow the shared [Microsoft Foundry source-code deployment prerequisites](../RE
 first, then deploy the checked-in `benefits-advisor-responses` agent with Responses 2.0.0:
 
 ```powershell
+# Load the repo-root .env into this shell so azd receives FOUNDRY_PROJECT_ENDPOINT
+Get-Content (Join-Path (git rev-parse --show-toplevel) ".env") |
+	Where-Object { $_ -match '^\s*([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(.*)$' } |
+	ForEach-Object { Set-Item "env:$($Matches[1])" $Matches[2].Trim().Trim('"') }
+if (-not $env:FOUNDRY_PROJECT_ENDPOINT) { throw "Set FOUNDRY_PROJECT_ENDPOINT in the repo-root .env first." }
+
 $env:TOOLBOX_NAME = "benefits-advisor-tools"
 python AgentOps/src/tools/toolbox_config.py
 python hosted-agents/benefits-advisor-responses/provision_skills.py

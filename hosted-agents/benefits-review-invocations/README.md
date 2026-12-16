@@ -25,6 +25,12 @@ Follow the shared [Microsoft Foundry source-code deployment prerequisites](../RE
 checked-in name `benefits-review-invocations` with Python 3.13 remote build and Invocations 2.0.0.
 
 ```powershell
+# Load the repo-root .env into this shell so azd receives FOUNDRY_PROJECT_ENDPOINT
+Get-Content (Join-Path (git rev-parse --show-toplevel) ".env") |
+	Where-Object { $_ -match '^\s*([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(.*)$' } |
+	ForEach-Object { Set-Item "env:$($Matches[1])" $Matches[2].Trim().Trim('"') }
+if (-not $env:FOUNDRY_PROJECT_ENDPOINT) { throw "Set FOUNDRY_PROJECT_ENDPOINT in the repo-root .env first." }
+
 Push-Location hosted-agents/benefits-review-invocations
 
 # First deployment in this directory only. Skip these three lines when the azd environment exists.
