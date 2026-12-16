@@ -41,7 +41,7 @@
   ],
   "lastValidated": null,
   "docPath": "/docs/workshop-guide/evaluate-observe-improve/t4-04",
-  "statusNote": "Last live run failed: simulation and trace generation passed, but terminal generation-job deletion returned HTTP 409; output dataset absent.",
+  "statusNote": "Cleanup failed. HTTP 409 left two terminal job records. The generated dataset was confirmed absent.",
   "tierNote": "",
   "changeType": "New"
 }

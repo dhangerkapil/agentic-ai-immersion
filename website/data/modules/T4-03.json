@@ -42,9 +42,9 @@
   "dependencies": [
     "T0-01"
   ],
-  "lastValidated": null,
+  "lastValidated": "2026-12-16",
   "docPath": "/docs/workshop-guide/evaluate-observe-improve/t4-03",
-  "statusNote": "Service-managed safety-rubric judge does not honor the requested GPT 6.1 model floor; compliant live acceptance pending.",
+  "statusNote": "Core evaluation and cleanup passed. Microsoft manages safety scoring. The optional Decision judge was skipped because its settings were absent.",
   "tierNote": "",
   "changeType": "New"
 }
