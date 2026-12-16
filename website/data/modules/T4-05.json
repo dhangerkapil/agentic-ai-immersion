@@ -40,7 +40,7 @@
   ],
   "lastValidated": null,
   "docPath": "/docs/workshop-guide/evaluate-observe-improve/t4-05",
-  "statusNote": "Disabled daily rule and manual evaluation verified 2026-12-16; full telemetry/cleanup acceptance pending. No timer firing claimed. Human feedback is Preview.",
+  "statusNote": "Last live run failed: matching-event query timed out at 120 seconds; schedule/manual evaluation and cleanup passed. Later exact lookup found the event.",
   "tierNote": "",
   "changeType": "New"
 }

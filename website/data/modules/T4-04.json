@@ -41,7 +41,7 @@
   ],
   "lastValidated": null,
   "docPath": "/docs/workshop-guide/evaluate-observe-improve/t4-04",
-  "statusNote": "Preview; live simulation and trace generation verified 2026-12-16; full cleanup acceptance pending. Audio evaluation is referenced only.",
+  "statusNote": "Last live run failed: simulation and trace generation passed, but terminal generation-job deletion returned HTTP 409; output dataset absent.",
   "tierNote": "",
   "changeType": "New"
 }
