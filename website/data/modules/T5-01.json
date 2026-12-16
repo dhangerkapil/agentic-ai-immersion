@@ -5,7 +5,7 @@
   "block": "T5-core",
   "tier": "core",
   "status": "preview",
-  "availability": "planned",
+  "availability": "available",
   "level": 300,
   "timeMinutes": 30,
   "notebooks": [
@@ -24,21 +24,34 @@
   ],
   "codeSources": [
     {
-      "label": "Ignite PREL35 lab repo",
+      "label": "Ignite PREL35 lab repo (code MIT): Prompt Shields at the gateway",
       "url": "https://github.com/microsoft/ignite26-PREL35"
     },
     {
-      "label": "Agent Framework Python samples",
-      "url": "https://github.com/microsoft/agent-framework/tree/main/python/samples"
+      "label": "Learn: configure guardrails and controls",
+      "url": "https://learn.microsoft.com/azure/foundry/guardrails/how-to-create-guardrails"
+    },
+    {
+      "label": "Learn: Prompt Shields",
+      "url": "https://learn.microsoft.com/azure/ai-services/content-safety/concepts/jailbreak-detection"
     }
   ],
-  "requires": [],
+  "requires": [
+    "RC-PYTHON",
+    "RC-PINS",
+    "RC-ENV",
+    "RC-AZURE-LOGIN",
+    "RC-FOUNDRY-ENDPOINT",
+    "RC-MODEL-CHAT",
+    "RC-RBAC",
+    "RC-PREVIEW"
+  ],
   "dependencies": [
     "T0-01"
   ],
-  "lastValidated": null,
+  "lastValidated": "2026-12-16",
   "docPath": "/docs/workshop-guide/secure-and-govern/t5-01",
-  "statusNote": "Preview",
+  "statusNote": "Preview (agent guardrails). Live pass for Prompt Shields and the agent guardrail; the PII card-data control is not exercised (filter not accepted in East US)",
   "tierNote": "",
   "changeType": "New"
 }
