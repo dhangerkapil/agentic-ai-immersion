@@ -5,11 +5,11 @@
   "block": "T5-core",
   "tier": "core",
   "status": "mixed",
-  "availability": "planned",
+  "availability": "available",
   "level": 300,
   "timeMinutes": 30,
   "notebooks": [
-    "hosted-agents/egress-and-network"
+    "security-and-governance/7-hosted-agent-egress.ipynb"
   ],
   "fsiScenario": "Payments-operations agent limited to three domains",
   "igniteIds": [
@@ -21,17 +21,30 @@
   ],
   "codeSources": [
     {
-      "label": "foundry-samples",
-      "url": "https://github.com/microsoft-foundry/foundry-samples"
+      "label": "Learn: add guardrails to a hosted agent",
+      "url": "https://learn.microsoft.com/azure/foundry/agents/how-to/add-hosted-agent-guardrails"
+    },
+    {
+      "label": "foundry-samples: hosted-agent egress control sample (reference, not copied)",
+      "url": "https://github.com/microsoft-foundry/foundry-samples/tree/main/samples/python/hosted-agents/agent-framework/responses/18-egress-control"
     }
   ],
-  "requires": [],
+  "requires": [
+    "RC-PYTHON",
+    "RC-PINS",
+    "RC-ENV",
+    "RC-AZURE-LOGIN",
+    "RC-FOUNDRY-ENDPOINT",
+    "RC-MODEL-CHAT",
+    "RC-RBAC",
+    "RC-APP-INSIGHTS"
+  ],
   "dependencies": [
     "T0-01"
   ],
-  "lastValidated": null,
+  "lastValidated": "2026-12-16",
   "docPath": "/docs/workshop-guide/secure-and-govern/t5-06",
-  "statusNote": "Egress GA; policy preview",
+  "statusNote": "Egress controls GA for hosted agents. Live pass: Audit let both calls through; Enforced returned HTTP 403 for an unlisted host. Application Insights egress record not observed",
   "tierNote": "",
   "changeType": "New"
 }
