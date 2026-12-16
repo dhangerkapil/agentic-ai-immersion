@@ -250,5 +250,85 @@ class RunnerTests(unittest.TestCase):
         self.assertTrue(runner.log_skip(path, pytest=True))
 
 
+    def add_model_evidence(self, receipt=None):
+        self.mapping["checks"].append({"id": "RC-MODEL-CHAT", "modules": ["T1-01"]})
+        self.write(self.root / "website/data/readiness-mapping.json", self.mapping)
+        check = {"id": "RC-MODEL-CHAT", "status": "PASS", "modules": ["T1-01"]}
+        if receipt is not None:
+            check["modelPolicy"] = receipt
+        self.readiness["checks"].append(check)
+        self.write(self.root / ".readiness/readiness.json", self.readiness)
+
+    def current_model_context(self):
+        return runner.model_policy.model_policy_context(runner.model_policy.read_env(self.root / ".env"))
+
+    def test_legacy_model_receipt_never_starts_execution(self):
+        self.add_model_evidence()
+        with patch.object(runner.subprocess, "run") as command:
+            code, report, _ = self.run_main()
+        command.assert_not_called()
+        self.assertEqual(code, 3)
+        self.assertEqual(report["counts"]["SKIP"], 1)
+        self.assertIn("STALE-MODEL-CONFIG", report["results"][0]["reason"])
+
+    def test_old_policy_or_changed_model_route_never_starts_execution(self):
+        receipt = self.current_model_context()
+        receipt["version"] = "superseded-policy"
+        self.add_model_evidence(receipt)
+        with patch.object(runner.subprocess, "run") as command:
+            code, report, _ = self.run_main()
+        command.assert_not_called()
+        self.assertEqual(code, 3)
+        self.assertIn("STALE-MODEL-CONFIG", report["results"][0]["reason"])
+
+    def test_changed_claude_role_invalidates_cached_environment_pass(self):
+        receipt = self.current_model_context()
+        self.mapping["checks"].append({"id": "RC-ENV", "modules": ["T1-01"]})
+        self.write(self.root / "website/data/readiness-mapping.json", self.mapping)
+        self.readiness["checks"].append({"id": "RC-ENV", "status": "PASS", "modules": ["T1-01"], "modelPolicy": receipt})
+        self.write(self.root / ".readiness/readiness.json", self.readiness)
+        with patch.dict(runner.model_policy.os.environ, {"CLAUDE_MODEL_DEPLOYMENT_NAME": "claude-sonnet-5"}):
+            with patch.object(runner.subprocess, "run") as command:
+                code, report, _ = self.run_main()
+        command.assert_not_called()
+        self.assertEqual(code, 3)
+        self.assertIn("RC-ENV=STALE-MODEL-CONFIG", report["results"][0]["reason"])
+
+    def test_matching_model_receipt_allows_existing_execution_path(self):
+        self.add_model_evidence(self.current_model_context())
+        with patch.object(runner.subprocess, "run", return_value=subprocess.CompletedProcess([], 1)) as command:
+            code, report, _ = self.run_main()
+        command.assert_called_once()
+        self.assertEqual(code, 1)
+        self.assertEqual(report["counts"]["FAIL"], 1)
+        self.assertNotIn("STALE-MODEL-CONFIG", report["results"][0]["reason"])
+
+    def test_dry_run_does_not_require_a_model_receipt(self):
+        self.add_model_evidence()
+        with patch.object(runner.subprocess, "run") as command:
+            code, report, _ = self.run_main("--dry-run")
+        command.assert_not_called()
+        self.assertEqual(code, 0)
+        self.assertEqual(report["counts"]["READY"], 1)
+
+    def test_model_settings_rechecked_before_each_item(self):
+        self.add_model_evidence(self.current_model_context())
+        second = "azure-ai-agents/second.ipynb"
+        self.write(self.root / second, {"cells": [], "metadata": {}, "nbformat": 4, "nbformat_minor": 5})
+        self.module["notebooks"].append(second)
+        self.write(self.modules_dir / "T1-01.json", self.module)
+        def change_config(command, **kwargs):
+            runner.model_policy.os.environ["FOUNDRY_MODEL"] = "gpt-5.4"
+            return subprocess.CompletedProcess(command, 1)
+        with patch.dict(runner.model_policy.os.environ):
+            with patch.object(runner.subprocess, "run", side_effect=change_config) as command:
+                code, report, _ = self.run_main()
+        command.assert_called_once()
+        self.assertEqual(code, 1)
+        self.assertEqual(report["counts"]["FAIL"], 1)
+        self.assertEqual(report["counts"]["SKIP"], 1)
+        self.assertIn("STALE-MODEL-CONFIG", report["results"][1]["reason"])
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

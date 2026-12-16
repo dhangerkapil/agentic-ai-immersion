@@ -299,18 +299,31 @@ Confirm each item at the scoping call and verify it with the readiness check.
 
 - [ ] A [Foundry project](https://learn.microsoft.com/azure/ai-foundry/how-to/create-projects) dedicated to the workshop, so
       attendee agents and evaluations stay apart from other workloads.
-- [ ] Model deployments for a chat model, a smaller and a smallest tier for routing, and an embedding model. The `.env.example`
-      names are `gpt-5.4`, `gpt-5.4-mini`, `gpt-5.4-nano` and `text-embedding-3-large`. If a model is not available in your
-      region, deploy the closest one and set the names in `.env`.
+- [ ] GPT 6.1 or later for chat and reasoning. All five GPT role keys in `.env.example` default to `gpt-6.1-sol` for now;
+      deployment names equal model names and code reads them from `.env`. The workshop's primary account is in East US.
+      Check [model and region availability](https://learn.microsoft.com/azure/ai-foundry/openai/concepts/models) before deploying.
+- [ ] `text-embedding-3-large` for embeddings. Leave optional router tier keys blank until distinct GPT 6.1+ deployments
+      are verified; a role label does not prove a cheaper tier.
+- [ ] For Claude lessons, Claude 5.5 or later (default `claude-sonnet-5-5`) on the separate `CLAUDE_PROJECT_ENDPOINT`, with
+      the deployment in `CLAUDE_MODEL_DEPLOYMENT_NAME`. Reuse only the designated workshop deployment, never one serving
+      another workload.
 - [ ] [Quota](https://learn.microsoft.com/azure/ai-foundry/how-to/quota) for the cohort size in the chosen region.
       Plan for every attendee calling the chat model at the same time.
-- [ ] Azure AI Search, Application Insights and a storage account connected to the project.
+- [ ] Azure AI Search and Application Insights connections. The workshop uses the
+      [basic agent setup](https://learn.microsoft.com/azure/ai-foundry/agents/environment-setup), with Microsoft-managed
+      storage; it does not require attaching a customer storage account.
+
+Known issue (2026-12-15): GPT 6.2 models can return empty output through the Foundry project Responses route
+([azure-sdk-for-python #49169](https://github.com/Azure/azure-sdk-for-python/issues/49169)). Keep their deployments and
+switch the defaults back only after a recorded live project-route probe returns nonempty output. Direct account inference
+does not verify the project route.
 
 **Role assignments** (run `scripts/setup-permissions.ps1`, which assigns them idempotently and prints the undo for each)
 
-- [ ] Each attendee: **Foundry User** (role ID `53ca6127-db72-4b80-b1b0-d745d6d5456d`, formerly Azure AI User) on the Foundry account, **Cognitive Services OpenAI User**, **Storage Blob Data
-      Contributor** on the project storage, and **Search Service Contributor**, **Search Index Data Contributor** and **Search Index Data Reader** on the
+- [ ] Each attendee: **Foundry User** (role ID `53ca6127-db72-4b80-b1b0-d745d6d5456d`, formerly Azure AI User) on the Foundry account, **Cognitive Services OpenAI User**, and **Search Service Contributor**, **Search Index Data Contributor** and **Search Index Data Reader** on the
       search service.
+- [ ] If your approved environment uses customer-managed storage instead of basic setup, **Storage Blob Data Contributor**
+      on that storage, plus separately verified network access. Do not change shared storage networking for a lesson.
 - [ ] The project and search managed identities: the roles the script assigns for indexing and evaluation.
 - [ ] For hosted agents (T6): **Foundry Project Manager** to deploy, and **Foundry Agent Consumer** or **Foundry User** to
       invoke, at project scope. See [Foundry RBAC](https://learn.microsoft.com/azure/ai-foundry/concepts/rbac-foundry).

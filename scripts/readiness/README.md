@@ -59,7 +59,7 @@ The readiness notebook `T0-01` has no readiness prerequisites: it must remain ru
 | RC-PYTHON, RC-PINS | Selected interpreter and all applicable installed lock-pinned package versions. |
 | RC-ENV, RC-AZURE-LOGIN | Required configuration and intended Azure CLI subscription/tenant. |
 | RC-FOUNDRY-ENDPOINT, RC-RBAC | Authenticated Foundry agent listing and scoped role evidence. |
-| RC-MODEL-CHAT, RC-MODEL-EMBEDDING, RC-MODEL-ROUTER | Configured deployment presence and provisioning state, without inference traffic. |
+| RC-MODEL-CHAT, RC-MODEL-EMBEDDING, RC-MODEL-ROUTER | Exact deployment/underlying-model name match, model family/version policy and provisioning state, without inference traffic. |
 | RC-REGION-QUOTA | Regional quota inspection; specific model/SKU capacity still matters. |
 | RC-SEARCH, RC-STORAGE-NETWORK, RC-APP-INSIGHTS | Search, connected storage network configuration and telemetry prerequisites. |
 | RC-PREVIEW | Module-specific preview availability; a feature flag alone is insufficient. |
@@ -93,6 +93,16 @@ The report JSON has this outer shape:
 ```
 
 This fragment illustrates the contract; it is not live evidence. Do not edit a report to force a check to `PASS`. Resolve the prerequisite and regenerate the report. Real notebook validation uses fresh live results and keeps `SKIP` separate from `PASS` and `FAIL`.
+
+## Model policy and cached readiness
+
+Primary chat roles use GPT 6.1 or later. Readiness requires `AZURE_AI_MODEL_DEPLOYMENT_NAME`, `FOUNDRY_MODEL` and `AZURE_OPENAI_CHAT_DEPLOYMENT_NAME`; it also checks configured light/agentic roles. Optional router tiers must satisfy the same GPT floor. A `model-router` deployment cannot establish this model floor because the actual model pool is not proved by its name. The checker compares each configured deployment with its ARM `properties.model.name`; aliases, missing metadata and older model families cannot pass.
+
+The interim default for every GPT role is `gpt-6.1-sol`. **Known issue (2026-12-15):** GPT 6.2 project Responses can return empty output ([public issue](https://github.com/Azure/azure-sdk-for-python/issues/49169)). Switch back only after a live project-route probe returns non-empty text; a management-plane readiness PASS does not establish that result.
+
+Configured Claude roles must use Claude 5.5 or later and an explicit `CLAUDE_PROJECT_ENDPOINT`. The GPT route is never substituted. Local role validation does not prove Claude deployment availability or invocation access; Claude modules verify their separate route live. Protected proxy deployment names are rejected. Embedding models are validated separately as the current `text-embedding` family, with `text-embedding-3-large` as the default.
+
+`RC-ENV` and `RC-MODEL-*` results carry a model-policy version and a SHA-256 configuration fingerprint. The fingerprint covers selected model names and route identity settings; it excludes credentials, tokens and connection strings, and reports never contain the raw inputs. Before every real execution item, the runner compares those receipts with the current effective repository-root `.env` and inherited settings. A missing, older-policy or mismatched receipt skips affected modules and asks you to rerun readiness. Synthetic dry runs and the readiness bootstrap do not require model receipts. This check does not attest notebook source, prove live inference, or protect against someone deliberately editing a report.
 
 ## Optional configuration and conservative results
 

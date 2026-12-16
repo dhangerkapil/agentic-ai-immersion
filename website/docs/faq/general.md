@@ -46,8 +46,21 @@ other teams' workloads.
 
 ## Which region and models should I use?
 
-Use a region where your models are available, such as East US 2. Deploy `gpt-5.4`, `gpt-5.4-mini`, `gpt-5.4-nano` and
-`text-embedding-3-large`. Some preview features are limited to fewer regions; module pages call this out.
+Use a region that offers your model and feature. The workshop's primary Foundry account is in East US and uses the
+basic agent setup with Microsoft-managed storage. All five GPT role keys in `.env.example` default to `gpt-6.1-sol`;
+copy them to your ignored `.env`. The model floor is GPT 6.1 or later. Deployment names equal model names and code reads them from `.env`.
+Use `text-embedding-3-large` for embeddings. Optional router tiers stay blank until distinct compliant deployments are
+verified; a role name does not establish a lower price. Check [model and region availability](https://learn.microsoft.com/azure/ai-foundry/openai/concepts/models)
+and the module's prerequisites before provisioning.
+
+Claude lessons require Claude 5.5 or later, default `claude-sonnet-5-5`, with separate `CLAUDE_PROJECT_ENDPOINT` and
+`CLAUDE_MODEL_DEPLOYMENT_NAME` settings. The workshop uses its existing Claude project separately from the primary GPT
+project. Do not route lesson traffic to deployments serving another workload.
+
+Known issue (2026-12-15): GPT 6.2 models can return empty output through the Foundry project Responses route
+([azure-sdk-for-python #49169](https://github.com/Azure/azure-sdk-for-python/issues/49169)). Keep those deployments and
+switch the defaults back only after a recorded live project-route probe returns nonempty output. Direct account inference
+does not establish that the project route works. Some preview features need another region; module pages call this out.
 
 ## Is any real data used?
 

@@ -9,6 +9,7 @@ import argparse
 from collections import Counter
 from datetime import datetime, timezone
 import hashlib
+import importlib.util
 import json
 from pathlib import Path, PurePosixPath
 import re
@@ -27,6 +28,13 @@ EXCLUDED_PARTS = {".ipynb_checkpoints", ".venv", "venv", "node_modules", "my-hos
 MODULE_ID = re.compile(r"T[0-8]-\d{2}\Z")
 CHECK_ID = re.compile(r"RC-[A-Z0-9][A-Z0-9-]*\Z")
 READINESS_STATUSES = {"PASS", "FAIL", "UNKNOWN", "SKIP"}
+
+
+# Load the same local policy as the checker, also when this file is imported by
+# path (for tests). This uses no SDK, Azure call or environment mutation.
+_policy_spec = importlib.util.spec_from_file_location("workshop_model_policy", Path(__file__).with_name("check_readiness.py"))
+model_policy = importlib.util.module_from_spec(_policy_spec)
+_policy_spec.loader.exec_module(model_policy)
 
 
 def read_json(path: Path):
@@ -112,7 +120,8 @@ def load_readiness(path: Path, checks: dict, dry_run: bool, max_age_hours: int):
         scope = check.get("modules")
         if not isinstance(scope, list) or not all(isinstance(x, str) and MODULE_ID.fullmatch(x) for x in scope):
             raise ValueError("Each readiness check must name its checked modules")
-        results[check_id] = {"status": check["status"], "modules": set(scope) & set(selected) if selected else set(scope)}
+        results[check_id] = {"status": check["status"], "modules": set(scope) & set(selected) if selected else set(scope),
+                             "modelPolicy": check.get("modelPolicy")}
     try:
         timestamp = data["generatedAt"]
         if not isinstance(timestamp, str):
@@ -194,7 +203,7 @@ def discover(root: Path, modules: dict, areas: list[str], selected_modules: list
     return list(items.values())
 
 
-def plan_item(item, modules, requirements, readiness, readiness_note):
+def plan_item(item, modules, requirements, readiness, readiness_note, model_context=None):
     result = dict(item, status="READY", secs=0, log=None, exitCode=None)
     result["pass"] = False
     required = sorted(set().union(*(requirements[m] for m in item["modules"])))
@@ -222,6 +231,9 @@ def plan_item(item, modules, requirements, readiness, readiness_note):
             applicable = {m for m in item["modules"] if check in requirements[m]}
             if status != "PASS":
                 missing.append(f"{check}={status}")
+            elif (model_context is not None and check in model_policy.MODEL_POLICY_CHECKS
+                  and evidence.get("modelPolicy") != model_context):
+                missing.append(f"{check}=STALE-MODEL-CONFIG (rerun readiness for the current model policy and configuration)")
             elif not applicable <= evidence.get("modules", set()):
                 missing.append(f"{check}=OUT-OF-SCOPE")
         if missing:
@@ -387,7 +399,10 @@ def main(argv=None):
         results = []
         write_reports(results, run_directory, markdown_path, json_path, started, args.dry_run, len(items))
         for item in items:
-            result = plan_item(item, modules, requirements, readiness, readiness_note)
+            # Re-read just before each executable item: a batch must not reuse
+            # earlier model evidence after .env or inherited role settings change.
+            context = None if args.dry_run else model_policy.model_policy_context(model_policy.read_env(root / ".env"))
+            result = plan_item(item, modules, requirements, readiness, readiness_note, context)
             if result["status"] == "READY" and not args.dry_run:
                 result = execute_item(result, root, run_directory, args.kernel_name, args.timeout, args.startup_timeout)
             results.append(result)

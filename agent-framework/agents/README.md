@@ -34,10 +34,13 @@ All notebooks are in the `azure-ai-agents/` folder:
 3. **Environment Variables** (in root `.env` file):
    ```
    FOUNDRY_PROJECT_ENDPOINT=your-project-endpoint
-   AZURE_AI_MODEL_DEPLOYMENT_NAME=gpt-5.4
+   AZURE_AI_MODEL_DEPLOYMENT_NAME=gpt-6.1-sol
+   FOUNDRY_MODEL=gpt-6.1-sol
    ```
 
 4. Check the prerequisites in each tool notebook. A deployed model does not guarantee that every hosted tool is enabled for the selected project and region. Keep missing prerequisites and runtime failures visible rather than treating them as a successful run.
+
+Use GPT 6.1 or later, with deployment names equal to model names and read from `.env`. Known issue (2026-12-15): GPT 6.2 can return empty output on the Foundry project route ([azure-sdk-for-python #49169](https://github.com/Azure/azure-sdk-for-python/issues/49169)), so all GPT roles currently default to `gpt-6.1-sol`. Keep the GPT 6.2 deployments and switch back only after a recorded live project-route probe returns nonempty output.
 
 Run each notebook from a fresh kernel through **Validate** and **Cleanup**. Temporary agent versions, uploaded files and vector stores are removed by the notebook that creates them. Model calls consume tokens and quota; run one lesson at a time. Use only synthetic data.
 

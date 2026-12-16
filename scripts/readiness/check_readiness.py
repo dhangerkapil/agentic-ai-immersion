@@ -6,6 +6,7 @@ import argparse
 import base64
 from datetime import datetime, timezone
 import html
+import hashlib
 from importlib import metadata
 import json
 import os
@@ -21,6 +22,71 @@ GUID = re.compile(r"^[0-9a-fA-F]{8}(?:-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}$")
 PROJECT_ID = re.compile(r"^/subscriptions/([^/]+)/resourceGroups/([^/]+)/providers/Microsoft.CognitiveServices/accounts/([^/]+)/projects/([^/]+)$", re.I)
 FOUNDRY_ENDPOINT = re.compile(r"^https://([a-z0-9-]+)\.services\.ai\.azure\.com/api/projects/([a-zA-Z0-9_-]+)/?$", re.I)
 STATUSES = {"PASS", "FAIL", "UNKNOWN", "SKIP"}
+
+
+# Bump when model evidence requirements change: old reports cannot certify a
+# newer policy. Values in the digest are limited to model names and routing.
+MODEL_POLICY_VERSION = "gpt61-claude55-v1"
+MODEL_POLICY_CHECKS = frozenset({"RC-ENV", "RC-MODEL-CHAT", "RC-MODEL-ROUTER", "RC-MODEL-EMBEDDING"})
+GPT_REQUIRED_KEYS = ("AZURE_AI_MODEL_DEPLOYMENT_NAME", "FOUNDRY_MODEL", "AZURE_OPENAI_CHAT_DEPLOYMENT_NAME")
+GPT_ROLE_KEYS = (*GPT_REQUIRED_KEYS, "AZURE_AI_LIGHT_MODEL_DEPLOYMENT_NAME", "AZURE_AI_AGENTIC_MODEL_DEPLOYMENT_NAME")
+GPT_ROUTER_KEYS = ("MODEL_DEPLOYMENT_NAME_MINI", "MODEL_DEPLOYMENT_NAME_NANO")
+CLAUDE_ROLE_KEYS = ("CLAUDE_MODEL_DEPLOYMENT_NAME", "CLAUDE_PREMIUM_MODEL_DEPLOYMENT_NAME", "CLAUDE_FAST_MODEL_DEPLOYMENT_NAME", "BAKEOFF_PARTNER_DEPLOYMENT")
+PROTECTED_DEPLOYMENTS = frozenset({"claude-opus-5-5", "claude-opus-5-5-dz", "claude-opus-5"})
+MODEL_CONFIG_KEYS = (*GPT_ROLE_KEYS, *GPT_ROUTER_KEYS, *CLAUDE_ROLE_KEYS,
+                     "EMBEDDING_MODEL_DEPLOYMENT_NAME", "FOUNDRY_PROJECT_ENDPOINT", "AZURE_OPENAI_ENDPOINT",
+                     "CLAUDE_PROJECT_ENDPOINT", "PROJECT_RESOURCE_ID", "AZURE_SUBSCRIPTION_ID", "AZURE_TENANT_ID", "TENANT_ID")
+
+
+def permitted_model_name(name, family):
+    """Parse actual model family/version; a friendly deployment alias is not proof."""
+    if not isinstance(name, str) or name in PROTECTED_DEPLOYMENTS:
+        return False
+    if family == "gpt":
+        match = re.fullmatch(r"gpt-(\d+)(?:\.(\d+))?(?:-[a-z0-9]+(?:[.-][a-z0-9]+)*)?", name)
+        return bool(match and (int(match[1]), int(match[2] or 0)) >= (6, 1))
+    if family == "claude":
+        match = re.fullmatch(r"claude-(?:sonnet|haiku|opus)-(\d+)(?:[-.](\d{1,2}))?(?:-\d{8})?", name)
+        return bool(match and (int(match[1]), int(match[2] or 0)) >= (5, 5))
+    if family == "embedding":
+        # Embedding generations are independent of the GPT/Claude chat floor.
+        match = re.fullmatch(r"text-embedding-(\d+)-(?:small|large)", name)
+        return bool(match and int(match[1]) >= 3)
+    return False
+
+
+def primary_model_keys(env):
+    return [*GPT_REQUIRED_KEYS, *(key for key in GPT_ROLE_KEYS[len(GPT_REQUIRED_KEYS):] if env.get(key))]
+
+
+def model_environment_error(env):
+    """Return only a fixed explanation and key names; never configuration values."""
+    missing = [key for key in GPT_REQUIRED_KEYS if not configured(env.get(key))]
+    if missing:
+        return "Configure the required GPT deployment settings: " + ", ".join(missing) + "."
+    for family, keys in (("gpt", (*GPT_ROLE_KEYS, *GPT_ROUTER_KEYS)), ("claude", CLAUDE_ROLE_KEYS)):
+        for key in keys:
+            if env.get(key) and not permitted_model_name(env[key], family):
+                return "Model policy rejects " + key + ": use GPT 6.1+ or Claude 5.5+ in its matching role; protected proxy deployments and model-router are not workshop roles."
+    if any(env.get(key) for key in CLAUDE_ROLE_KEYS):
+        endpoint = env.get("CLAUDE_PROJECT_ENDPOINT", "")
+        if not configured(endpoint) or not FOUNDRY_ENDPOINT.fullmatch(endpoint):
+            return "Configure an explicit HTTPS CLAUDE_PROJECT_ENDPOINT for Claude roles; the GPT project endpoint is not a fallback."
+    embedding = env.get("EMBEDDING_MODEL_DEPLOYMENT_NAME")
+    if embedding and not permitted_model_name(embedding, "embedding"):
+        return "EMBEDDING_MODEL_DEPLOYMENT_NAME must name a current text-embedding deployment, separately from chat roles."
+    return ""
+
+
+def model_policy_context(env):
+    """Bind model evidence to its version and exact role/project configuration.
+
+    The allowlist deliberately excludes credentials, tokens and connection
+    strings. Reports contain only the digest, never its configuration inputs.
+    """
+    values = {key: env.get(key, "") for key in MODEL_CONFIG_KEYS}
+    digest = hashlib.sha256(json.dumps(values, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+    return {"version": MODEL_POLICY_VERSION, "configSha256": digest}
 
 
 def configured(value):
@@ -125,16 +191,25 @@ class Probes:
     def deployments(self):
         return self.arm(self.account_id + "/deployments").get("value", [])
 
-    def models(self, keys, deployments):
+    def models(self, keys, deployments, family="gpt"):
         names = [self.env.get(key, "") for key in keys]
         if not all(configured(name) for name in names):
             return "FAIL", "Configure the required deployment settings: " + ", ".join(keys) + "."
+        if not all(permitted_model_name(name, family) for name in names):
+            return "FAIL", "A configured deployment violates the model family/version policy; protected proxy deployments and unrestricted routers are not allowed."
         by_name = {d.get("name"): d for d in deployments}
         if not all(name in by_name for name in names):
             return "FAIL", "At least one configured deployment is absent from the selected Foundry account."
-        if not all(by_name[name].get("properties", {}).get("provisioningState") == "Succeeded" for name in names):
-            return "UNKNOWN", "A configured deployment has not reported successful provisioning."
-        return "PASS", "Configured deployments exist and report successful provisioning; inference was not tested."
+        for name in names:
+            properties = by_name[name].get("properties", {})
+            actual = properties.get("model", {}).get("name")
+            if not actual:
+                return "UNKNOWN", "The deployment's underlying model metadata is missing; its family/version could not be verified."
+            if name != actual or not permitted_model_name(actual, family):
+                return "FAIL", "Deployment names must equal their underlying model names and satisfy the matching family/version policy."
+            if properties.get("provisioningState") != "Succeeded":
+                return "UNKNOWN", "A configured deployment has not reported successful provisioning."
+        return "PASS", "Deployment and underlying model names match the family/version policy and provisioning succeeded; inference was not tested."
 
     def quota(self, deployments):
         account = self.arm(self.account_id)
@@ -145,7 +220,7 @@ class Probes:
         if expected and expected.lower().replace(" ", "") != location.lower():
             return "FAIL", "The configured expected region differs from the Foundry account region."
         usage = self.cli("cognitiveservices", "usage", "list", "--location", location)
-        selected = {self.env.get(k) for k in ("AZURE_AI_MODEL_DEPLOYMENT_NAME", "FOUNDRY_MODEL", "MODEL_DEPLOYMENT_NAME_MINI", "MODEL_DEPLOYMENT_NAME_NANO", "EMBEDDING_MODEL_DEPLOYMENT_NAME")}
+        selected = {self.env.get(k) for k in (*GPT_ROLE_KEYS, *GPT_ROUTER_KEYS, "EMBEDDING_MODEL_DEPLOYMENT_NAME")}
         needed = {d.get("properties", {}).get("model", {}).get("name", "").lower() for d in deployments if d.get("name") in selected} - {""}
         matched = [u for u in usage if any(m in str(u.get("name", {}).get("value", "")).lower() for m in needed)]
         if not needed or len({m for m in needed if any(m in str(u.get("name", {}).get("value", "")).lower() for u in matched)}) != len(needed):
@@ -352,13 +427,16 @@ def evaluate(root, mapping, env, *, demo=False, offline=False, timeout=90, modul
             return "FAIL", "Missing configuration: " + ", ".join(missing) + "."
         if any(configured(env.get(k)) for k in ("AZURE_OPENAI_API_KEY", "AZURE_AI_SEARCH_API_KEY")):
             return "FAIL", "API-key settings are populated. This workshop uses Entra authentication; clear key settings locally."
-        return "PASS", "Required base settings are present; values are omitted from all reports."
+        model_error = model_environment_error(env)
+        if model_error:
+            return "FAIL", model_error
+        return "PASS", "Required settings and configured model roles satisfy local policy; deployment metadata and Claude-route access need separate checks. Values are omitted."
     operations = {
         "RC-PYTHON": lambda: ("PASS", "Python 3.13 runtime is active.") if sys.version_info[:2] == (3, 13) else ("FAIL", "Use Python 3.13 and the workshop virtual environment."),
         "RC-PINS": lambda: pin_check(root), "RC-ENV": environment,
         "RC-AZURE-LOGIN": probes.login, "RC-FOUNDRY-ENDPOINT": probes.endpoint,
-        "RC-MODEL-CHAT": lambda: probes.models(["AZURE_AI_MODEL_DEPLOYMENT_NAME", "FOUNDRY_MODEL"], get("deployments", probes.deployments)),
-        "RC-MODEL-EMBEDDING": lambda: probes.models(["EMBEDDING_MODEL_DEPLOYMENT_NAME"], get("deployments", probes.deployments)),
+        "RC-MODEL-CHAT": lambda: probes.models(primary_model_keys(env), get("deployments", probes.deployments)),
+        "RC-MODEL-EMBEDDING": lambda: probes.models(["EMBEDDING_MODEL_DEPLOYMENT_NAME"], get("deployments", probes.deployments), family="embedding"),
         "RC-MODEL-ROUTER": lambda: probes.models(["MODEL_DEPLOYMENT_NAME_MINI", "MODEL_DEPLOYMENT_NAME_NANO"], get("deployments", probes.deployments)),
         "RC-REGION-QUOTA": lambda: probes.quota(get("deployments", probes.deployments)),
         "RC-RBAC": probes.rbac, "RC-SEARCH": probes.search,
@@ -392,7 +470,10 @@ def evaluate(root, mapping, env, *, demo=False, offline=False, timeout=90, modul
                 status = "UNKNOWN"
                 message = str(exc) if isinstance(exc, ProbeError) else "Probe failed; details are withheld to protect credentials and identifiers."
         scope = sorted(selected.intersection(check["modules"])) if selected else check["modules"]
-        results.append({"id": cid, "title": check["title"], "status": status, "message": message, "modules": scope, "remediation": check.get("remediation", "Read the module prerequisites.")})
+        result = {"id": cid, "title": check["title"], "status": status, "message": message, "modules": scope, "remediation": check.get("remediation", "Read the module prerequisites.")}
+        if cid in MODEL_POLICY_CHECKS and not demo:
+            result["modelPolicy"] = model_policy_context(env)
+        results.append(result)
     return {"schemaVersion": 1, "mode": "demo" if demo else "live", "offline": offline,
             "generatedAt": datetime.now(timezone.utc).isoformat(), "selectedModules": sorted(selected),
             "summary": {status: sum(r["status"] == status for r in results) for status in sorted(STATUSES)}, "checks": results}

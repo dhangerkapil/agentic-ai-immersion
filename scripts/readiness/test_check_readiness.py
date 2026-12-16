@@ -26,8 +26,9 @@ ENV = {
     "TENANT_ID": TENANT,
     "PROJECT_RESOURCE_ID": f"/subscriptions/{SUBSCRIPTION}/resourceGroups/fixture-rg/providers/Microsoft.CognitiveServices/accounts/fixture-account/projects/fixture-project",
     "FOUNDRY_PROJECT_ENDPOINT": "https://fixture-account.services.ai.azure.com/api/projects/fixture-project",
-    "AZURE_AI_MODEL_DEPLOYMENT_NAME": "fixture-chat",
-    "FOUNDRY_MODEL": "fixture-chat",
+    "AZURE_AI_MODEL_DEPLOYMENT_NAME": "gpt-6.1-sol",
+    "FOUNDRY_MODEL": "gpt-6.1-sol",
+    "AZURE_OPENAI_CHAT_DEPLOYMENT_NAME": "gpt-6.1-sol",
     "AZURE_AI_SEARCH_ENDPOINT": "https://fixture-search.search.windows.net",
 }
 
@@ -210,7 +211,7 @@ class ReadinessTests(unittest.TestCase):
         project_mi = "55555555-5555-5555-5555-555555555555"
         payload = base64.urlsafe_b64encode(json.dumps({"oid": principal, "tid": TENANT}).encode()).decode().rstrip("=")
         fake_token = "fixture." + payload + ".not-a-real-token"
-        deployment = {"name": "fixture-chat", "properties": {"provisioningState": "Succeeded", "model": {"name": "fixture-model"}}}
+        deployment = {"name": "gpt-6.1-sol", "properties": {"provisioningState": "Succeeded", "model": {"name": "gpt-6.1-sol"}}}
         connections = [
             {"properties": {"target": "https://fixturestorage.blob.core.windows.net"}},
             {"properties": {"category": "ApplicationInsights"}},
@@ -247,7 +248,7 @@ class ReadinessTests(unittest.TestCase):
             if prefix == ("account", "get-access-token"):
                 return {"accessToken": fake_token}
             if prefix == ("cognitiveservices", "usage", "list"):
-                return [{"name": {"value": "OpenAI.fixture-model"}, "currentValue": 10, "limit": 100}]
+                return [{"name": {"value": "OpenAI.gpt-6.1-sol"}, "currentValue": 10, "limit": 100}]
             if prefix == ("role", "assignment", "list"):
                 return rows
             return [{"name": "fixturestorage", "publicNetworkAccess": "Enabled", "networkRuleSet": {"defaultAction": "Allow"}}]
@@ -352,6 +353,102 @@ class ReadinessTests(unittest.TestCase):
         self.assertEqual(report["checks"][0]["status"], "PASS")
         self.assertEqual(report["checks"][1]["modules"], [])
         self.assertEqual(report["checks"][1]["status"], "SKIP")
+
+
+class ModelPolicyTests(unittest.TestCase):
+    @staticmethod
+    def deployment(name="gpt-6.1-sol", actual=None, state="Succeeded"):
+        return {"name": name, "properties": {"provisioningState": state, "model": {"name": actual or name}}}
+
+    def test_gpt_floor_uses_numeric_versions_and_rejects_routers(self):
+        for name in ("gpt-6.1-sol", "gpt-6.10-sol", "gpt-7", "gpt-7-sol"):
+            with self.subTest(name=name):
+                self.assertTrue(readiness.permitted_model_name(name, "gpt"))
+        for name in ("gpt-4.1", "gpt-5.4", "gpt-6-sol", "gpt-6.0-astra", "model-router", "gpt-6.1-", "gpt-6.1 sol", "GPT-6.1-sol", "claude-sonnet-5-5"):
+            with self.subTest(name=name):
+                self.assertFalse(readiness.permitted_model_name(name, "gpt"))
+
+    def test_claude_floor_future_versions_and_protected_names(self):
+        for name in ("claude-sonnet-5-5", "claude-haiku-5-5", "claude-sonnet-5.6", "claude-sonnet-6", "claude-opus-6-1"):
+            with self.subTest(name=name):
+                self.assertTrue(readiness.permitted_model_name(name, "claude"))
+        for name in ("claude-sonnet-5", "claude-sonnet-5-20260101", "claude-sonnet-5-4", "claude-fable-5-5", "claude-sonnet-5-5-other", "claude-opus-5-5", "claude-opus-5-5-dz", "claude-opus-5"):
+            with self.subTest(name=name):
+                self.assertFalse(readiness.permitted_model_name(name, "claude"))
+
+    def test_arm_model_policy_rejects_old_names_aliases_and_router(self):
+        for name, actual in (("gpt-5.4", "gpt-5.4"), ("gpt-6.1-sol", "gpt-5.4"),
+                             ("gpt-6.1-sol-alias", "gpt-6.1-sol"), ("model-router", "model-router"),
+                             ("claude-opus-5-5", "claude-opus-5-5")):
+            with self.subTest(deployment=name, model=actual):
+                probes = readiness.Probes(dict(ENV, FOUNDRY_MODEL=name))
+                self.assertEqual(probes.models(["FOUNDRY_MODEL"], [self.deployment(name, actual)])[0], "FAIL")
+
+    def test_missing_metadata_and_unprovisioned_deployment_cannot_pass(self):
+        probes = readiness.Probes(ENV)
+        for row in ({"name": "gpt-6.1-sol", "properties": {"provisioningState": "Succeeded"}},
+                    self.deployment(state="Creating")):
+            with self.subTest(row=row):
+                self.assertEqual(probes.models(["FOUNDRY_MODEL"], [row])[0], "UNKNOWN")
+        self.assertEqual(probes.models(["FOUNDRY_MODEL"], [])[0], "FAIL")
+        self.assertEqual(probes.models(["FOUNDRY_MODEL"], [self.deployment()])[0], "PASS")
+        future = readiness.Probes(dict(ENV, FOUNDRY_MODEL="gpt-7-sol"))
+        self.assertEqual(future.models(["FOUNDRY_MODEL"], [self.deployment("gpt-7-sol")])[0], "PASS")
+
+    def test_embedding_policy_is_not_the_chat_policy(self):
+        probes = readiness.Probes(dict(ENV, EMBEDDING_MODEL_DEPLOYMENT_NAME="text-embedding-3-large"))
+        rows = [self.deployment("text-embedding-3-large")]
+        self.assertEqual(probes.models(["EMBEDDING_MODEL_DEPLOYMENT_NAME"], rows, family="embedding")[0], "PASS")
+        self.assertEqual(probes.models(["EMBEDDING_MODEL_DEPLOYMENT_NAME"], rows)[0], "FAIL")
+        old = readiness.Probes(dict(ENV, EMBEDDING_MODEL_DEPLOYMENT_NAME="text-embedding-ada-002"))
+        self.assertEqual(old.models(["EMBEDDING_MODEL_DEPLOYMENT_NAME"], [self.deployment("text-embedding-ada-002")], family="embedding")[0], "FAIL")
+
+    def test_three_baseline_roles_required_and_extra_roles_checked(self):
+        self.assertEqual(readiness.model_environment_error(ENV), "")
+        for key in readiness.GPT_REQUIRED_KEYS:
+            with self.subTest(key=key):
+                env = dict(ENV)
+                env.pop(key)
+                self.assertIn(key, readiness.model_environment_error(env))
+        for key in (*readiness.GPT_ROLE_KEYS, *readiness.GPT_ROUTER_KEYS):
+            with self.subTest(key=key):
+                self.assertIn(key, readiness.model_environment_error(dict(ENV, **{key: "gpt-5.4"})))
+        env = dict(ENV, AZURE_AI_LIGHT_MODEL_DEPLOYMENT_NAME="gpt-6.1-sol", AZURE_AI_AGENTIC_MODEL_DEPLOYMENT_NAME="gpt-7-sol")
+        self.assertEqual(set(readiness.primary_model_keys(env)), set(readiness.GPT_ROLE_KEYS))
+        with patch.object(readiness.Probes, "login", return_value=("PASS", "fixture")), patch.object(readiness.Probes, "deployments", return_value=[self.deployment()]):
+            report = readiness.evaluate(Path("unused"), mapping("RC-MODEL-CHAT"), env)
+        self.assertEqual(report["checks"][0]["status"], "FAIL", "Unverified configured agentic role must be checked too")
+
+    def test_claude_needs_its_explicit_endpoint_and_matching_family(self):
+        env = dict(ENV, CLAUDE_MODEL_DEPLOYMENT_NAME="claude-sonnet-5-5")
+        self.assertIn("CLAUDE_PROJECT_ENDPOINT", readiness.model_environment_error(env))
+        env["CLAUDE_PROJECT_ENDPOINT"] = "https://claude-fixture.services.ai.azure.com/api/projects/claude-project"
+        self.assertEqual(readiness.model_environment_error(env), "")
+        env["CLAUDE_FAST_MODEL_DEPLOYMENT_NAME"] = "claude-sonnet-5"
+        self.assertIn("CLAUDE_FAST_MODEL_DEPLOYMENT_NAME", readiness.model_environment_error(env))
+        env["CLAUDE_FAST_MODEL_DEPLOYMENT_NAME"] = "gpt-6.1-sol"
+        self.assertIn("CLAUDE_FAST_MODEL_DEPLOYMENT_NAME", readiness.model_environment_error(env))
+
+    def test_model_context_binds_only_named_roles_and_routes(self):
+        original = readiness.model_policy_context(ENV)
+        self.assertEqual(original["version"], readiness.MODEL_POLICY_VERSION)
+        self.assertRegex(original["configSha256"], r"^[a-f0-9]{64}$")
+        for key in ("FOUNDRY_MODEL", "CLAUDE_MODEL_DEPLOYMENT_NAME", "CLAUDE_PROJECT_ENDPOINT", "PROJECT_RESOURCE_ID"):
+            self.assertNotEqual(readiness.model_policy_context(dict(ENV, **{key: "changed"})), original)
+        secret_env = dict(ENV, AZURE_OPENAI_API_KEY="SECRET_fixture", AZURE_CLIENT_SECRET="SECRET_fixture", APPLICATIONINSIGHTS_CONNECTION_STRING="SECRET_fixture")
+        self.assertEqual(readiness.model_policy_context(secret_env), original)
+        receipt = json.dumps(original)
+        self.assertNotIn(SUBSCRIPTION, receipt)
+        self.assertNotIn("fixture-account", receipt)
+        self.assertNotIn("SECRET_fixture", receipt)
+
+    def test_only_model_related_live_checks_carry_policy_evidence(self):
+        report = readiness.evaluate(Path("unused"), mapping("RC-ENV", "RC-PREVIEW"), ENV, offline=True)
+        self.assertEqual(report["checks"][0]["status"], "PASS")
+        self.assertEqual(report["checks"][0]["modelPolicy"], readiness.model_policy_context(ENV))
+        self.assertNotIn("modelPolicy", report["checks"][1])
+        demo = readiness.evaluate(Path("unused"), mapping("RC-ENV"), {}, demo=True)
+        self.assertNotIn("modelPolicy", demo["checks"][0])
 
 
 if __name__ == "__main__":

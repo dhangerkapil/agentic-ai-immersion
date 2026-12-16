@@ -42,11 +42,15 @@ Core and Foundry integrations have stable releases; some integrations and servic
    - `FOUNDRY_PROJECT_ENDPOINT` — Your Microsoft Foundry project endpoint
    - `FOUNDRY_MODEL` — The deployed chat-model name used by Foundry examples
    - `AZURE_OPENAI_ENDPOINT` — Your Azure OpenAI endpoint
-   - `AZURE_OPENAI_CHAT_DEPLOYMENT_NAME` — Model deployment name (e.g., gpt-5.4)
+   - `AZURE_OPENAI_CHAT_DEPLOYMENT_NAME` — GPT 6.1 or later deployment; the interim default is `gpt-6.1-sol`
    - Additional variables as needed: `AZURE_AI_SEARCH_ENDPOINT`, Redis connection strings
    - These notebooks use Entra ID (`az login` and `AzureCliCredential`); do not add API keys
 
 3. **Verify authentication** — Run `az account show` to confirm the intended tenant and subscription. Run the [readiness check](../scripts/Test-WorkshopReadiness.ps1) and resolve the checks named by your module.
+
+Deployment names equal model names and come from the repo-root `.env`. All five GPT roles in `.env.example` use `gpt-6.1-sol`. Optional Claude lessons require Claude 5.5 or later (default `claude-sonnet-5-5`) and their own `CLAUDE_PROJECT_ENDPOINT` and `CLAUDE_MODEL_DEPLOYMENT_NAME` settings.
+
+Known issue (2026-12-15): GPT 6.2 models can return empty output through the Foundry project Responses route ([azure-sdk-for-python #49169](https://github.com/Azure/azure-sdk-for-python/issues/49169)). Keep their deployments, and switch back only after a recorded live project-route probe returns nonempty output.
 
 ## Running the Notebooks
 
