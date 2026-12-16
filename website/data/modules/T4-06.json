@@ -44,7 +44,7 @@
   ],
   "lastValidated": null,
   "docPath": "/docs/workshop-guide/evaluate-observe-improve/t4-06",
-  "statusNote": "Live trace export, ingestion and cleanup verified; analysis blocked by the service's 50,000 TPM minimum versus 10,000 allocated. Optimizer unvalidated. Insights GA; optimizer and handoff Preview where SDK/Learn disagree.",
+  "statusNote": "Live trace export, ingestion and cleanup verified; analysis blocked by the service's 50,000 TPM minimum versus 10,000 allocated. A separate optimizer-only diagnostic passed estimate, job, two candidate scores and cleanup with an eight-minute polling budget; the complete notebook remains unvalidated. Insights GA; optimizer and handoff Preview where SDK/Learn disagree.",
   "tierNote": "",
   "changeType": "New"
 }
