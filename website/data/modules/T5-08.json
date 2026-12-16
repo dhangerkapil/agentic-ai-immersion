@@ -5,7 +5,7 @@
   "block": "T5-demo",
   "tier": "demo",
   "status": "preview",
-  "availability": "planned",
+  "availability": "available",
   "level": 400,
   "timeMinutes": 20,
   "notebooks": [
@@ -31,17 +31,29 @@
   ],
   "codeSources": [
     {
-      "label": "Microsoft Learn: Foundry documentation",
-      "url": "https://learn.microsoft.com/azure/ai-foundry/"
+      "label": "Learn: Microsoft Perception MCP tools reference",
+      "url": "https://learn.microsoft.com/security/agentic-security/agentic-security-mcp-tools-contract"
+    },
+    {
+      "label": "Learn: Use Perception MCP in Microsoft Foundry",
+      "url": "https://learn.microsoft.com/security/agentic-security/agentic-security-mcp-foundry"
     }
   ],
-  "requires": [],
+  "requires": [
+    "RC-PYTHON",
+    "RC-PINS",
+    "RC-ENV",
+    "RC-AZURE-LOGIN",
+    "RC-FOUNDRY-ENDPOINT",
+    "RC-MODEL-CHAT",
+    "RC-PREVIEW"
+  ],
   "dependencies": [
     "T0-01"
   ],
   "lastValidated": null,
   "docPath": "/docs/workshop-guide/secure-and-govern/t5-08",
-  "statusNote": "Preview, access needed",
-  "tierNote": "",
+  "statusNote": "Demo, access needed. Offline contract checks pass; the live Perception section is SKIP and not validated",
+  "tierNote": "Needs an onboarded Perception organization and a preauthorized OAuth client",
   "changeType": "New"
 }

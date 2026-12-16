@@ -7,7 +7,8 @@ Notebooks for track T5 of the workshop guide (`website/docs/workshop-guide/05-se
 | T5-01 Guardrails and Prompt Shields | [`1-guardrails-and-prompt-shields.ipynb`](1-guardrails-and-prompt-shields.ipynb) | Core | Preview (agent guardrails) |
 | T5-05 Control-plane tool policy | [`4-control-plane-tool-policy.ipynb`](4-control-plane-tool-policy.ipynb) | Elective | Preview (creates and deletes a temporary project) |
 | T5-07 Agent audit forensics | [`5-agent-audit-forensics.ipynb`](5-agent-audit-forensics.ipynb) | Elective | Partial (Purview Audit section untested) |
+| T5-08 Perception SOC triage | [`6-perception-soc-triage.ipynb`](6-perception-soc-triage.ipynb) | Demo | Access needed: offline checks only; live section SKIP unless Perception is set up |
 
-More T5 notebooks (Entra Agent ID, AI Gateway, Perception SOC triage) are being added under task C7. T5-02 lives in `agent-framework/middleware/`, T5-06 in `hosted-agents/`, and T5-09 in `agent-framework/middleware/`.
+More T5 notebooks (Entra Agent ID, AI Gateway) are being added under task C7. T5-02 lives in `agent-framework/middleware/`, T5-06 in `hosted-agents/`, and T5-09 in `agent-framework/middleware/`.
 
 Configuration comes from the repo-root `.env` (see `.env.example`). Model names are never hard-coded: GPT roles read `AZURE_AI_MODEL_DEPLOYMENT_NAME` (workshop default `gpt-6.1-sol`).
