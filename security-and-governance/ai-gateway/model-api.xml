@@ -1,0 +1,64 @@
+<!--
+  T5-04 AI gateway: model route (Azure API Management or AI Gateway in Foundry).
+  Adapted from emilielundblad/ignite26-many-domain-agents infra/policies/model-api.xml
+  (MIT, commit d2abdc2). Placeholders in {{...}} are API Management named values.
+
+  Order matters, and the notebook checks it:
+  1. validate-azure-ad-token: Entra token only (no subscription keys), audience Cognitive Services.
+  2. Only approved callers (the managed identity of each approved Foundry project, xms_mirid claim).
+  3. llm-content-safety with Prompt Shields, before the model sees the prompt.
+  4. llm-token-limit: a tokens-per-minute budget per caller.
+  5. llm-emit-token-metric: token usage per caller for chargeback.
+  6. The gateway calls Foundry with its own managed identity.
+
+  https://learn.microsoft.com/azure/api-management/llm-token-limit-policy
+  https://learn.microsoft.com/azure/api-management/llm-content-safety-policy
+  https://learn.microsoft.com/azure/api-management/llm-emit-token-metric-policy
+-->
+<policies>
+	<inbound>
+		<base />
+		<validate-azure-ad-token tenant-id="{{aai-tenant-id}}" header-name="Authorization" failed-validation-httpcode="401" failed-validation-error-message="Unauthorized: a Microsoft Entra token is required." output-token-variable-name="aai-jwt">
+			<audiences>
+				<audience>https://cognitiveservices.azure.com</audience>
+			</audiences>
+		</validate-azure-ad-token>
+		<set-variable name="aai-caller" value="@(((Jwt)context.Variables[&quot;aai-jwt&quot;]).Claims.GetValueOrDefault(&quot;xms_mirid&quot;, &quot;&quot;))" />
+		<choose>
+			<when condition="@(!&quot;{{aai-approved-callers}}&quot;.ToLowerInvariant().Split(';').Contains(((string)context.Variables[&quot;aai-caller&quot;]).ToLowerInvariant()))">
+				<return-response>
+					<set-status code="403" reason="Forbidden" />
+					<set-header name="Content-Type" exists-action="override">
+						<value>application/json</value>
+					</set-header>
+					<set-body>{"error":"forbidden","reason":"This caller is not approved for the model route."}</set-body>
+				</return-response>
+			</when>
+		</choose>
+		<llm-content-safety backend-id="aai-content-safety" shield-prompt="true">
+			<categories output-type="EightSeverityLevels">
+				<category name="Hate" threshold="4" />
+				<category name="Violence" threshold="4" />
+				<category name="SelfHarm" threshold="4" />
+				<category name="Sexual" threshold="4" />
+			</categories>
+		</llm-content-safety>
+		<llm-token-limit counter-key="@((string)context.Variables[&quot;aai-caller&quot;])" tokens-per-minute="{{aai-tpm-per-caller}}" estimate-prompt-tokens="true" remaining-tokens-header-name="x-aai-remaining-tokens" tokens-consumed-header-name="x-aai-consumed-tokens" />
+		<llm-emit-token-metric namespace="aai">
+			<dimension name="Caller" value="@((string)context.Variables[&quot;aai-caller&quot;])" />
+			<dimension name="API ID" />
+			<dimension name="Operation ID" />
+		</llm-emit-token-metric>
+		<authentication-managed-identity resource="https://cognitiveservices.azure.com" />
+		<set-backend-service backend-id="aai-foundry-openai" />
+	</inbound>
+	<backend>
+		<base />
+	</backend>
+	<outbound>
+		<base />
+	</outbound>
+	<on-error>
+		<base />
+	</on-error>
+</policies>

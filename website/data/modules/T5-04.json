@@ -5,7 +5,7 @@
   "block": "T5-elective",
   "tier": "elective",
   "status": "mixed",
-  "availability": "planned",
+  "availability": "available",
   "level": 300,
   "timeMinutes": 30,
   "notebooks": [
@@ -35,17 +35,31 @@
   ],
   "codeSources": [
     {
-      "label": "rliberoff",
+      "label": "emilielundblad/ignite26-many-domain-agents (MIT): infra/policies",
+      "url": "https://github.com/emilielundblad/ignite26-many-domain-agents"
+    },
+    {
+      "label": "rliberoff/azure-cloud-labs-2026-ai-gateway (MIT)",
       "url": "https://github.com/rliberoff/azure-cloud-labs-2026-ai-gateway"
+    },
+    {
+      "label": "Learn: AI gateway capabilities in API Management",
+      "url": "https://learn.microsoft.com/azure/api-management/genai-gateway-capabilities"
     }
   ],
-  "requires": [],
+  "requires": [
+    "RC-PYTHON",
+    "RC-PINS",
+    "RC-ENV",
+    "RC-AZURE-LOGIN",
+    "RC-APIM"
+  ],
   "dependencies": [
     "T0-01"
   ],
   "lastValidated": null,
   "docPath": "/docs/workshop-guide/secure-and-govern/t5-04",
-  "statusNote": "GA (some policies preview)",
-  "tierNote": "APIM v2",
+  "statusNote": "Offline policy checks pass (order, Entra only, per-caller budget, Prompt Shields, MCP allow-list). Live gateway call is bring-your-own and not validated",
+  "tierNote": "No gateway is created: tiers that support llm-token-limit bill by the hour",
   "changeType": "New"
 }
