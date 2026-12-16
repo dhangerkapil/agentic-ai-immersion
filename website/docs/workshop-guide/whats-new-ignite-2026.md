@@ -105,8 +105,8 @@ Planned for this release; see the note at the top of this page for what is done.
 
 - **Hosted agents deployed from code**, with sessions: [T6-01](/docs/workshop-guide/ship-and-operate/t6-01).
 - **Skills** for hosted agents (labelled mixed: some parts are preview): [T6-02](/docs/workshop-guide/ship-and-operate/t6-02).
-- **AgentOps** with code deploy and an evaluation gate: [T6-04](/docs/workshop-guide/ship-and-operate/t6-04). Today's
-  AgentOps workflow still builds and deploys a container image; the move to code deploy is in progress.
+- **AgentOps** with code deploy, a hosted smoke gate and version rollback: [T6-04](/docs/workshop-guide/ship-and-operate/t6-04).
+  The workflow uploads source with `create_version_from_code`; no image and no container registry.
 - **FinOps:** token cost and budgets per business line: [T6-05](/docs/workshop-guide/ship-and-operate/t6-05).
 
 ### T7 Models and multimodal

@@ -8,7 +8,7 @@ Skills** (embedded `SKILL.md` guidance). Good for interactive advisory and resea
 - `main.py` — builds the agent and serves it on `ResponsesHostServer` (Toolbox + Skills wired in)
 - `provision_skills.py` — registers the Skills with the project (`project_client.skills`)
 - `skills/<name>/SKILL.md` — cost-analysis + regulatory-guidance skills
-- `agent.yaml` / `agent.manifest.yaml` — Foundry agent definition + deploy manifest
+- `azure.yaml` — unified azd project file: existing project, model deployment, agent definition (protocol 2.0.0, env, source deploy) and the Toolbox
 - `requirements.txt` — local and Foundry remote-build dependencies
 - `Dockerfile` — optional container-based deployment path (not used by the source-code steps below)
 - `test_local.py` — build the agent and run one turn against your project
@@ -34,8 +34,10 @@ python hosted-agents/benefits-advisor-responses/provision_skills.py
 
 Push-Location hosted-agents/benefits-advisor-responses
 
-# First deployment in this directory only. Skip init when the azd environment is already configured.
-azd ai agent init --no-prompt --project-id $ProjectResourceId --agent-name benefits-advisor-responses --model-deployment gpt-6.1-sol --protocol responses --deploy-mode code --runtime python_3_13 --entry-point main.py --dep-resolution remote_build
+# First deployment in this directory only. Skip these three lines when the azd environment exists.
+azd env new benefits-advisor-responses --subscription $SubscriptionId --location <region>
+azd env set FOUNDRY_PROJECT_ENDPOINT $env:FOUNDRY_PROJECT_ENDPOINT
+azd env set AZURE_AI_MODEL_DEPLOYMENT_NAME gpt-6.1-sol
 azd up
 
 Pop-Location

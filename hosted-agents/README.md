@@ -34,7 +34,7 @@ single, generic FSI scenario — **employee benefits**. You supply the agent cod
    subscription that own the project.
 - The deploying identity needs **Foundry Project Manager** at project scope. For invocation only,
    use **Foundry Agent Consumer**; developers can use **Foundry User**.
-- **Python 3.13+** locally. These checked-in manifests and remote builds are validated with the
+- **Python 3.13+** locally. These checked-in `azure.yaml` files and remote builds target the
    Foundry `python_3_13` hosted runtime.
 - A repo-root `.env` containing `FOUNDRY_PROJECT_ENDPOINT` and
    `AZURE_AI_MODEL_DEPLOYMENT_NAME=gpt-6.1-sol`. No API key is required; the code uses
@@ -79,8 +79,7 @@ build. The included `Dockerfile` is only for the alternative container-based dep
 
 ### 1. Authenticate and select the existing project
 
-Run these commands from the repository root. The project resource ID is the Azure resource ID—not
-the HTTPS project endpoint.
+Run these commands from the repository root. Step 3 uses the HTTPS project endpoint.
 
 ```powershell
 az login
@@ -93,7 +92,6 @@ az account set --subscription $SubscriptionId
 azd config set auth.useAzCliAuth true
 azd extension install azure.ai.agents
 
-$ProjectResourceId = "/subscriptions/$SubscriptionId/resourceGroups/$ResourceGroup/providers/Microsoft.CognitiveServices/accounts/$FoundryAccount/projects/$ProjectName"
 ```
 
 ### 2. Provision the advisor's Toolbox and managed Skills
@@ -113,22 +111,34 @@ if managed-Skill lookup is unavailable during startup.
 
 ### 3. Deploy each agent from source
 
-From each agent directory, initialize source-code deployment once, then run `azd up`. If that
-directory already has an initialized `azd` environment, skip `azd ai agent init` and run only
-`azd up`.
+Each agent folder has a checked-in **unified `azure.yaml`** (azd extension `azure.ai.agents` 1.3.1
+or later): an `azure.ai.project` service that points at your existing project through
+`FOUNDRY_PROJECT_ENDPOINT`, the agent service (kind, protocol 2.0.0, env, container size and
+`codeConfiguration` for source deploy) and, for the advisor, the `benefits-advisor-tools` Toolbox
+service. There is no `agent.yaml` or `agent.manifest.yaml`: azd 1.3.1 rejects the old manifest
+layout. Create one azd environment per folder, set its two values, then run `azd up`:
 
 ```powershell
+$Endpoint = "https://$FoundryAccount.services.ai.azure.com/api/projects/$ProjectName"
+
 Push-Location hosted-agents/benefits-review-invocations
-azd ai agent init --no-prompt --project-id $ProjectResourceId --agent-name benefits-review-invocations --model-deployment gpt-6.1-sol --protocol invocations --deploy-mode code --runtime python_3_13 --entry-point main.py --dep-resolution remote_build
+azd env new benefits-review-invocations --subscription $SubscriptionId --location <region>
+azd env set FOUNDRY_PROJECT_ENDPOINT $Endpoint
+azd env set AZURE_AI_MODEL_DEPLOYMENT_NAME gpt-6.1-sol
 azd up
 Pop-Location
 
 Push-Location hosted-agents/benefits-advisor-responses
-azd ai agent init --no-prompt --project-id $ProjectResourceId --agent-name benefits-advisor-responses --model-deployment gpt-6.1-sol --protocol responses --deploy-mode code --runtime python_3_13 --entry-point main.py --dep-resolution remote_build
+azd env new benefits-advisor-responses --subscription $SubscriptionId --location <region>
+azd env set FOUNDRY_PROJECT_ENDPOINT $Endpoint
+azd env set AZURE_AI_MODEL_DEPLOYMENT_NAME gpt-6.1-sol
 azd up
 Pop-Location
 ```
 
+If a folder already has an azd environment, run only `azd up`. The `deployments` entry in
+`azure.yaml` declares `gpt-6.1-sol` (version 2026-09-29, DataZoneStandard, capacity 10); delete
+that entry if your project already has the deployment and you don't want azd to manage it.
 The expected deployed resources are:
 
 | Agent | Runtime | Protocol | Required environment |

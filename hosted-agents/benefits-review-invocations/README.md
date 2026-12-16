@@ -6,7 +6,7 @@ and API-to-API pipelines.
 
 ## Files
 - `main.py` — builds the agent (`FoundryChatClient` → `Agent`) and serves it on `InvocationsHostServer`
-- `agent.yaml` / `agent.manifest.yaml` — Foundry agent definition + deploy manifest
+- `azure.yaml` — unified azd project file: existing project, model deployment, agent definition (protocol 2.0.0, env, source deploy)
 - `requirements.txt` — local and Foundry remote-build dependencies
 - `Dockerfile` — optional container-based deployment path (not used by the source-code steps below)
 - `test_local.py` — build the agent and run one review against your project (no deploy needed)
@@ -27,8 +27,10 @@ checked-in name `benefits-review-invocations` with Python 3.13 remote build and 
 ```powershell
 Push-Location hosted-agents/benefits-review-invocations
 
-# First deployment in this directory only. Skip init when the azd environment is already configured.
-azd ai agent init --no-prompt --project-id $ProjectResourceId --agent-name benefits-review-invocations --model-deployment gpt-6.1-sol --protocol invocations --deploy-mode code --runtime python_3_13 --entry-point main.py --dep-resolution remote_build
+# First deployment in this directory only. Skip these three lines when the azd environment exists.
+azd env new benefits-review-invocations --subscription $SubscriptionId --location <region>
+azd env set FOUNDRY_PROJECT_ENDPOINT $env:FOUNDRY_PROJECT_ENDPOINT
+azd env set AZURE_AI_MODEL_DEPLOYMENT_NAME gpt-6.1-sol
 azd up
 
 Pop-Location
