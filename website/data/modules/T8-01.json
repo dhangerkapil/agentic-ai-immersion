@@ -23,9 +23,9 @@
   "dependencies": [
     "T0-01"
   ],
-  "lastValidated": null,
+  "lastValidated": "2026-12-16",
   "docPath": "/docs/workshop-guide/bring-your-own-use-case/t8-01",
-  "statusNote": "Planning exercise; generated pilot execution is validated separately.",
+  "statusNote": "Planning and roadmap export/import verified; generated pilot execution is validated separately.",
   "tierNote": "",
   "changeType": "Upgrade"
 }

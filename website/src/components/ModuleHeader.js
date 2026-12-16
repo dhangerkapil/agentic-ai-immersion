@@ -11,6 +11,7 @@ export default function ModuleHeader({id}) {
   const m = moduleById[id];
   if (!m) return <p className="aai-error">Unknown module {id}. Add data/modules/{id}.json.</p>;
   const t = trackById[m.track];
+  const emptyReadiness = m.availability === 'available' ? 'No readiness checks listed' : 'Readiness IDs to be mapped';
   return (
     <div className="aai-module-header" role="group" aria-label={`Module ${m.id} summary`}>
       <dl>
@@ -22,7 +23,7 @@ export default function ModuleHeader({id}) {
         <div><dt>Last validated</dt><dd>{m.lastValidated || 'Not yet validated'}</dd></div>
         <div>
           <dt>Requires</dt>
-          <dd>{m.requires.length ? m.requires.map((r) => <code key={r}>{r}</code>).reduce((a, b) => [a, ' ', b]) : 'Readiness IDs to be mapped'}</dd>
+          <dd>{m.requires.length ? m.requires.map((r) => <code key={r}>{r}</code>).reduce((a, b) => [a, ' ', b]) : emptyReadiness}</dd>
         </div>
         {m.dependencies.length ? (
           <div>
