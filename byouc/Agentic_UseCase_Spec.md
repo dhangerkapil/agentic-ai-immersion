@@ -66,7 +66,9 @@ Set thresholds before running the pilot. Record FAIL, SKIP and not run separatel
 - **Model role:** [default, coding, or Claude; use the repository's configured role]
 - **Environment and readiness checks:** [selected module IDs and readiness results]
 
-Read `FOUNDRY_PROJECT_ENDPOINT` and `AZURE_AI_MODEL_DEPLOYMENT_NAME` from the repo-root `.env`. The workshop floor is GPT 6.1 or later, with `gpt-6.2-sol` as the default. For Claude, use `CLAUDE_PROJECT_ENDPOINT` and `CLAUDE_MODEL_DEPLOYMENT_NAME`, configured for Claude 5.5 or later (default `claude-sonnet-5-5`). These may be different Foundry projects; construct a separate client for the selected endpoint. Do not add model-name fallbacks.
+Read `FOUNDRY_PROJECT_ENDPOINT` and `AZURE_AI_MODEL_DEPLOYMENT_NAME` from the repo-root `.env`. The workshop floor is GPT 6.1 or later, with `gpt-6.1-sol` as the interim default for every GPT role. For Claude, use `CLAUDE_PROJECT_ENDPOINT` and `CLAUDE_MODEL_DEPLOYMENT_NAME`, configured for Claude 5.5 or later (default `claude-sonnet-5-5`). These may be different Foundry projects; construct a separate client for the selected endpoint. Do not add model-name fallbacks.
+
+Known issue (2026-12-15): GPT 6.2 models can return empty output through the Foundry project Responses route ([azure-sdk-for-python #49169](https://github.com/Azure/azure-sdk-for-python/issues/49169)). Return to the `gpt-6.2-sol` default only after a recorded live project-route probe returns non-empty output.
 
 ## 7. Synthetic test set
 
