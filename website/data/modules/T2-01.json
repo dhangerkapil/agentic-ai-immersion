@@ -43,7 +43,7 @@
   "dependencies": [
     "T0-01"
   ],
-  "lastValidated": null,
+  "lastValidated": "2026-12-16",
   "docPath": "/docs/workshop-guide/knowledge-memory-context/t2-01",
   "statusNote": "GA query planning; Retriever 1 preview",
   "tierNote": "",
