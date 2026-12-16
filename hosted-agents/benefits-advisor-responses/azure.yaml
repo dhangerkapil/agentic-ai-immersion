@@ -21,8 +21,8 @@ services:
                     version: "2026-09-29"
                   name: gpt-6.1-sol
                   sku:
-                    capacity: 100
-                    name: GlobalStandard
+                    capacity: 10
+                    name: DataZoneStandard
             toolboxes:
                 - name: benefits-advisor-tools
                   tools:
