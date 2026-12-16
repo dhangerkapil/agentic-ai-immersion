@@ -1,11 +1,11 @@
 {
   "id": "T5-02",
-  "title": "Policy controls hooks and ASSERT",
+  "title": "Policy controls with hooks and ASSERT",
   "track": "T5",
   "block": "T5-core",
   "tier": "core",
   "status": "preview",
-  "availability": "planned",
+  "availability": "available",
   "level": 300,
   "timeMinutes": 30,
   "notebooks": [
@@ -18,21 +18,34 @@
   ],
   "codeSources": [
     {
-      "label": "agent-hooks",
+      "label": "agent-hooks (MIT)",
       "url": "https://github.com/responsibleai/agent-hooks"
     },
     {
-      "label": "ASSERT",
-      "url": "https://github.com/responsibleai/ASSERT"
+      "label": "ASSERT (MIT): bank_manager_agent_control",
+      "url": "https://github.com/responsibleai/ASSERT/tree/main/examples/bank_manager_agent_control"
+    },
+    {
+      "label": "Learn: Agent Framework middleware",
+      "url": "https://learn.microsoft.com/agent-framework/agents/middleware/"
     }
   ],
-  "requires": [],
+  "requires": [
+    "RC-PYTHON",
+    "RC-PINS",
+    "RC-ENV",
+    "RC-AZURE-LOGIN",
+    "RC-FOUNDRY-ENDPOINT",
+    "RC-MODEL-CHAT",
+    "RC-RBAC",
+    "RC-PREVIEW"
+  ],
   "dependencies": [
     "T0-01"
   ],
-  "lastValidated": null,
+  "lastValidated": "2026-12-16",
   "docPath": "/docs/workshop-guide/secure-and-govern/t5-02",
-  "statusNote": "Preview",
-  "tierNote": "Agent Control Specification needs WSL or the dev container",
+  "statusNote": "Preview. Live pass: transfer over the hard limit denied and an escalation rejected before the tool ran, both with local middleware and with agent-hooks-sdk 0.1.0b3. ASSERT section untested",
+  "tierNote": "Part B needs the isolated agent-hooks-sdk extra (requirements-hooks.txt); ASSERT itself is an optional, untested section",
   "changeType": "New"
 }

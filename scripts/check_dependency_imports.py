@@ -92,6 +92,8 @@ IMPORTS: dict[str, tuple[str, ...]] = {
     # T2-10 Cosmos DB and T2-08 Azure SQL data modules.
     "azure-cosmos": ("azure.cosmos:CosmosClient",),
     "mssql-python": ("mssql_python:connect",),
+    # T5-02 isolated extra (agent-framework/middleware/requirements-hooks.in); not in the root lock.
+    "agent-hooks-sdk": ("agent_hooks:InterceptionEmitter", "agent_hooks:Verdict", "agent_hooks:ApprovalResolution"),
 }
 
 
