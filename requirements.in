@@ -59,3 +59,7 @@ opentelemetry-exporter-otlp==1.45.1
 
 # T1-12: Copilot SDK (preview); base package only, no telemetry extras.
 microsoft-copilot-sdk==2.0.14
+
+# T2-08 Azure SQL (Entra-only) and T2-10 Cosmos DB NoSQL data modules.
+azure-cosmos==4.17.1
+mssql-python==1.19.0

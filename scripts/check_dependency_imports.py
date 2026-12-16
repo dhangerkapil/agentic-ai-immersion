@@ -83,6 +83,15 @@ IMPORTS: dict[str, tuple[str, ...]] = {
         "opentelemetry.exporter.otlp.proto.grpc.trace_exporter",
         "opentelemetry.exporter.otlp.proto.http.trace_exporter",
     ),
+    # T1-12 Copilot SDK notebook (agent-framework/agents/10-copilot-sdk-agent.ipynb).
+    "microsoft-copilot-sdk": (
+        "copilot:CopilotClient",
+        "copilot:RuntimeConnection",
+        "copilot.rpc:PermissionDecisionReject",
+    ),
+    # T2-10 Cosmos DB and T2-08 Azure SQL data modules.
+    "azure-cosmos": ("azure.cosmos:CosmosClient",),
+    "mssql-python": ("mssql_python:connect",),
 }
 
 
