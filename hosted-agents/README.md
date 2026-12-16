@@ -28,7 +28,7 @@ single, generic FSI scenario — **employee benefits**. You supply the agent cod
 
 ## Prerequisites
 
-- An existing **Microsoft Foundry project** in a supported Azure region with `gpt-6.2-sol`
+- An existing **Microsoft Foundry project** in a supported Azure region with `gpt-6.1-sol`
    (or another GPT 6.1 or later chat model) deployed.
 - **Azure CLI 2.80+** and the current **Azure Developer CLI (`azd`)**, signed in to the tenant and
    subscription that own the project.
@@ -37,8 +37,10 @@ single, generic FSI scenario — **employee benefits**. You supply the agent cod
 - **Python 3.13+** locally. These checked-in manifests and remote builds are validated with the
    Foundry `python_3_13` hosted runtime.
 - A repo-root `.env` containing `FOUNDRY_PROJECT_ENDPOINT` and
-   `AZURE_AI_MODEL_DEPLOYMENT_NAME=gpt-6.2-sol`. No API key is required; the code uses
+   `AZURE_AI_MODEL_DEPLOYMENT_NAME=gpt-6.1-sol`. No API key is required; the code uses
    `DefaultAzureCredential`.
+
+> Known issue (2026-12-15): GPT 6.2 models can return empty output through the Foundry project Responses route that hosted agents use ([azure-sdk-for-python #49169](https://github.com/Azure/azure-sdk-for-python/issues/49169)), so the interim default is `gpt-6.1-sol` (GA version 2026-09-29), read from `.env`. Keep any `gpt-6.2` deployments; switch back only after a project-route test of 6.2 returns text.
 
 ## Run locally
 
@@ -117,12 +119,12 @@ directory already has an initialized `azd` environment, skip `azd ai agent init`
 
 ```powershell
 Push-Location hosted-agents/benefits-review-invocations
-azd ai agent init --no-prompt --project-id $ProjectResourceId --agent-name benefits-review-invocations --model-deployment gpt-6.2-sol --protocol invocations --deploy-mode code --runtime python_3_13 --entry-point main.py --dep-resolution remote_build
+azd ai agent init --no-prompt --project-id $ProjectResourceId --agent-name benefits-review-invocations --model-deployment gpt-6.1-sol --protocol invocations --deploy-mode code --runtime python_3_13 --entry-point main.py --dep-resolution remote_build
 azd up
 Pop-Location
 
 Push-Location hosted-agents/benefits-advisor-responses
-azd ai agent init --no-prompt --project-id $ProjectResourceId --agent-name benefits-advisor-responses --model-deployment gpt-6.2-sol --protocol responses --deploy-mode code --runtime python_3_13 --entry-point main.py --dep-resolution remote_build
+azd ai agent init --no-prompt --project-id $ProjectResourceId --agent-name benefits-advisor-responses --model-deployment gpt-6.1-sol --protocol responses --deploy-mode code --runtime python_3_13 --entry-point main.py --dep-resolution remote_build
 azd up
 Pop-Location
 ```

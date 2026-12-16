@@ -17,9 +17,9 @@ services:
             deployments:
                 - model:
                     format: OpenAI
-                    name: gpt-6.2-sol
-                    version: "2026-11-17"
-                  name: gpt-6.2-sol
+                    name: gpt-6.1-sol
+                    version: "2026-09-29"
+                  name: gpt-6.1-sol
                   sku:
                     capacity: 100
                     name: GlobalStandard

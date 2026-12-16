@@ -35,7 +35,7 @@ python hosted-agents/benefits-advisor-responses/provision_skills.py
 Push-Location hosted-agents/benefits-advisor-responses
 
 # First deployment in this directory only. Skip init when the azd environment is already configured.
-azd ai agent init --no-prompt --project-id $ProjectResourceId --agent-name benefits-advisor-responses --model-deployment gpt-6.2-sol --protocol responses --deploy-mode code --runtime python_3_13 --entry-point main.py --dep-resolution remote_build
+azd ai agent init --no-prompt --project-id $ProjectResourceId --agent-name benefits-advisor-responses --model-deployment gpt-6.1-sol --protocol responses --deploy-mode code --runtime python_3_13 --entry-point main.py --dep-resolution remote_build
 azd up
 
 Pop-Location
@@ -43,7 +43,7 @@ Pop-Location
 
 Wait until the new version is **`active`** before testing. The source ZIP must contain `main.py`,
 `requirements.txt`, and `skills/*/SKILL.md` at its root. The deployment environment must contain
-`AZURE_AI_MODEL_DEPLOYMENT_NAME=gpt-6.2-sol`, `TOOLBOX_NAME=benefits-advisor-tools`, and
+`AZURE_AI_MODEL_DEPLOYMENT_NAME=gpt-6.1-sol`, `TOOLBOX_NAME=benefits-advisor-tools`, and
 `SKILL_NAMES=cost-analysis-methodology,regulatory-guidance`.
 
 ## Test the Azure deployment

@@ -28,7 +28,7 @@ checked-in name `benefits-review-invocations` with Python 3.13 remote build and 
 Push-Location hosted-agents/benefits-review-invocations
 
 # First deployment in this directory only. Skip init when the azd environment is already configured.
-azd ai agent init --no-prompt --project-id $ProjectResourceId --agent-name benefits-review-invocations --model-deployment gpt-6.2-sol --protocol invocations --deploy-mode code --runtime python_3_13 --entry-point main.py --dep-resolution remote_build
+azd ai agent init --no-prompt --project-id $ProjectResourceId --agent-name benefits-review-invocations --model-deployment gpt-6.1-sol --protocol invocations --deploy-mode code --runtime python_3_13 --entry-point main.py --dep-resolution remote_build
 azd up
 
 Pop-Location

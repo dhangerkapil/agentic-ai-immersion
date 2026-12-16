@@ -10,10 +10,12 @@ deployed by automation. No one deploys from their laptop.
 > **Scope:** a **single-project (dev)** deploy pipeline, with **test/prod promotion
 > documented as a reference**. Status: the code-deploy, rollback and hosted smoke paths are
 > unit-tested offline, and a live run on 2026-12-15 (in an earlier workshop project, with a model
-> older than the workshop's current `gpt-6.2-sol` default) reached an active version, routed 100% of
+> older than the workshop's model floor) reached an active version, routed 100% of
 > traffic to it and passed the hosted smoke test. On that run's host the SDK upload was reset, so the
-> identical multipart request was sent with `curl`. A rerun with `gpt-6.2-sol` is pending, and
+> identical multipart request was sent with `curl`. A tool-free rerun with `gpt-6.1-sol` on the primary workshop project (same `curl` upload) passed the same steps later that day, and
 > the GitHub workflows themselves were not run.
+
+> Known issue (2026-12-15): GPT 6.2 models can return empty output through the Foundry project Responses route that hosted agents use ([azure-sdk-for-python #49169](https://github.com/Azure/azure-sdk-for-python/issues/49169)), so the interim default is `gpt-6.1-sol` (GA version 2026-09-29), read from `.env`.
 
 ## Why GitOps for agents?
 
@@ -79,7 +81,7 @@ The agent connects to the Toolbox named in `TOOLBOX_NAME` (the sample `.env.exam
 line is not enough, because the root `.env` value (`benefits-advisor-tools`) would then be used.
 
 The `infra/environments/*.parameters.json` files are placeholders: set `foundryAccountName` to your own
-Foundry account, in a region that offers `gpt-6.2-sol` (the workshop uses eastus).
+Foundry account, in a region that offers `gpt-6.1-sol` (the workshop uses eastus; `main.bicep` deploys version 2026-09-29 as DataZoneStandard).
 
 Run the container locally: `pip install -r requirements.txt && python src/agents/agent.py`
 (serves the Responses protocol on port 8088).

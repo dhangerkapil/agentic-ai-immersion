@@ -1,7 +1,7 @@
 {
   "name": "benefits-concierge",
   "displayName": "Employee Benefits Concierge",
-  "model": "gpt-6.2-sol",
+  "model": "gpt-6.1-sol",
   "temperature": 0.2,
   "protocol": "responses",
   "description": "Employee benefits concierge agent, operated end-to-end via GitOps."
