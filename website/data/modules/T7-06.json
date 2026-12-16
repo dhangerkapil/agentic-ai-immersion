@@ -1,17 +1,15 @@
 {
   "id": "T7-06",
-  "title": "Foundry Local",
+  "title": "Foundry Local (doc only)",
   "track": "T7",
   "block": "T7-elective",
   "tier": "elective",
-  "status": "ga",
+  "status": "mixed",
   "availability": "planned",
   "level": 300,
   "timeMinutes": 30,
-  "notebooks": [
-    "models-and-multimodal/5-foundry-local.ipynb"
-  ],
-  "fsiScenario": "Offline branch assistant",
+  "notebooks": [],
+  "fsiScenario": "Offline branch assistant with on-device PII redaction",
   "igniteIds": [
     "A1047",
     "BRK255",
@@ -19,17 +17,24 @@
   ],
   "codeSources": [
     {
-      "label": "foundry-samples",
+      "label": "Learn: Get started with Foundry Local",
+      "url": "https://learn.microsoft.com/azure/foundry-local/get-started"
+    },
+    {
+      "label": "foundry-samples (python/foundry-local/native-chat-completions)",
       "url": "https://github.com/microsoft-foundry/foundry-samples"
     }
   ],
-  "requires": [],
+  "requires": [
+    "RC-PYTHON",
+    "RC-LOCAL-MODEL"
+  ],
   "dependencies": [
     "T0-01"
   ],
   "lastValidated": null,
   "docPath": "/docs/workshop-guide/models-and-multimodal/t7-06",
-  "statusNote": "GA SDK",
-  "tierNote": "",
-  "changeType": "New"
+  "statusNote": "Design walkthrough; SDK preview (BRK255), Foundry Local on Azure Local GA (BRK442)",
+  "tierNote": "runs on the learner's device; model download, no Azure cost",
+  "changeType": "New (doc only)"
 }
