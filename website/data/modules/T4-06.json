@@ -5,11 +5,11 @@
   "block": "T4-core",
   "tier": "core",
   "status": "mixed",
-  "availability": "planned",
+  "availability": "available",
   "level": 300,
   "timeMinutes": 30,
   "notebooks": [
-    "observability-and-evaluations/10-insights-and-optimizer.ipynb"
+    "observability-and-evaluations/10-agent-insights-and-optimizer-loop.ipynb"
   ],
   "fsiScenario": "Optimize a disputes agent's instructions and tools against a rubric",
   "igniteIds": [
@@ -27,13 +27,24 @@
       "url": "https://github.com/microsoft/ignite26-LAB663"
     }
   ],
-  "requires": [],
+  "requires": [
+    "RC-PYTHON",
+    "RC-PINS",
+    "RC-ENV",
+    "RC-AZURE-LOGIN",
+    "RC-FOUNDRY-ENDPOINT",
+    "RC-MODEL-CHAT",
+    "RC-RBAC",
+    "RC-APP-INSIGHTS",
+    "RC-STORAGE-NETWORK",
+    "RC-PREVIEW"
+  ],
   "dependencies": [
     "T0-01"
   ],
   "lastValidated": null,
   "docPath": "/docs/workshop-guide/evaluate-observe-improve/t4-06",
-  "statusNote": "GA per SDK, preview per Learn",
+  "statusNote": "Source implemented; live validation pending. Insights GA; optimizer and handoff labeled Preview where SDK/Learn disagree.",
   "tierNote": "",
   "changeType": "New"
 }

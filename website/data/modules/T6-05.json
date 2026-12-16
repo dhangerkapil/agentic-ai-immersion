@@ -5,7 +5,7 @@
   "block": "T6-core",
   "tier": "core",
   "status": "preview",
-  "availability": "planned",
+  "availability": "available",
   "level": 300,
   "timeMinutes": 30,
   "notebooks": [
@@ -26,21 +26,27 @@
       "url": "https://github.com/microsoft/ignite26-THR979"
     },
     {
-      "label": "Agent-Cost-Math",
-      "url": "https://github.com/julianamarialop/Agent-Cost-Math"
-    },
-    {
       "label": "Microsoft Learn: Foundry documentation",
       "url": "https://learn.microsoft.com/azure/ai-foundry/"
     }
   ],
-  "requires": [],
+  "requires": [
+    "RC-PYTHON",
+    "RC-PINS",
+    "RC-ENV",
+    "RC-AZURE-LOGIN",
+    "RC-FOUNDRY-ENDPOINT",
+    "RC-MODEL-CHAT",
+    "RC-RBAC",
+    "RC-REGION-QUOTA",
+    "RC-PREVIEW"
+  ],
   "dependencies": [
     "T0-01"
   ],
   "lastValidated": null,
   "docPath": "/docs/workshop-guide/ship-and-operate/t6-05",
-  "statusNote": "Preview",
+  "statusNote": "Source implemented; live validation pending. Preview controls are read-only; local thresholds do not enforce a budget. Default rates are illustrative.",
   "tierNote": "",
   "changeType": "New"
 }

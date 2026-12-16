@@ -5,7 +5,7 @@
   "block": "T4-core",
   "tier": "core",
   "status": "preview",
-  "availability": "planned",
+  "availability": "available",
   "level": 300,
   "timeMinutes": 30,
   "notebooks": [
@@ -29,13 +29,22 @@
       "url": "https://github.com/microsoft/MicroHack"
     }
   ],
-  "requires": [],
+  "requires": [
+    "RC-PYTHON",
+    "RC-PINS",
+    "RC-ENV",
+    "RC-AZURE-LOGIN",
+    "RC-FOUNDRY-ENDPOINT",
+    "RC-MODEL-CHAT",
+    "RC-RBAC",
+    "RC-PREVIEW"
+  ],
   "dependencies": [
     "T0-01"
   ],
   "lastValidated": null,
   "docPath": "/docs/workshop-guide/evaluate-observe-improve/t4-03",
-  "statusNote": "Decision judge preview",
+  "statusNote": "Preview. New notebook content complete; cloud execution pending. Optional Decision judge requires a separate deployment.",
   "tierNote": "",
   "changeType": "New"
 }

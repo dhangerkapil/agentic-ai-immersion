@@ -12,7 +12,8 @@
     "observability-and-evaluations/1-telemetry.ipynb",
     "agent-framework/observability/1-agent-with-foundry-tracing.ipynb",
     "agent-framework/observability/2-azure-ai-agent-observability.ipynb",
-    "agent-framework/observability/3-workflow-observability.ipynb"
+    "agent-framework/observability/3-workflow-observability.ipynb",
+    "observability-and-evaluations/6-external-agents-and-cross-runtime-tracing.ipynb"
   ],
   "fsiScenario": "Trace an advisory agent across Foundry, Agent Framework and Azure Monitor",
   "igniteIds": [
@@ -53,7 +54,7 @@
   ],
   "lastValidated": null,
   "docPath": "/docs/workshop-guide/evaluate-observe-improve/t4-01",
-  "statusNote": "Distro GA; some features preview",
+  "statusNote": "External registration GA; cross-runtime views Preview. New notebook6 live verification pending; portal ingestion is separate.",
   "tierNote": "",
   "changeType": "Upgrade + New"
 }

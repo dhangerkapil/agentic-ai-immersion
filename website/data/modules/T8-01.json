@@ -13,14 +13,19 @@
   ],
   "fsiScenario": "Your own FSI use case, turned into a First / Then / Next roadmap",
   "igniteIds": [],
-  "codeSources": [],
+  "codeSources": [
+    {
+      "label": "Azure AI Projects SDK samples",
+      "url": "https://github.com/Azure/azure-sdk-for-python/tree/main/sdk/ai/azure-ai-projects/samples"
+    }
+  ],
   "requires": [],
   "dependencies": [
     "T0-01"
   ],
   "lastValidated": null,
   "docPath": "/docs/workshop-guide/bring-your-own-use-case/t8-01",
-  "statusNote": "GA",
+  "statusNote": "Planning exercise; generated pilot execution is validated separately.",
   "tierNote": "",
   "changeType": "Upgrade"
 }
