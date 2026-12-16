@@ -59,35 +59,37 @@ export default function Report() {
           Overall: <strong>{totalDone}</strong> of {totalScope} modules in scope done ({pct(totalDone, totalScope)}%). Skipped modules are
           out of scope.
         </p>
-        <table className="aai-table">
-          <thead>
-            <tr>
-              <th scope="col">Track</th>
-              <th scope="col">Done</th>
-              <th scope="col">In progress</th>
-              <th scope="col">Blocked</th>
-              <th scope="col">Skipped</th>
-              <th scope="col">Completion</th>
-            </tr>
-          </thead>
-          <tbody>
-            {rows.map(({t, counts, inScope, percent}) => (
-              <tr key={t.id}>
-                <th scope="row"><Link to={t.docPath}>{t.id} {t.name}</Link></th>
-                <td>{counts.done}/{inScope}</td>
-                <td>{counts['in-progress']}</td>
-                <td>{counts.blocked}</td>
-                <td>{counts.skipped}</td>
-                <td>
-                  <div className="aai-bar" role="img" aria-label={`${percent}% complete`}>
-                    <span style={{width: `${percent}%`}} />
-                  </div>
-                  <span className="aai-muted"> {percent}%</span>
-                </td>
+        <div className="aai-report__table-scroll" role="region" aria-labelledby="completion" tabIndex={0}>
+          <table className="aai-table">
+            <thead>
+              <tr>
+                <th scope="col">Track</th>
+                <th scope="col">Done</th>
+                <th scope="col">In progress</th>
+                <th scope="col">Blocked</th>
+                <th scope="col">Skipped</th>
+                <th scope="col">Completion</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {rows.map(({t, counts, inScope, percent}) => (
+                <tr key={t.id}>
+                  <th scope="row"><Link to={t.docPath}>{t.id} {t.name}</Link></th>
+                  <td>{counts.done}/{inScope}</td>
+                  <td>{counts['in-progress']}</td>
+                  <td>{counts.blocked}</td>
+                  <td>{counts.skipped}</td>
+                  <td>
+                    <div className="aai-bar" role="img" aria-label={`${percent}% complete`}>
+                      <span style={{width: `${percent}%`}} />
+                    </div>
+                    <span className="aai-muted"> {percent}%</span>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
 
         <h2 id="blocked">Blocked items</h2>
         {blocked.length ? (

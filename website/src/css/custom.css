@@ -170,6 +170,7 @@
 .aai-progress--skipped, .aai-progress--not-started { color: var(--aai-grey-600); }
 
 /* Report */
+.aai-report__table-scroll { max-width: 100%; overflow-x: auto; }
 .aai-bar { display: inline-block; width: 8rem; height: 0.7rem; background: var(--aai-grey-100); border: 1px solid #9a9a9a; border-radius: 4px; vertical-align: middle; overflow: hidden; }
 .aai-bar span { display: block; height: 100%; background: var(--ifm-color-primary); }
 .aai-roadmap { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1rem; }
@@ -180,6 +181,10 @@
 
 @media print {
   .aai-noprint, .navbar, .footer { display: none !important; }
+  .aai-report__table-scroll { overflow: visible; }
+  .aai-report__table-scroll .aai-table { table-layout: fixed; }
+  .aai-report__table-scroll th, .aai-report__table-scroll td { padding: 0.35rem; overflow-wrap: anywhere; }
+  .aai-report__table-scroll .aai-bar { max-width: 100%; }
 }
 
 /* WCAG 1.4.1 (axe link-in-text-block): links inside running text are underlined, so they don't rely on colour alone.
