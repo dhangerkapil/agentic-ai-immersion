@@ -287,11 +287,11 @@ story.append(Paragraph("Readiness, Permissions &amp; Optional Modules", Paragrap
 
 story.extend(section_bar("Foundry Project &amp; Model Deployments", MS_AMBER))
 story.append(Paragraph(
-    "Every notebook authenticates with <font face='Courier'>DefaultAzureCredential</font> &mdash; "
-    "<b>no API keys</b>. Before Day 1:", styles["body"]))
+    "Notebooks use your <font face='Courier'>az login</font> session "
+    "(<font face='Courier'>AzureCliCredential</font>); hosted code a managed identity. <b>No API keys.</b>", styles["body"]))
 story.append(bullets([
-    "Create a Foundry resource at <font face='Courier'>ai.azure.com</font> → <b>Create project</b> (region "
-    "such as East&nbsp;US&nbsp;2 recommended for model availability).",
+    "Create a Foundry resource at <font face='Courier'>ai.azure.com</font> → <b>Create project</b> (a region "
+    "such as East&nbsp;US that offers the GPT 6.1 models).",
     "Deploy <font face='Courier'>gpt-6.1-sol</font> (default, light and agentic roles) and "
     "<font face='Courier'>text-embedding-3-large</font> under <b>Models + endpoints</b>; wait for status "
     "<i>Succeeded</i>. Claude modules also need <font face='Courier'>claude-sonnet-5-5</font>.",
@@ -329,9 +329,10 @@ left_col.append(Spacer(1, 6))
 left_col.extend(section_bar("Verify Your Setup", MS_GREEN))
 left_col.append(bullets([
     "<font face='Courier'>pip install --require-hashes -r requirements.txt</font> completes without errors.",
-    "<font face='Courier'>az account show</font> returns the subscription with your Foundry project.",
-    "<font face='Courier'>scripts/Test-WorkshopReadiness.ps1</font> (or notebook T0-01) reports your modules "
-    "as ready. A 401/403 means roles are still propagating &mdash; wait and retry.",
+    "<font face='Courier'>az login --tenant &lt;tenant&gt;</font>; <font face='Courier'>az account show</font> "
+    "shows your project's subscription.",
+    "<font face='Courier'>scripts/Test-WorkshopReadiness.ps1</font> (or T0-01) reports ready. On a 401/403, "
+    "check tenant, identity, roles and network; retry only for a grant under 15 min old.",
 ], color=MS_GREEN))
 
 right_col = []

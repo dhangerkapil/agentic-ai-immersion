@@ -46,7 +46,7 @@ Every module has a JSON record in `website/data/modules/<ID>.json` and a page in
    ```
 
    This creates the JSON record with `availability: planned` and a page stub, and never overwrites an existing file. Then update the block's `timeMinutes` in `website/data/tracks.json`. IDs are stable: never renumber or reuse one.
-2. **Write the lesson.** Use a fictional FSI scenario. Authenticate with Entra ID (`AzureCliCredential` or `DefaultAzureCredential`), never API keys. Read every endpoint and model name from `.env` (models must be GPT 6.1 or later, or Claude 5.5 or later), and add any new key to `.env.example` in its track's section. Make optional prerequisites print SKIP instead of failing. Clear notebook outputs before you commit.
+2. **Write the lesson.** Use a fictional FSI scenario. Authenticate with Entra ID (`AzureCliCredential` in notebooks, `DefaultAzureCredential` or `ManagedIdentityCredential` in hosted code), never API keys. Read every endpoint and model name from `.env` (models must be GPT 6.1 or later, or Claude 5.5 or later), and add any new key to `.env.example` in its track's section. Make optional prerequisites print SKIP instead of failing. Clear notebook outputs before you commit.
 3. **Fill in the record.** Set `requires` to the readiness check IDs the module needs, add `codeSources`, and add the page's **Troubleshooting & cleanup** with cost notes. Set `availability: available` only when the lesson runs end to end; `lastValidated` is set by the validation run, not by hand.
 4. **Run the checks:**
 

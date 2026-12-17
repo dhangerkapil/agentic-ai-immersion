@@ -39,7 +39,7 @@ The site is built from [`website/`](website/README.md) and published to GitHub P
 
    The lock file pins every package with hashes. Do not install `agent-framework` 1.26.1 or 1.26.2 ([GHSA-764m-3ppc-5m73](https://github.com/advisories/GHSA-764m-3ppc-5m73)).
 
-2. **Sign in with Entra ID.** `az login --tenant <your-tenant-id>`. Every notebook uses `AzureCliCredential` or `DefaultAzureCredential`; the workshop uses no API keys.
+2. **Sign in with Entra ID.** `az login --tenant <your-tenant-id>`. Notebooks use your `az login` session through `AzureCliCredential`; hosted code uses a managed identity. The workshop uses no API keys.
 
 3. **Configure.** Copy [`.env.example`](.env.example) to `.env` and fill in the required sections (identity, Foundry project, model roles). Optional keys left blank make their lesson print SKIP instead of failing.
 

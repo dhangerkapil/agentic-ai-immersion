@@ -39,18 +39,69 @@ Versions are pinned with hashes in `requirements.txt`; install with `pip install
 
 ### Authentication Pattern
 
-Always use `DefaultAzureCredential`. The project endpoint is in `.env` as `FOUNDRY_PROJECT_ENDPOINT`:
+Entra ID only, never API keys. Pick the credential by where the code runs:
+
+- **Notebooks** (run after `az login`): synchronous `AzureCliCredential`, with the tenant from `.env`. Load the repo-root `.env` first.
+- **Hosted code** (hosted agents, AgentOps, Functions, durable workers): `DefaultAzureCredential` or `ManagedIdentityCredential`.
+
+Notebook setup with the Foundry SDK (`azure-ai-agents/1-basics.ipynb`):
 
 ```python
-from azure.identity import DefaultAzureCredential
-from azure.ai.projects import AIProjectClient
+import os
 
-project_client = AIProjectClient(
-    endpoint=os.environ["FOUNDRY_PROJECT_ENDPOINT"],
-    credential=DefaultAzureCredential(),
+from azure.ai.projects import AIProjectClient
+from azure.ai.projects.models import PromptAgentDefinition
+from azure.identity import AzureCliCredential
+from dotenv import find_dotenv, load_dotenv
+
+load_dotenv(find_dotenv())
+
+credential = AzureCliCredential(process_timeout=120, tenant_id=os.environ.get("AZURE_TENANT_ID"))
+project_client = AIProjectClient(endpoint=os.environ["FOUNDRY_PROJECT_ENDPOINT"], credential=credential)
+
+agent = project_client.agents.create_version(
+    agent_name="contoso-advisor",
+    definition=PromptAgentDefinition(
+        model=os.environ["AZURE_AI_MODEL_DEPLOYMENT_NAME"],
+        instructions="You are a Contoso Bank advisor.",
+    ),
 )
-agents_client = project_client.agents  # access agents via project client
+openai_client = project_client.get_openai_client(agent_name=agent.name)
 ```
+
+Notebook setup with Agent Framework (`agent-framework/agents/azure-ai-agents/1-azure-ai-basic.ipynb`):
+
+```python
+import os
+
+from agent_framework import Agent
+from agent_framework.foundry import FoundryChatClient
+from azure.identity import AzureCliCredential
+from dotenv import find_dotenv, load_dotenv
+
+load_dotenv(find_dotenv())
+
+credential = AzureCliCredential(process_timeout=90, tenant_id=os.environ.get("AZURE_TENANT_ID"))
+client = FoundryChatClient(
+    credential=credential,
+    project_endpoint=os.environ["FOUNDRY_PROJECT_ENDPOINT"],
+    model=os.environ["AZURE_AI_MODEL_DEPLOYMENT_NAME"],
+)
+agent = Agent(client=client, name="ContosoBankAdvisor", instructions="You are a Contoso Bank advisor.")
+```
+
+Other current patterns, each shown in a notebook:
+
+| Pattern | Where |
+|---------|-------|
+| `FoundryAgent(project_endpoint=..., agent_name=...)` to use an existing Foundry agent from Agent Framework | `agent-framework/agents/azure-ai-agents/3-azure-ai-with-existing-ai-agent.ipynb` |
+| `client.get_mcp_tool(name=..., url=...)` for hosted MCP (`mcp` 2.x is pinned) | `agent-framework/agents/azure-ai-agents/8-azure-ai-with-hosted-mcp.ipynb` |
+| `FoundryToolbox(credential)` from `agent_framework_foundry_hosting` in hosted agents | `hosted-agents/benefits-advisor-responses/main.py`, `AgentOps/src/agents/agent.py` |
+| `project_client.toolboxes.create_version(...)` with `MCPTool` | `azure-ai-agents/20-toolboxes.ipynb` |
+| `project_client.skills.create(...)` (project skills) | `azure-ai-agents/19-copilot-harness-prompt-agent.ipynb` |
+| `project_client.evaluators.create_version(...)` (custom evaluators) | `observability-and-evaluations/7-evaluators-rubrics-decision-judge.ipynb` |
+
+Use `.beta.*` only where the SDK still has it.
 
 ### Environment Variables
 
@@ -154,7 +205,7 @@ Skills are domain-specific knowledge packages. Each has a `SKILL.md` with YAML f
 | `azure-ai-projects-py` | **Recommended** — AIProjectClient for agents, evals, connections | All notebooks |
 | `agent-framework-azure-ai-py` | Agent Framework with AzureAIAgentsProvider | `agent-framework/` |
 | `azure-search-documents-py` | AI Search SDK for vector/hybrid/agentic retrieval | `azure-ai-agents/5-agents-aisearch.ipynb` |
-| `azure-identity-py` | DefaultAzureCredential authentication | All notebooks |
+| `azure-identity-py` | Entra ID credentials (`AzureCliCredential` in notebooks) | All notebooks |
 
 ### Core Skills (`.github/skills/`)
 
@@ -212,18 +263,7 @@ Pre-configured Model Context Protocol servers in `.vscode/mcp.json`:
 
 ### Authentication Pattern
 
-Always use `DefaultAzureCredential` for production:
-
-```python
-from azure.identity import DefaultAzureCredential
-from azure.ai.projects import AIProjectClient
-
-credential = DefaultAzureCredential()
-client = AIProjectClient(
-    endpoint="https://<resource>.services.ai.azure.com/api/projects/<project>",
-    credential=credential
-)
-```
+Notebooks use synchronous `AzureCliCredential` after `az login`; hosted code uses `DefaultAzureCredential` or `ManagedIdentityCredential`. See the runnable setup under [Authentication Pattern](#authentication-pattern) above.
 
 ### Environment Variables
 
@@ -299,7 +339,7 @@ assert result == expected
 
 ### Do
 
-- ✅ Use `DefaultAzureCredential` for authentication
+- ✅ Use Entra ID auth: `AzureCliCredential` in notebooks, `DefaultAzureCredential` or `ManagedIdentityCredential` in hosted code
 - ✅ Use async/await for all Azure SDK operations
 - ✅ Write tests before or alongside implementation
 - ✅ Keep functions small and focused
