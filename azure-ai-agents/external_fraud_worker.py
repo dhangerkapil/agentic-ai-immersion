@@ -48,7 +48,7 @@ def main():
     assert set(envelope) == {'agent_name', 'run_id', 'carrier', 'payment'}
     assert envelope['agent_name'].startswith('aai-external-')
     connection_string = os.environ.get('APPLICATIONINSIGHTS_CONNECTION_STRING')
-    credential = AzureCliCredential() if connection_string else None
+    credential = AzureCliCredential(tenant_id=os.getenv('AZURE_TENANT_ID') or os.getenv('TENANT_ID', ''), process_timeout=90) if connection_string else None
     memory = InMemorySpanExporter()
     provider = TracerProvider(resource=Resource.create({'service.name': 'aai-fraud-worker'}))
     trace.set_tracer_provider(provider)
