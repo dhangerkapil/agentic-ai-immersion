@@ -43,9 +43,9 @@
   "dependencies": [
     "T0-01"
   ],
-  "lastValidated": null,
+  "lastValidated": "2026-12-16",
   "docPath": "/docs/workshop-guide/orchestrate-and-connect/t3-05",
-  "statusNote": "External registration GA in SDK 2.12; metadata only, no hosted invocation endpoint. The recorded live validation used the previous workshop environment. The new primary environment has not yet been validated for this module.",
+  "statusNote": "External registration is GA in SDK 2.12. This exercise registers metadata and links traces from two local processes.",
   "tierNote": "App Insights",
   "changeType": "New"
 }

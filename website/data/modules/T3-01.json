@@ -46,9 +46,9 @@
   "dependencies": [
     "T0-01"
   ],
-  "lastValidated": null,
+  "lastValidated": "2026-12-16",
   "docPath": "/docs/workshop-guide/orchestrate-and-connect/t3-01",
-  "statusNote": "Toolbox CRUD GA; tool search treated Preview because the pinned SDK sample still labels it preview; control-plane tool policy preview. The recorded live validation used the previous workshop environment. The new primary environment has not yet been validated for this module.",
+  "statusNote": "Toolbox CRUD is GA. The SDK sample marks tool search as Preview. Control-plane tool policy is also in Preview.",
   "tierNote": "",
   "changeType": "New"
 }

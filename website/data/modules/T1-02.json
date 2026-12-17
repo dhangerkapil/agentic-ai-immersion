@@ -55,7 +55,7 @@
   ],
   "lastValidated": null,
   "docPath": "/docs/workshop-guide/build-agents-and-tools/t1-02",
-  "statusNote": "GA (shell preview). The recorded live validation used the previous workshop environment. The new primary environment has not yet been validated for this module.",
+  "statusNote": "GA (shell preview). The tools tour passed its function check. Code Interpreter and optional tools need separate validation.",
   "tierNote": "",
   "changeType": "Upgrade + New"
 }

@@ -52,7 +52,7 @@
   "dependencies": [
     "T0-01"
   ],
-  "lastValidated": "2026-12-15",
+  "lastValidated": null,
   "docPath": "/docs/workshop-guide/models-and-multimodal/t7-05",
   "statusNote": "GA (GPT Live, handoff and SIP preview; not used)",
   "tierNote": "",

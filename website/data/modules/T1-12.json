@@ -35,9 +35,9 @@
   "dependencies": [
     "T0-01"
   ],
-  "lastValidated": null,
+  "lastValidated": "2026-12-16",
   "docPath": "/docs/workshop-guide/build-agents-and-tools/t1-12",
-  "statusNote": "Preview: announcement status and Python Alpha classifier conflict. Live Copilot/MCP passed 2026-12-15; OS sandbox isolation NOT TESTED. The recorded live validation used the previous workshop environment. The new primary environment has not yet been validated for this module.",
+  "statusNote": "Preview. The announcement and Python Alpha classifier differ. The two MCP tools passed. OS sandbox isolation was not tested.",
   "tierNote": "",
   "changeType": "New"
 }

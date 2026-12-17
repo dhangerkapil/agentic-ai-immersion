@@ -37,9 +37,9 @@
   "dependencies": [
     "T0-01"
   ],
-  "lastValidated": null,
+  "lastValidated": "2026-12-16",
   "docPath": "/docs/workshop-guide/build-agents-and-tools/t1-11",
-  "statusNote": "GA. The recorded live validation used the previous workshop environment. The new primary environment has not yet been validated for this module.",
+  "statusNote": "GA. The live approval and denial checks passed. Compaction did not trigger.",
   "tierNote": "",
   "changeType": "New"
 }
