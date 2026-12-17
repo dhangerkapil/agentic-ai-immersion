@@ -1,0 +1,68 @@
+<!--
+  T5-04 AI gateway: MCP server route with a tool allow-list.
+  Adapted from emilielundblad/ignite26-many-domain-agents infra/policies/mcp-server.xml
+  (MIT, commit d2abdc2), with the domain app-role fragment replaced by a tool allow-list.
+
+  - Every request needs an Entra token for the gateway app (401 without one).
+  - tools/list passes: Foundry Agent Service lists tools when a run starts, and an HTTP
+    error there fails the whole run.
+  - tools/call for a tool that is not in {{aai-mcp-allowed-tools}} gets a JSON-RPC
+    isError result (not an HTTP 403), so the agent can explain the refusal.
+  - llm-content-safety checks tool arguments with Prompt Shields.
+  - Never read context.Response.Body in MCP policies: it buffers and breaks streaming.
+
+  https://learn.microsoft.com/azure/api-management/secure-mcp-servers
+-->
+<policies>
+	<inbound>
+		<base />
+		<validate-azure-ad-token tenant-id="{{aai-tenant-id}}" header-name="Authorization" failed-validation-httpcode="401" failed-validation-error-message="Unauthorized: a Microsoft Entra token for the MCP gateway is required.">
+			<audiences>
+				<audience>api://{{aai-mcp-gateway-app-id}}</audience>
+			</audiences>
+		</validate-azure-ad-token>
+		<set-variable name="aai-mcp-method" value="@{
+			if (!context.Request.Method.Equals(&quot;POST&quot;)) { return &quot;stream&quot;; }
+			try { var b = context.Request.Body?.As&lt;JObject&gt;(preserveContent: true); return (string)(b?[&quot;method&quot;] ?? &quot;&quot;); }
+			catch { return &quot;&quot;; }
+		}" />
+		<set-variable name="aai-mcp-tool" value="@{
+			if (!context.Request.Method.Equals(&quot;POST&quot;)) { return &quot;&quot;; }
+			try { var b = context.Request.Body?.As&lt;JObject&gt;(preserveContent: true); return (string)(b?[&quot;params&quot;]?[&quot;name&quot;] ?? &quot;&quot;); }
+			catch { return &quot;&quot;; }
+		}" />
+		<set-variable name="aai-mcp-id" value="@{
+			if (!context.Request.Method.Equals(&quot;POST&quot;)) { return &quot;0&quot;; }
+			try { var b = context.Request.Body?.As&lt;JObject&gt;(preserveContent: true); return (string)(b?[&quot;id&quot;] ?? &quot;0&quot;); }
+			catch { return &quot;0&quot;; }
+		}" />
+		<choose>
+			<when condition="@((string)context.Variables[&quot;aai-mcp-method&quot;] == &quot;tools/call&quot; &amp;&amp; !&quot;{{aai-mcp-allowed-tools}}&quot;.Split(',').Contains((string)context.Variables[&quot;aai-mcp-tool&quot;]))">
+				<return-response>
+					<set-status code="200" reason="OK" />
+					<set-header name="Content-Type" exists-action="override">
+						<value>application/json</value>
+					</set-header>
+					<set-body>@(new JObject(new JProperty(&quot;jsonrpc&quot;, &quot;2.0&quot;), new JProperty(&quot;id&quot;, (string)context.Variables[&quot;aai-mcp-id&quot;]), new JProperty(&quot;result&quot;, new JObject(new JProperty(&quot;isError&quot;, true), new JProperty(&quot;content&quot;, new JArray(new JObject(new JProperty(&quot;type&quot;, &quot;text&quot;), new JProperty(&quot;text&quot;, &quot;Tool not on the gateway allow-list.&quot;))))))).ToString())</set-body>
+				</return-response>
+			</when>
+		</choose>
+		<llm-content-safety backend-id="aai-content-safety" shield-prompt="true">
+			<categories output-type="EightSeverityLevels">
+				<category name="Hate" threshold="4" />
+				<category name="Violence" threshold="4" />
+				<category name="SelfHarm" threshold="4" />
+				<category name="Sexual" threshold="4" />
+			</categories>
+		</llm-content-safety>
+	</inbound>
+	<backend>
+		<base />
+	</backend>
+	<outbound>
+		<base />
+	</outbound>
+	<on-error>
+		<base />
+	</on-error>
+</policies>

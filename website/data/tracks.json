@@ -1,0 +1,199 @@
+{
+  "tracks": [
+    {
+      "id": "T0",
+      "name": "Foundations and readiness",
+      "slug": "foundations",
+      "folder": "00-foundations",
+      "summary": "Check the environment, the pins and the permissions before day one.",
+      "order": 0,
+      "blocks": [
+        {
+          "id": "T0-core",
+          "name": "Core path",
+          "timeMinutes": 30
+        },
+        {
+          "id": "T0-elective",
+          "name": "Electives",
+          "timeMinutes": 30
+        }
+      ]
+    },
+    {
+      "id": "T1",
+      "name": "Build agents and tools",
+      "slug": "build-agents-and-tools",
+      "folder": "01-build-agents-and-tools",
+      "summary": "Create agents with the Foundry SDK and Agent Framework, and give them tools: code, files, web, search and MCP.",
+      "order": 1,
+      "blocks": [
+        {
+          "id": "T1-core",
+          "name": "Core path",
+          "timeMinutes": 340
+        },
+        {
+          "id": "T1-elective",
+          "name": "Electives",
+          "timeMinutes": 90
+        },
+        {
+          "id": "T1-demo",
+          "name": "Instructor demos",
+          "timeMinutes": 20
+        }
+      ]
+    },
+    {
+      "id": "T2",
+      "name": "Knowledge, memory and context",
+      "slug": "knowledge-memory-context",
+      "folder": "02-knowledge-memory-context",
+      "summary": "Ground agents in cited knowledge, memory and enterprise data without leaking customer data.",
+      "order": 2,
+      "blocks": [
+        {
+          "id": "T2-core",
+          "name": "Core path",
+          "timeMinutes": 190
+        },
+        {
+          "id": "T2-elective",
+          "name": "Electives",
+          "timeMinutes": 180
+        },
+        {
+          "id": "T2-demo",
+          "name": "Instructor demos",
+          "timeMinutes": 20
+        }
+      ]
+    },
+    {
+      "id": "T3",
+      "name": "Orchestrate and connect",
+      "slug": "orchestrate-and-connect",
+      "folder": "03-orchestrate-and-connect",
+      "summary": "Combine agents with toolboxes, A2A, workflows, routines and external agents.",
+      "order": 3,
+      "blocks": [
+        {
+          "id": "T3-core",
+          "name": "Core path",
+          "timeMinutes": 230
+        },
+        {
+          "id": "T3-elective",
+          "name": "Electives",
+          "timeMinutes": 30
+        }
+      ]
+    },
+    {
+      "id": "T4",
+      "name": "Evaluate, observe and improve",
+      "slug": "evaluate-observe-improve",
+      "folder": "04-evaluate-observe-improve",
+      "summary": "Trace, evaluate, red-team and optimize agents before a risk committee signs them off.",
+      "order": 4,
+      "blocks": [
+        {
+          "id": "T4-core",
+          "name": "Core path",
+          "timeMinutes": 260
+        }
+      ]
+    },
+    {
+      "id": "T5",
+      "name": "Secure and govern",
+      "slug": "secure-and-govern",
+      "folder": "05-secure-and-govern",
+      "summary": "Guardrails, agent identity, gateways, tool policy, egress control and audit for regulated workloads.",
+      "order": 5,
+      "blocks": [
+        {
+          "id": "T5-core",
+          "name": "Core path",
+          "timeMinutes": 200
+        },
+        {
+          "id": "T5-elective",
+          "name": "Electives",
+          "timeMinutes": 120
+        },
+        {
+          "id": "T5-demo",
+          "name": "Instructor demos",
+          "timeMinutes": 20
+        }
+      ]
+    },
+    {
+      "id": "T6",
+      "name": "Ship and operate",
+      "slug": "ship-and-operate",
+      "folder": "06-ship-and-operate",
+      "summary": "Deploy hosted agents, run CI/CD with evaluation gates, control cost and operate in production.",
+      "order": 6,
+      "blocks": [
+        {
+          "id": "T6-core",
+          "name": "Core path",
+          "timeMinutes": 120
+        },
+        {
+          "id": "T6-elective",
+          "name": "Electives",
+          "timeMinutes": 180
+        },
+        {
+          "id": "T6-demo",
+          "name": "Instructor demos",
+          "timeMinutes": 20
+        }
+      ]
+    },
+    {
+      "id": "T7",
+      "name": "Models and multimodal",
+      "slug": "models-and-multimodal",
+      "folder": "07-models-and-multimodal",
+      "summary": "Pick, route, fine-tune and run models, including voice and local models.",
+      "order": 7,
+      "blocks": [
+        {
+          "id": "T7-core",
+          "name": "Core path",
+          "timeMinutes": 60
+        },
+        {
+          "id": "T7-elective",
+          "name": "Electives",
+          "timeMinutes": 120
+        },
+        {
+          "id": "T7-demo",
+          "name": "Instructor demos",
+          "timeMinutes": 20
+        }
+      ]
+    },
+    {
+      "id": "T8",
+      "name": "Bring your own use case",
+      "slug": "bring-your-own-use-case",
+      "folder": "08-bring-your-own-use-case",
+      "summary": "Turn what you learned into a First / Then / Next roadmap for your own FSI use case.",
+      "order": 8,
+      "blocks": [
+        {
+          "id": "T8-core",
+          "name": "Core path",
+          "timeMinutes": 30
+        }
+      ]
+    }
+  ]
+}

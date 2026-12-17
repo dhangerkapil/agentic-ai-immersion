@@ -1,0 +1,59 @@
+{
+  "id": "T1-09",
+  "title": "Copilot harness prompt agent",
+  "track": "T1",
+  "block": "T1-demo",
+  "tier": "demo",
+  "status": "preview",
+  "availability": "planned",
+  "level": 400,
+  "timeMinutes": 20,
+  "notebooks": [
+    "azure-ai-agents/19-copilot-harness-prompt-agent.ipynb"
+  ],
+  "fsiScenario": "Credit-exception desk analyst with a named approver",
+  "igniteIds": [
+    "A1074",
+    "A861"
+  ],
+  "codeSources": [
+    {
+      "label": "Ignite BRK240 lab repo",
+      "url": "https://github.com/microsoft/ignite26-BRK240"
+    },
+    {
+      "label": "Managed harness",
+      "url": "https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/use-tools-skills-copilot-harness"
+    },
+    {
+      "label": "Ignite BRK240 manifest",
+      "url": "https://github.com/microsoft/ignite26-BRK240/blob/main/src/deal-desk/azure.yaml"
+    },
+    {
+      "label": "Inline skills CRUD",
+      "url": "https://github.com/Azure/azure-sdk-for-python/blob/e5345c9da5382ac718401360bd48bda350e3e3c3/sdk/ai/azure-ai-projects/samples/skills/sample_skills_crud.py"
+    },
+    {
+      "label": "SDK models",
+      "url": "https://github.com/Azure/azure-sdk-for-python/blob/e5345c9da5382ac718401360bd48bda350e3e3c3/sdk/ai/azure-ai-projects/azure/ai/projects/models/_models.py"
+    }
+  ],
+  "requires": [
+    "RC-PYTHON",
+    "RC-PINS",
+    "RC-ENV",
+    "RC-AZURE-LOGIN",
+    "RC-FOUNDRY-ENDPOINT",
+    "RC-MODEL-CHAT",
+    "RC-RBAC",
+    "RC-PREVIEW"
+  ],
+  "dependencies": [
+    "T0-01"
+  ],
+  "lastValidated": null,
+  "docPath": "/docs/workshop-guide/build-agents-and-tools/t1-09",
+  "statusNote": "Preview (azd alpha flag)",
+  "tierNote": "",
+  "changeType": "New"
+}

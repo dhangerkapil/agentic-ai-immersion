@@ -1,0 +1,55 @@
+{
+  "id": "T2-10",
+  "title": "Cosmos DB rerank and MCP",
+  "track": "T2",
+  "block": "T2-elective",
+  "tier": "elective",
+  "status": "mixed",
+  "availability": "available",
+  "level": 300,
+  "timeMinutes": 30,
+  "notebooks": [
+    "knowledge-and-data/7-cosmos-db-rerank-and-mcp.ipynb"
+  ],
+  "fsiScenario": "Dispute-knowledge search with semantic rerank",
+  "igniteIds": [
+    "A102",
+    "A614",
+    "A104",
+    "A648",
+    "A105",
+    "A613",
+    "A519",
+    "A509",
+    "A530"
+  ],
+  "codeSources": [
+    {
+      "label": "Learn: hybrid search in Azure Cosmos DB for NoSQL",
+      "url": "https://learn.microsoft.com/azure/cosmos-db/gen-ai/hybrid-search"
+    },
+    {
+      "label": "Learn: vector search in Azure Cosmos DB for NoSQL",
+      "url": "https://learn.microsoft.com/azure/cosmos-db/nosql/vector-search"
+    }
+  ],
+  "requires": [
+    "RC-PYTHON",
+    "RC-PINS",
+    "RC-ENV",
+    "RC-AZURE-LOGIN",
+    "RC-FOUNDRY-ENDPOINT",
+    "RC-MODEL-CHAT",
+    "RC-MODEL-EMBEDDING",
+    "RC-RBAC",
+    "RC-COSMOS"
+  ],
+  "dependencies": [
+    "T0-01"
+  ],
+  "lastValidated": "2026-12-16",
+  "docPath": "/docs/workshop-guide/knowledge-memory-context/t2-10",
+  "statusNote": "Vector, full-text and hybrid RRF search; rerank with your chat deployment (built-in semantic reranker preview not used); MCP is a design walkthrough; validated live over a private endpoint (subscription policy disables public network access)",
+  "tierNote": "",
+  "changeType": "New"
+}

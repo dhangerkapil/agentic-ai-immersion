@@ -1,0 +1,48 @@
+{
+  "id": "T7-02",
+  "title": "Decision models",
+  "track": "T7",
+  "block": "T7-core",
+  "tier": "core",
+  "status": "ga",
+  "availability": "available",
+  "level": 300,
+  "timeMinutes": 30,
+  "notebooks": [
+    "models-and-multimodal/1-decision-models.ipynb"
+  ],
+  "fsiScenario": "Card-payment alert gate with calibrated probabilities",
+  "igniteIds": [
+    "A232",
+    "A1077",
+    "A1172"
+  ],
+  "codeSources": [
+    {
+      "label": "MicroHack decision-models challenge (MIT)",
+      "url": "https://github.com/microsoft/MicroHack/tree/main/03-Azure/01-04-AI/14_Decision_Models_Retail_Marketplace"
+    },
+    {
+      "label": "Learn: Decisions API",
+      "url": "https://learn.microsoft.com/azure/foundry/openai/how-to/decisions"
+    }
+  ],
+  "requires": [
+    "RC-PYTHON",
+    "RC-PINS",
+    "RC-ENV",
+    "RC-AZURE-LOGIN",
+    "RC-FOUNDRY-ENDPOINT",
+    "RC-MODEL-CHAT",
+    "RC-REGION-QUOTA",
+    "RC-RBAC"
+  ],
+  "dependencies": [
+    "T0-01"
+  ],
+  "lastValidated": "2026-12-15",
+  "docPath": "/docs/workshop-guide/models-and-multimodal/t7-02",
+  "statusNote": "GA (optional Azure OpenAI Decisions API skipped: its only model is below the GPT 6.1 floor)",
+  "tierNote": "",
+  "changeType": "New"
+}

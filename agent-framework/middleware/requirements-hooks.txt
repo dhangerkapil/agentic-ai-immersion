@@ -1,0 +1,10 @@
+# Hashed lock for requirements-hooks.in (Python 3.13; hashes from PyPI, the win_amd64
+# hash re-checked locally with pip hash). Install with:
+#   pip install --require-hashes --no-deps -r agent-framework/middleware/requirements-hooks.txt
+agent-hooks-sdk==0.1.0b3 \
+    --hash=sha256:92083fc46bea28a868d4440b4be76d1bcb71137b598352b5f8c0a349d2d2e14d \
+    --hash=sha256:910b9cc111109e9013aec511fc83271c4c58d316b73e2b68d24aa05e002eca27 \
+    --hash=sha256:9f1504625ccf8aff3a83c5bb0370221e0c7461e5ebcc37ae2adc98418cebd82a \
+    --hash=sha256:a471666a8f3d995a2b4c831c3790704b14bf5b7d595f82f5009c36ef25d05090 \
+    --hash=sha256:f92903b98196d255e23fd921df7ec957c3fc214461bd590c94aa7eeab9ea7920 \
+    --hash=sha256:5a53fe5aec97ee6b08642398ea0ecc493b8dd7e08272f3927ff6876219fb2fec

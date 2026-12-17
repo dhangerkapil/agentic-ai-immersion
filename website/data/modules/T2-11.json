@@ -1,0 +1,50 @@
+{
+  "id": "T2-11",
+  "title": "Agent Framework threads and Redis history",
+  "track": "T2",
+  "block": "T2-core",
+  "tier": "core",
+  "status": "preview",
+  "availability": "available",
+  "level": 200,
+  "timeMinutes": 50,
+  "notebooks": [
+    "agent-framework/threads/1-custom-chat-message-store-thread.ipynb",
+    "agent-framework/threads/2-redis-chat-message-store-thread.ipynb",
+    "agent-framework/threads/3-suspend-resume-thread.ipynb"
+  ],
+  "fsiScenario": "Distributed customer sessions",
+  "igniteIds": [
+    "A133",
+    "A548",
+    "A549",
+    "A551"
+  ],
+  "codeSources": [
+    {
+      "label": "Agent Framework 1.27 Python samples",
+      "url": "https://github.com/microsoft/agent-framework/tree/python-1.27.0/python/samples/02-agents"
+    }
+  ],
+  "requires": [
+    "RC-PYTHON",
+    "RC-PINS",
+    "RC-ENV",
+    "RC-AZURE-LOGIN",
+    "RC-FOUNDRY-ENDPOINT",
+    "RC-MODEL-CHAT",
+    "RC-REGION-QUOTA",
+    "RC-RBAC",
+    "RC-PREVIEW",
+    "RC-DOCKER",
+    "RC-REDIS"
+  ],
+  "dependencies": [
+    "T0-01"
+  ],
+  "lastValidated": null,
+  "docPath": "/docs/workshop-guide/knowledge-memory-context/t2-11",
+  "statusNote": "Preview for new Redis features",
+  "tierNote": "",
+  "changeType": "Upgrade"
+}

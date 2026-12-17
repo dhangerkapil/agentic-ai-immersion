@@ -1,0 +1,60 @@
+{
+  "id": "T7-05",
+  "title": "Voice and speech",
+  "track": "T7",
+  "block": "T7-elective",
+  "tier": "elective",
+  "status": "mixed",
+  "availability": "available",
+  "level": 300,
+  "timeMinutes": 30,
+  "notebooks": [
+    "models-and-multimodal/4-voice-and-speech.ipynb"
+  ],
+  "fsiScenario": "Card-dispute voice intake with a tool call and a call-QA transcript",
+  "igniteIds": [
+    "A379",
+    "A907",
+    "BRK244",
+    "THR1015",
+    "THRSP1120"
+  ],
+  "codeSources": [
+    {
+      "label": "azure-ai-projects voice agent samples",
+      "url": "https://github.com/Azure/azure-sdk-for-python/tree/main/sdk/ai/azure-ai-projects/samples/agents/voice"
+    },
+    {
+      "label": "Ignite LAB663 lab repo",
+      "url": "https://github.com/microsoft/ignite26-LAB663"
+    },
+    {
+      "label": "Ignite brk301 lab repo",
+      "url": "https://github.com/microsoft/ignite26-brk301"
+    },
+    {
+      "label": "azure-ai-projects samples",
+      "url": "https://github.com/Azure/azure-sdk-for-python/tree/main/sdk/ai/azure-ai-projects/samples"
+    }
+  ],
+  "requires": [
+    "RC-PYTHON",
+    "RC-PINS",
+    "RC-ENV",
+    "RC-AZURE-LOGIN",
+    "RC-FOUNDRY-ENDPOINT",
+    "RC-MODEL-CHAT",
+    "RC-REGION-QUOTA",
+    "RC-RBAC",
+    "RC-PREVIEW",
+    "RC-SPEECH"
+  ],
+  "dependencies": [
+    "T0-01"
+  ],
+  "lastValidated": null,
+  "docPath": "/docs/workshop-guide/models-and-multimodal/t7-05",
+  "statusNote": "GA (GPT Live, handoff and SIP preview; not used)",
+  "tierNote": "",
+  "changeType": "New"
+}

@@ -1,4 +1,4 @@
-# Contributing to AI Foundry workshop
+# Contributing to the Agentic AI Immersion workshop
 
 This project welcomes contributions and suggestions.  Most contributions require you to agree to a
 Contributor License Agreement (CLA) declaring that you have the right to, and actually do, grant us
@@ -15,6 +15,7 @@ contact [opencode@microsoft.com](mailto:opencode@microsoft.com) with any additio
  - [Code of Conduct](#coc)
  - [Issues and Bugs](#issue)
  - [Feature Requests](#feature)
+ - [Adding a workshop module](#module)
  - [Submission Guidelines](#submit)
 
 ## <a name="coc"></a> Code of Conduct
@@ -31,6 +32,32 @@ Repository. If you would like to *implement* a new feature, please submit an iss
 a proposal for your work first, to be sure that we can use it.
 
 * **Small Features** can be crafted and directly [submitted as a Pull Request](#submit-pr).
+
+## <a name="module"></a> Adding a workshop module
+
+Every module has a JSON record in `website/data/modules/<ID>.json` and a page in `website/docs/workshop-guide/<track>/`. The page renders its header (tier, status, level, time, prerequisites, last validated) from the JSON, so edit the JSON, not the header.
+
+1. **Scaffold it.** From `website/`:
+
+   ```powershell
+   npm ci
+   npm run new-module -- --id T2-13 --title "My module" --tier elective --status preview `
+     --level 300 --time 30 --notebook knowledge-and-data/8-my-module.ipynb --scenario "Fictional bank scenario"
+   ```
+
+   This creates the JSON record with `availability: planned` and a page stub, and never overwrites an existing file. Then update the block's `timeMinutes` in `website/data/tracks.json`. IDs are stable: never renumber or reuse one.
+2. **Write the lesson.** Use a fictional FSI scenario. Authenticate with Entra ID (`AzureCliCredential` in notebooks, `DefaultAzureCredential` or `ManagedIdentityCredential` in hosted code), never API keys. Read every endpoint and model name from `.env` (models must be GPT 6.1 or later, or Claude 5.5 or later), and add any new key to `.env.example` in its track's section. Make optional prerequisites print SKIP instead of failing. Clear notebook outputs before you commit.
+3. **Fill in the record.** Set `requires` to the readiness check IDs the module needs, add `codeSources`, and add the page's **Troubleshooting & cleanup** with cost notes. Set `availability: available` only when the lesson runs end to end; `lastValidated` is set by the validation run, not by hand.
+4. **Run the checks:**
+
+   ```powershell
+   cd website; npm run catalog; npm run build; cd ..
+   python scripts/check_coverage.py
+   python scripts/check_dependency_imports.py
+   pwsh -File scripts/Test-WorkshopReadiness.ps1 -Modules T2-13
+   ```
+
+5. Add a line to [CHANGELOG.md](CHANGELOG.md) and open a pull request.
 
 ## <a name="submit"></a> Submission Guidelines
 
@@ -51,12 +78,12 @@ chances of your issue being dealt with quickly:
 * **Suggest a Fix** - if you can't fix the bug yourself, perhaps you can point to what might be
   causing the problem (line of code or commit)
 
-You can file new issues by providing the above information at the corresponding repository's issues link: https://github.com/[organization-name]/[repository-name]/issues/new].
+You can file new issues by providing the above information at the corresponding repository's issues link: https://github.com/dhangerkapil/agentic-ai-immersion/issues/new.
 
 ### <a name="submit-pr"></a> Submitting a Pull Request (PR)
 Before you submit your Pull Request (PR) consider the following guidelines:
 
-* Search the repository (https://github.com/[organization-name]/[repository-name]/pulls) for an open or closed PR
+* Search the repository (https://github.com/dhangerkapil/agentic-ai-immersion/pulls) for an open or closed PR
   that relates to your submission. You don't want to duplicate effort.
 
 * Make your changes in a new git fork:
@@ -69,8 +96,8 @@ Before you submit your Pull Request (PR) consider the following guidelines:
   * Rebase your fork and force push to your GitHub repository (this will update your Pull Request):
 
     ```shell
-    git rebase master -i
-    git push -f
+    git rebase main -i
+    git push --force-with-lease
     ```
 
 That's it! Thank you for your contribution!

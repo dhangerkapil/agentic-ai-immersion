@@ -33,7 +33,7 @@ All notebooks feature **business use cases** including advisory services, approv
 | **Python** | 3.12+ (use the repo-root venv) |
 | **Azure Subscription** | Access to Microsoft Foundry |
 | **Azure CLI** | 2.60+ with active `az login` session |
-| **Azure OpenAI** | Deployed model (gpt-5.4 recommended) |
+| **Azure OpenAI** | Deployed chat model: `gpt-6.1-sol` (interim default, see the note below; GPT 6.1 or later; name from `AZURE_AI_MODEL_DEPLOYMENT_NAME`) |
 | **Optional** | Application Insights for telemetry |
 
 ## Environment Setup
@@ -44,13 +44,15 @@ All notebooks feature **business use cases** including advisory services, approv
    # Microsoft Foundry Project
    FOUNDRY_PROJECT_ENDPOINT=https://<account>.services.ai.azure.com/api/projects/<project>
    TENANT_ID=your-tenant-id
-   AZURE_AI_MODEL_DEPLOYMENT_NAME=gpt-5.4
+   AZURE_AI_MODEL_DEPLOYMENT_NAME=gpt-6.1-sol
 
    # Azure OpenAI (for local evaluations)
    AZURE_OPENAI_ENDPOINT=https://<account>.openai.azure.com/openai/v1
    AZURE_OPENAI_API_KEY=          # leave BLANK — Entra ID (az login), not keys
-   AZURE_OPENAI_DEPLOYMENT=gpt-5.4
+   AZURE_OPENAI_DEPLOYMENT=gpt-6.1-sol
    ```
+
+   > **Known issue (2026-12-15):** GPT 6.2 models (`gpt-6.2-sol`, `gpt-6.2-astra`) can return empty output on the Foundry project Responses route ([azure-sdk-for-python #49169](https://github.com/Azure/azure-sdk-for-python/issues/49169)). Until a live probe of 6.2 on the project route returns output again, the workshop defaults every GPT role to `gpt-6.1-sol`. Keep your `gpt-6.2-*` deployments; switch the names in `.env` back once the issue is fixed.
 
 2. **Install packages**:
 
@@ -209,12 +211,13 @@ Learn how to perform **Red Team security scans** to identify AI vulnerabilities.
 **Key APIs:**
 
 ```python
+import os
 from azure.ai.projects.models import RedTeam, AttackStrategy, RiskCategory
 
 red_team = RedTeam(
     attack_strategies=[AttackStrategy.BASE64],
     risk_categories=[RiskCategory.VIOLENCE],
-    target=AzureOpenAIModelConfiguration(model_deployment_name="gpt-5.4"),
+    target=AzureOpenAIModelConfiguration(model_deployment_name=os.environ["AZURE_AI_MODEL_DEPLOYMENT_NAME"]),
 )
 # Red teaming lives under the preview surface: AIProjectClient(..., allow_preview=True)
 red_team_response = project_client.beta.red_teams.create(red_team=red_team, headers={...})

@@ -1,0 +1,56 @@
+{
+  "id": "T5-03",
+  "title": "Entra agent ID",
+  "track": "T5",
+  "block": "T5-elective",
+  "tier": "elective",
+  "status": "preview",
+  "availability": "available",
+  "level": 300,
+  "timeMinutes": 30,
+  "notebooks": [
+    "security-and-governance/2-entra-agent-id.ipynb"
+  ],
+  "fsiScenario": "Lending, servicing and fraud agents, each with its own identity and app roles",
+  "igniteIds": [
+    "A302",
+    "A303",
+    "A304",
+    "A305",
+    "A114",
+    "A381",
+    "A433",
+    "A434",
+    "A531",
+    "BRK331",
+    "BRK344"
+  ],
+  "codeSources": [
+    {
+      "label": "Learn: Microsoft Entra Agent ID",
+      "url": "https://learn.microsoft.com/entra/agent-id/"
+    },
+    {
+      "label": "Learn: agent identity in Microsoft Foundry",
+      "url": "https://learn.microsoft.com/azure/foundry/agents/concepts/agent-identity"
+    }
+  ],
+  "requires": [
+    "RC-PYTHON",
+    "RC-PINS",
+    "RC-ENV",
+    "RC-AZURE-LOGIN",
+    "RC-FOUNDRY-ENDPOINT",
+    "RC-RBAC",
+    "RC-ENTRA-AGENT",
+    "RC-PREVIEW"
+  ],
+  "dependencies": [
+    "T0-01"
+  ],
+  "lastValidated": "2026-12-16",
+  "docPath": "/docs/workshop-guide/secure-and-govern/t5-03",
+  "statusNote": "Graph beta. Live pass: three agents, three distinct Entra agent identities traced to their blueprints, removed with the agents. Read-only for Entra: sponsors, Conditional Access and grants are documented, not run",
+  "tierNote": "Creates and deletes three agents in your project; no Entra writes",
+  "changeType": "New"
+}

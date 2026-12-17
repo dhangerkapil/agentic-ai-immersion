@@ -1,0 +1,47 @@
+{
+  "id": "T2-05",
+  "title": "Work IQ (doc only)",
+  "track": "T2",
+  "block": "T2-elective",
+  "tier": "elective",
+  "status": "mixed",
+  "availability": "planned",
+  "level": 300,
+  "timeMinutes": 30,
+  "notebooks": [],
+  "fsiScenario": "Relationship-manager meeting prep from mail, calendar and files",
+  "igniteIds": [
+    "A272",
+    "A273",
+    "A274",
+    "A412",
+    "A413",
+    "A415",
+    "A417",
+    "A646"
+  ],
+  "codeSources": [
+    {
+      "label": "Ignite PREL42 lab repo (workiq-mcp.ipynb)",
+      "url": "https://github.com/microsoft/ignite26-PREL42"
+    },
+    {
+      "label": "Microsoft IQ launch blog",
+      "url": "https://aka.ms/miq-ignitelaunchblog"
+    }
+  ],
+  "requires": [
+    "RC-PYTHON",
+    "RC-PINS",
+    "RC-PREVIEW",
+    "RC-M365-CONSENT"
+  ],
+  "dependencies": [
+    "T0-01"
+  ],
+  "lastValidated": null,
+  "docPath": "/docs/workshop-guide/knowledge-memory-context/t2-05",
+  "statusNote": "Design walkthrough; GA vs preview status differs across sources (SDK tool is WorkIQPreviewTool)",
+  "tierNote": "M365 admin consent",
+  "changeType": "New (doc only)"
+}

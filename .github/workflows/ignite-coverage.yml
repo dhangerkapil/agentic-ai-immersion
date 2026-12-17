@@ -1,0 +1,62 @@
+name: Workshop readiness and Ignite coverage
+
+on:
+  pull_request:
+    paths:
+      - 'website/data/ignite-coverage.json'
+      - 'website/data/readiness-mapping.json'
+      - 'website/data/modules/**'
+      - 'website/docs/workshop-guide/ignite-2026-coverage.mdx'
+      - 'scripts/check_coverage.py'
+      - 'scripts/test_check_coverage.py'
+      - 'scripts/readiness/**'
+      - 'scripts/Test-WorkshopReadiness.ps1'
+      - 'scripts/run-workshop-validation.ps1'
+      - 'requirements.txt'
+      - '.github/workflows/ignite-coverage.yml'
+  push:
+    branches: [main, ignite-2026-upgrade]
+    paths:
+      - 'website/data/ignite-coverage.json'
+      - 'website/data/readiness-mapping.json'
+      - 'website/data/modules/**'
+      - 'website/docs/workshop-guide/ignite-2026-coverage.mdx'
+      - 'scripts/check_coverage.py'
+      - 'scripts/test_check_coverage.py'
+      - 'scripts/readiness/**'
+      - 'scripts/Test-WorkshopReadiness.ps1'
+      - 'scripts/run-workshop-validation.ps1'
+      - 'requirements.txt'
+      - '.github/workflows/ignite-coverage.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  offline-contracts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Install only the hash-pinned requirement parser for offline tests
+        shell: bash
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import os
+          import re
+          lock = Path("requirements.txt").read_text(encoding="utf-8")
+          match = re.search(r"^packaging==[^\n]+(?:\n[ \t]+--hash=[^\n]+)*", lock, re.MULTILINE)
+          if not match or "--hash=sha256:" not in match.group():
+              raise SystemExit("A hash-pinned packaging requirement is required")
+          Path(os.environ["RUNNER_TEMP"], "readiness-requirements.txt").write_text(match.group() + "\n", encoding="utf-8")
+          PY
+          python -m pip install --require-hashes --no-deps -r "$RUNNER_TEMP/readiness-requirements.txt"
+      - name: Validate every public ID and module reference
+        run: python scripts/check_coverage.py --json
+      - name: Exercise coverage failure cases
+        run: python -m unittest discover -s scripts -p test_check_coverage.py -v
+      - name: Exercise readiness and runner contracts without Azure traffic
+        run: python -m unittest discover -s scripts/readiness -p 'test_*.py' -v

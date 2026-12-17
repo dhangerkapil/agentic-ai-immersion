@@ -9,8 +9,8 @@ from dotenv import load_dotenv
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src" / "agents"))
-load_dotenv(ROOT.parent / ".env")
 load_dotenv(ROOT / ".env")
+load_dotenv(ROOT.parent / ".env")
 
 pytestmark = pytest.mark.skipif(
     not os.environ.get("FOUNDRY_PROJECT_ENDPOINT"),

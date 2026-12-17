@@ -1,0 +1,52 @@
+{
+  "id": "T6-01",
+  "title": "Hosted agents from code",
+  "track": "T6",
+  "block": "T6-core",
+  "tier": "core",
+  "status": "mixed",
+  "availability": "available",
+  "level": 200,
+  "timeMinutes": 30,
+  "notebooks": [
+    "hosted-agents/benefits-review-invocations",
+    "hosted-agents/benefits-advisor-responses"
+  ],
+  "fsiScenario": "Benefits review (Invocations) and benefits advisor (Responses) deployed from source code, with a Foundry Toolbox and Skills",
+  "igniteIds": [
+    "A352",
+    "A353",
+    "A355",
+    "A904",
+    "A1090"
+  ],
+  "codeSources": [
+    {
+      "label": "foundry-samples",
+      "url": "https://github.com/microsoft-foundry/foundry-samples"
+    },
+    {
+      "label": "Agent Framework Python samples",
+      "url": "https://github.com/microsoft/agent-framework/tree/main/python/samples"
+    }
+  ],
+  "requires": [
+    "RC-PYTHON",
+    "RC-PINS",
+    "RC-ENV",
+    "RC-AZURE-LOGIN",
+    "RC-FOUNDRY-ENDPOINT",
+    "RC-MODEL-CHAT",
+    "RC-REGION-QUOTA",
+    "RC-RBAC",
+    "RC-PREVIEW"
+  ],
+  "dependencies": [
+    "T0-01"
+  ],
+  "lastValidated": "2026-12-16",
+  "docPath": "/docs/workshop-guide/ship-and-operate/t6-01",
+  "statusNote": "GA / preview",
+  "tierNote": "",
+  "changeType": "Upgrade"
+}

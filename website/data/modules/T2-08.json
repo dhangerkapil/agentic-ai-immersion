@@ -1,0 +1,50 @@
+{
+  "id": "T2-08",
+  "title": "Azure SQL hybrid search",
+  "track": "T2",
+  "block": "T2-elective",
+  "tier": "elective",
+  "status": "ga",
+  "availability": "available",
+  "level": 300,
+  "timeMinutes": 30,
+  "notebooks": [
+    "knowledge-and-data/5-azure-sql-hybrid-search.ipynb"
+  ],
+  "fsiScenario": "Hybrid RRF search over claims case notes",
+  "igniteIds": [
+    "A137",
+    "A511",
+    "BRK369",
+    "BRK373"
+  ],
+  "codeSources": [
+    {
+      "label": "Learn: vectors in the SQL Database Engine",
+      "url": "https://learn.microsoft.com/sql/relational-databases/vectors/vectors-sql-server"
+    },
+    {
+      "label": "Ignite LAB693 lab repo",
+      "url": "https://github.com/microsoft/ignite26-LAB693"
+    }
+  ],
+  "requires": [
+    "RC-PYTHON",
+    "RC-PINS",
+    "RC-ENV",
+    "RC-AZURE-LOGIN",
+    "RC-FOUNDRY-ENDPOINT",
+    "RC-MODEL-CHAT",
+    "RC-MODEL-EMBEDDING",
+    "RC-RBAC",
+    "RC-SQL"
+  ],
+  "dependencies": [
+    "T0-01"
+  ],
+  "lastValidated": "2026-12-16",
+  "docPath": "/docs/workshop-guide/knowledge-memory-context/t2-08",
+  "statusNote": "VECTOR type and full-text search GA; DiskANN vector index (preview) not used; validated live over a private endpoint (subscription policy disables public network access)",
+  "tierNote": "",
+  "changeType": "New"
+}

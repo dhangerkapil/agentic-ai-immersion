@@ -1,77 +1,23 @@
-# 🧵 Threads
+# Sessions and conversation history
 
-This folder contains examples demonstrating thread management patterns with Azure AI agents using the Microsoft Agent Framework.
+These filenames retain “thread” for existing links, but the Agent Framework 1.27 API uses `AgentSession`. A session carries provider state and, when applicable, a service continuation identifier. See the [conversation samples](https://github.com/microsoft/agent-framework/tree/python-1.27.0/python/samples/02-agents/conversations).
 
-## 🧠 What are Threads?
+| Notebook | Synthetic FSI scenario | What is verified |
+|---|---|---|
+| [1 · Custom history provider](1-custom-chat-message-store-thread.ipynb) | Compliance conversation trail | A custom `HistoryProvider` persists messages and isolates customer sessions. |
+| [2 · Redis history](2-redis-chat-message-store-thread.ipynb) | Distributed banking support | The same `application_id`, `agent_id` and session ID restore messages through a new provider instance; a separate session is empty. |
+| [3 · Suspend and resume](3-suspend-resume-thread.ipynb) | Insurance claim processing | `AgentSession.to_dict()` / `from_dict()` resume both service-managed and local histories. |
 
-**Threads** enable multi-turn conversations with AI agents by persisting conversation history across interactions. They support session persistence, serialization, and various storage backends for robust applications.
+Use Python 3.13 with the pinned repository requirements and the `agentic-ai-immersion` kernel. Run `az login`. Configure `FOUNDRY_PROJECT_ENDPOINT` and `FOUNDRY_MODEL` in the root `.env`; credentials are Entra-only.
 
-## 📓 Available Notebooks
+The [Redis provider](https://github.com/microsoft/agent-framework/blob/python-1.27.0/python/samples/02-agents/conversations/redis_history_provider.py) is Preview. It requires a running local Redis instance and optional `REDIS_URL` (default `redis://localhost:6379`). For a dedicated workshop instance:
 
-| # | Notebook | Industry Use Case |
-|---|----------|--------------|
-| 1 | [`1-custom-chat-message-store-thread.ipynb`](1-custom-chat-message-store-thread.ipynb) | Compliance Audit Trail |
-| 2 | [`2-redis-chat-message-store-thread.ipynb`](2-redis-chat-message-store-thread.ipynb) | Distributed Customer Sessions |
-| 3 | [`3-suspend-resume-thread.ipynb`](3-suspend-resume-thread.ipynb) | Insurance Claim Processing |
+```bash
+docker run --rm -d --name aai-x2-redis -p 127.0.0.1:6379:6379 redis:7.4
+```
 
-## 🚀 Prerequisites
+If Docker or Redis is unavailable, record notebook 2 as **SKIPPED (environmental)**. The notebook prints SKIP and makes no model calls on that path. This is not a persistence pass. Do not reuse or stop someone else's container to free the port.
 
-1. **Azure CLI Authentication**:
-   ```bash
-   az login
-   ```
+Cleanup removes only the unique Redis session key, the custom provider's synthetic in-memory records, and the exact stored Responses IDs created by the suspend/resume lesson. If you started the dedicated container, stop it afterward with `docker stop aai-x2-redis`. No persistent Foundry agent is created by these lessons.
 
-2. **Environment Variables** (in root `.env` file):
-   ```
-   FOUNDRY_PROJECT_ENDPOINT=your-project-endpoint
-   AZURE_OPENAI_ENDPOINT=your-openai-endpoint
-   AZURE_AI_MODEL_DEPLOYMENT_NAME=gpt-5.4
-   ```
-
-3. **For Redis notebook (2)**: Redis server running on localhost:6379
-   ```bash
-   docker run -d -p 6379:6379 redis:latest
-   ```
-
-## 🎓 Learning Path
-
-| Level | Notebooks |
-|-------|-----------|
-| **Beginner** | 1 (Custom Store) - Custom `ChatMessageStoreProtocol` |
-| **Intermediate** | 3 (Suspend/Resume) - Service-managed vs in-memory |
-| **Advanced** | 2 (Redis Store) - Distributed sessions, persistence |
-
-## 🔧 Thread Types
-
-| Type | Client | Storage | Use Case |
-|------|--------|---------|----------|
-| **Service-Managed** | `AzureAIAgentClient` | Azure cloud | Enterprise apps |
-| **In-Memory** | `AzureOpenAIChatClient` | Local memory | Custom backends |
-| **Redis-Backed** | `AzureOpenAIChatClient` | Redis | Distributed apps |
-| **Custom Store** | `AzureOpenAIChatClient` | Your database | Compliance |
-
-## 🔍 Key APIs Used
-
-| API | Purpose |
-|-----|---------|
-| `AzureAIAgentClient.as_agent()` | Service-managed threads (Azure stores messages) |
-| `AzureOpenAIChatClient.as_agent()` | In-memory threads (supports custom stores) |
-| `thread.serialize()` | Save thread state |
-| `agent.deserialize_thread()` | Restore thread state |
-| `ChatMessageStoreProtocol` | Interface for custom storage |
-| `RedisChatMessageStore` | Built-in Redis storage |
-| `chat_message_store_factory` | Factory pattern for stores |
-
-## 💼 Industry Use Cases
-
-| Use Case | Business Value | Notebook |
-|----------|----------------|----------|
-| **Compliance Audit Trail** | Full message history for regulatory audits | 1 |
-| **Distributed Sessions** | Scale support across app instances | 2 |
-| **Claim Processing** | Continue conversations across devices | 3 |
-
-## 📚 Related Resources
-
-- [Agent Framework Documentation](https://learn.microsoft.com/en-us/agent-framework/overview/agent-framework-overview)
-- [Multi-Turn Conversations](https://learn.microsoft.com/en-us/agent-framework/user-guide/agents/multi-turn-conversation?pivots=programming-language-python)
-- [Agent Framework GitHub](https://github.com/microsoft/agent-framework)
+A teaching history provider is not an immutable compliance archive. Real storage needs identity-based access, retention rules and concurrency controls. The [T2-11 guide](../../website/docs/workshop-guide/02-knowledge-memory-context/T2-11.md) separates the demonstrations from those production requirements.

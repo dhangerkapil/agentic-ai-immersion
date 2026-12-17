@@ -1,0 +1,34 @@
+{
+  "id": "T2-04",
+  "title": "Agent memory",
+  "track": "T2",
+  "block": "T2-core",
+  "tier": "core",
+  "status": "preview",
+  "availability": "available",
+  "level": 200,
+  "timeMinutes": 40,
+  "notebooks": [
+    "azure-ai-agents/9-agent-memory-search.ipynb",
+    "azure-ai-agents/12-agent-memory.ipynb"
+  ],
+  "fsiScenario": "Wealth advisor remembers a client profile without storing PII",
+  "igniteIds": [
+    "LTG1185"
+  ],
+  "codeSources": [
+    {
+      "label": "Ignite LTG1185 lab repo",
+      "url": "https://github.com/microsoft/ignite26-LTG1185"
+    }
+  ],
+  "requires": [],
+  "dependencies": [
+    "T0-01"
+  ],
+  "lastValidated": null,
+  "docPath": "/docs/workshop-guide/knowledge-memory-context/t2-04",
+  "statusNote": "Preview",
+  "tierNote": "",
+  "changeType": "Upgrade"
+}

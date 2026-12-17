@@ -1,0 +1,43 @@
+{
+  "id": "T1-05",
+  "title": "Agents with Azure AI Search",
+  "track": "T1",
+  "block": "T1-core",
+  "tier": "core",
+  "status": "mixed",
+  "availability": "available",
+  "level": 200,
+  "timeMinutes": 30,
+  "notebooks": [
+    "azure-ai-agents/5-agents-aisearch.ipynb"
+  ],
+  "fsiScenario": "Banking products catalog",
+  "igniteIds": [],
+  "codeSources": [
+    {
+      "label": "Ignite BRK300 lab repo",
+      "url": "https://github.com/microsoft/ignite26-BRK300"
+    }
+  ],
+  "requires": [
+    "RC-PYTHON",
+    "RC-PINS",
+    "RC-ENV",
+    "RC-AZURE-LOGIN",
+    "RC-FOUNDRY-ENDPOINT",
+    "RC-MODEL-CHAT",
+    "RC-MODEL-EMBEDDING",
+    "RC-REGION-QUOTA",
+    "RC-RBAC",
+    "RC-SEARCH",
+    "RC-PREVIEW"
+  ],
+  "dependencies": [
+    "T0-01"
+  ],
+  "lastValidated": null,
+  "docPath": "/docs/workshop-guide/build-agents-and-tools/t1-05",
+  "statusNote": "GA / preview",
+  "tierNote": "",
+  "changeType": "Upgrade"
+}

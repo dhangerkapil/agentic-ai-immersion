@@ -1,0 +1,62 @@
+{
+  "id": "T1-07",
+  "title": "Browser automation",
+  "track": "T1",
+  "block": "T1-elective",
+  "tier": "elective",
+  "status": "mixed",
+  "availability": "planned",
+  "level": 300,
+  "timeMinutes": 30,
+  "notebooks": [
+    "azure-ai-agents/17-browser-automation.ipynb"
+  ],
+  "fsiScenario": "KYC adverse-media check on a portal with no API, with human take-over",
+  "igniteIds": [
+    "A370",
+    "A371",
+    "A372",
+    "A373",
+    "A374",
+    "A375",
+    "A376",
+    "A1075"
+  ],
+  "codeSources": [
+    {
+      "label": "azure-ai-projects samples",
+      "url": "https://github.com/Azure/azure-sdk-for-python/tree/main/sdk/ai/azure-ai-projects/samples"
+    },
+    {
+      "label": "Browser automation sample",
+      "url": "https://github.com/Azure/azure-sdk-for-python/blob/e5345c9da5382ac718401360bd48bda350e3e3c3/sdk/ai/azure-ai-projects/samples/agents/tools/sample_agent_browser_automation.py"
+    },
+    {
+      "label": "Browser automation and Live View",
+      "url": "https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/tools/browser-automation"
+    },
+    {
+      "label": "SDK changelog",
+      "url": "https://github.com/Azure/azure-sdk-for-python/blob/e5345c9da5382ac718401360bd48bda350e3e3c3/sdk/ai/azure-ai-projects/CHANGELOG.md"
+    }
+  ],
+  "requires": [
+    "RC-PYTHON",
+    "RC-PINS",
+    "RC-ENV",
+    "RC-AZURE-LOGIN",
+    "RC-FOUNDRY-ENDPOINT",
+    "RC-MODEL-CHAT",
+    "RC-RBAC",
+    "RC-BROWSER",
+    "RC-PREVIEW"
+  ],
+  "dependencies": [
+    "T0-01"
+  ],
+  "lastValidated": null,
+  "docPath": "/docs/workshop-guide/build-agents-and-tools/t1-07",
+  "statusNote": "GA (some features preview)",
+  "tierNote": "Playwright workspace",
+  "changeType": "New"
+}

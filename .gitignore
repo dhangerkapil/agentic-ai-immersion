@@ -5,6 +5,8 @@ __pycache__/
 
 # Local workshop validation run artifacts (logs + temp executed notebooks)
 .validation-run/
+.readiness/
+.venv-baseline/
 
 # Notebook 10 generates this hosted-agent project at runtime (azd scaffolding) — not source
 azure-ai-agents/my-hosted-agent/
@@ -82,6 +84,7 @@ pip-delete-this-directory.txt
 pnpm-lock.yaml
 yarn.lock
 package-lock.json
+!website/package-lock.json
 .pnpm-store/
 .yarn/
 .yarnrc.yml
@@ -202,6 +205,7 @@ Desktop.ini
 pnpm-lock.yaml
 yarn.lock
 package-lock.json
+!website/package-lock.json
 
 # Conversation logs
 conversations/

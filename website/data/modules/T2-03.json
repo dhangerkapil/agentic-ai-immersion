@@ -1,0 +1,44 @@
+{
+  "id": "T2-03",
+  "title": "Agent Framework context providers",
+  "track": "T2",
+  "block": "T2-core",
+  "tier": "core",
+  "status": "mixed",
+  "availability": "available",
+  "level": 200,
+  "timeMinutes": 40,
+  "notebooks": [
+    "agent-framework/context-providers/1-simple-context-provider.ipynb",
+    "agent-framework/context-providers/2-azure-ai-search-context-agentic.ipynb"
+  ],
+  "fsiScenario": "Loan underwriting research",
+  "igniteIds": [],
+  "codeSources": [
+    {
+      "label": "Agent Framework 1.27 Python samples",
+      "url": "https://github.com/microsoft/agent-framework/tree/python-1.27.0/python/samples/02-agents"
+    }
+  ],
+  "requires": [
+    "RC-PYTHON",
+    "RC-PINS",
+    "RC-ENV",
+    "RC-AZURE-LOGIN",
+    "RC-FOUNDRY-ENDPOINT",
+    "RC-MODEL-CHAT",
+    "RC-MODEL-EMBEDDING",
+    "RC-REGION-QUOTA",
+    "RC-RBAC",
+    "RC-SEARCH",
+    "RC-PREVIEW"
+  ],
+  "dependencies": [
+    "T0-01"
+  ],
+  "lastValidated": "2026-12-16",
+  "docPath": "/docs/workshop-guide/knowledge-memory-context/t2-03",
+  "statusNote": "GA / preview",
+  "tierNote": "",
+  "changeType": "Upgrade"
+}

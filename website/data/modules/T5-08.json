@@ -1,0 +1,59 @@
+{
+  "id": "T5-08",
+  "title": "Perception SOC triage",
+  "track": "T5",
+  "block": "T5-demo",
+  "tier": "demo",
+  "status": "preview",
+  "availability": "available",
+  "level": 400,
+  "timeMinutes": 20,
+  "notebooks": [
+    "security-and-governance/6-perception-soc-triage.ipynb"
+  ],
+  "fsiScenario": "Fraud-alert triage through Perception MCP tools",
+  "igniteIds": [
+    "A319",
+    "A320",
+    "A321",
+    "A322",
+    "A323",
+    "A324",
+    "A325",
+    "A326",
+    "A327",
+    "A328",
+    "A329",
+    "A330",
+    "A331",
+    "A332",
+    "A333"
+  ],
+  "codeSources": [
+    {
+      "label": "Learn: Microsoft Perception MCP tools reference",
+      "url": "https://learn.microsoft.com/security/agentic-security/agentic-security-mcp-tools-contract"
+    },
+    {
+      "label": "Learn: Use Perception MCP in Microsoft Foundry",
+      "url": "https://learn.microsoft.com/security/agentic-security/agentic-security-mcp-foundry"
+    }
+  ],
+  "requires": [
+    "RC-PYTHON",
+    "RC-PINS",
+    "RC-ENV",
+    "RC-AZURE-LOGIN",
+    "RC-FOUNDRY-ENDPOINT",
+    "RC-MODEL-CHAT",
+    "RC-PREVIEW"
+  ],
+  "dependencies": [
+    "T0-01"
+  ],
+  "lastValidated": null,
+  "docPath": "/docs/workshop-guide/secure-and-govern/t5-08",
+  "statusNote": "Demo, access needed. Offline contract checks pass; the live Perception section is SKIP and not validated",
+  "tierNote": "Needs an onboarded Perception organization and a preauthorized OAuth client",
+  "changeType": "New"
+}

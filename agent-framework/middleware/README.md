@@ -1,55 +1,45 @@
-# 🔧 Middleware
+# Agent Framework middleware
 
-This folder contains examples demonstrating middleware patterns with Azure AI agents using the Microsoft Agent Framework.
+Use these nine notebooks to add request checks, tool-call auditing and response shaping to a synthetic Contoso Bank agent. The examples use **Agent Framework core 1.27.0**, **Foundry 2.0.0** and Python **3.13**, as pinned in the root requirements. They follow the [upstream middleware samples](https://github.com/microsoft/agent-framework/tree/python-1.27.0/python/samples/02-agents/middleware).
 
-## 🧠 What is Middleware?
+## Before you start
 
-**Middleware** allows you to intercept and modify behavior at different execution stages—agent runs, function calls, and chat interactions. It's essential for building robust AI applications with logging, security, error handling, and compliance.
+1. Install the root `requirements.txt` and select the `agentic-ai-immersion` kernel.
+2. Run `az login` in the workshop tenant. Your identity must have scoped project and model-inference access.
+3. Set `FOUNDRY_PROJECT_ENDPOINT` and `AZURE_AI_MODEL_DEPLOYMENT_NAME` in the repository-root `.env`.
+4. Run the [workshop readiness check](../../scripts/Test-WorkshopReadiness.ps1). Resolve Python, package, authentication, project and model failures before proceeding.
 
-## 📓 Available Notebooks
+Each notebook loads that `.env` with `load_dotenv(find_dotenv())`, constructs `Agent(client=FoundryChatClient(...))`, and uses synchronous `AzureCliCredential`. Agent and credential context managers close their clients. No notebook provisions an agent, index or file in Azure.
 
-| # | Notebook | Industry Use Case |
-|---|----------|--------------|
-| 1 | [`1-agent-and-run-level-middleware.ipynb`](1-agent-and-run-level-middleware.ipynb) | Agent-level vs run-level middleware |
-| 2 | [`2-function-based-middleware.ipynb`](2-function-based-middleware.ipynb) | Function-based patterns |
-| 3 | [`3-class-based-middleware.ipynb`](3-class-based-middleware.ipynb) | Class-based inheritance |
-| 4 | [`4-decorator-middleware.ipynb`](4-decorator-middleware.ipynb) | Portfolio Rebalancing |
-| 5 | [`5-chat-middleware.ipynb`](5-chat-middleware.ipynb) | Customer Service Filtering |
-| 6 | [`6-exception-handling-with-middleware.ipynb`](6-exception-handling-with-middleware.ipynb) | Market Data Recovery |
-| 7 | [`7-middleware-termination.ipynb`](7-middleware-termination.ipynb) | Transaction Compliance Screening |
-| 8 | [`8-override-result-with-middleware.ipynb`](8-override-result-with-middleware.ipynb) | Market Data Enrichment |
-| 9 | [`9-shared-state-middleware.ipynb`](9-shared-state-middleware.ipynb) | Transaction Audit Trail |
+## Notebooks
 
-## 🚀 Prerequisites
+| Notebook | Synthetic FSI scenario | What Validate checks |
+|---|---|---|
+| [1. Agent and run level](1-agent-and-run-level-middleware.ipynb) | Transaction compliance monitoring | Six responses, cached response equality and an explicit blocked response |
+| [2. Function based](2-function-based-middleware.ipynb) | Trade execution logging | Three responses and a controlled screening rejection |
+| [3. Class based](3-class-based-middleware.ipynb) | Credit assessment | Tool calls, stateful block count and the PII warning |
+| [4. Decorators](4-decorator-middleware.ipynb) | Portfolio rebalancing | Allocation and rebalance tool calls |
+| [5. Chat middleware](5-chat-middleware.ipynb) | Banking support | Sensitive-query rejection at agent and run level |
+| [6. Exception handling](6-exception-handling-with-middleware.ipynb) | Market-data outage | The tool timeout actually reaches the fallback handler |
+| [7. Termination](7-middleware-termination.ipynb) | Transaction screening | Prohibited-query response and the third-request rate limit |
+| [8. Result override](8-override-result-with-middleware.ipynb) | Market-data disclaimer | Disclaimer in both normal and final streaming responses |
+| [9. Shared state](9-shared-state-middleware.ipynb) | Transaction audit trail | Tool-call count equals audit-entry count |
 
-1. **Azure CLI Authentication**:
-   ```bash
-   az login
-   ```
+Start with 1–3, then 4–6, then 7–9. Run each notebook from a fresh kernel through **Validate** and **Cleanup**. Model replies vary; the assertions check behavior rather than exact prose.
 
-2. **Environment Variables** (in root `.env` file):
-   ```
-   FOUNDRY_PROJECT_ENDPOINT=your-project-endpoint
-   AZURE_AI_MODEL_DEPLOYMENT_NAME=gpt-5.4
-   ```
+## Patterns in 1.27
 
-## 🎓 Learning Path
+- Use a zero-argument `await call_next()` callback. The current context is supplied by the pipeline.
+- Use `raise MiddlewareTermination(result=...)` for a controlled early return. Assigning `context.terminate` does not stop the pipeline.
+- For streaming response changes, register a result transform and finalize the stream with `await response_stream.get_final_response()`. Notebook 8 buffers updates so its transformed disclaimer appears in the released stream too.
+- Use local state only for the lifetime demonstrated. A notebook's in-memory cache or counter is not a distributed production control.
 
-| Level | Notebooks |
-|-------|-----------|
-| **Beginner** | 1 (Agent/Run Level) → 2 (Function-based) → 3 (Class-based) |
-| **Intermediate** | 4 (Decorators) → 5 (Chat) → 6 (Exception Handling) |
-| **Advanced** | 7 (Termination) → 8 (Result Override) → 9 (Shared State) |
+See the [middleware guide](https://learn.microsoft.com/agent-framework/agents/middleware/) and the [1.27 termination sample](https://github.com/microsoft/agent-framework/blob/python-1.27.0/python/samples/02-agents/middleware/middleware_termination.py).
 
-## 🔧 Middleware Types
+## Costs, limitations and cleanup
 
-| Type | Purpose | Example |
-|------|---------|---------|
-| **Agent Middleware** | Intercept agent runs | Logging, security |
-| **Function Middleware** | Intercept function calls | Validation, retry |
-| **Chat Middleware** | Intercept chat requests | PII filtering, audit |
+Model calls consume deployment tokens and quota. Run one notebook at a time. Tools use fictional accounts and generated values; no trades, transfers or credit decisions are performed. Keyword checks demonstrate interception and are not a production PII, fraud or compliance system. Never paste real customer data into the examples or logs.
 
-## 📚 Related Resources
+If Validate fails, retain the error and identify the failed behavior. A missing permission, throttling or authentication timeout is not a successful validation. Cleanup clears local result buffers; restarting the kernel discards other synthetic state. There are no newly provisioned cloud resources to delete.
 
-- [Agent Framework Documentation](https://learn.microsoft.com/en-us/agent-framework/overview/agent-framework-overview)
-- [Agent Framework GitHub](https://github.com/microsoft/agent-framework)
+The facilitator instructions and validation status are on [module T5-09](../../website/docs/workshop-guide/05-secure-and-govern/T5-09.md).

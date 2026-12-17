@@ -1,0 +1,57 @@
+{
+  "id": "T5-01",
+  "title": "Guardrails and prompt shields",
+  "track": "T5",
+  "block": "T5-core",
+  "tier": "core",
+  "status": "preview",
+  "availability": "available",
+  "level": 300,
+  "timeMinutes": 30,
+  "notebooks": [
+    "security-and-governance/1-guardrails-and-prompt-shields.ipynb"
+  ],
+  "fsiScenario": "Block prompt injection and data leakage in a payments agent",
+  "igniteIds": [
+    "A314",
+    "A315",
+    "A316",
+    "A899",
+    "A1031",
+    "A472",
+    "A473",
+    "A308"
+  ],
+  "codeSources": [
+    {
+      "label": "Ignite PREL35 lab repo (code MIT): Prompt Shields at the gateway",
+      "url": "https://github.com/microsoft/ignite26-PREL35"
+    },
+    {
+      "label": "Learn: configure guardrails and controls",
+      "url": "https://learn.microsoft.com/azure/foundry/guardrails/how-to-create-guardrails"
+    },
+    {
+      "label": "Learn: Prompt Shields",
+      "url": "https://learn.microsoft.com/azure/ai-services/content-safety/concepts/jailbreak-detection"
+    }
+  ],
+  "requires": [
+    "RC-PYTHON",
+    "RC-PINS",
+    "RC-ENV",
+    "RC-AZURE-LOGIN",
+    "RC-FOUNDRY-ENDPOINT",
+    "RC-MODEL-CHAT",
+    "RC-RBAC",
+    "RC-PREVIEW"
+  ],
+  "dependencies": [
+    "T0-01"
+  ],
+  "lastValidated": "2026-12-16",
+  "docPath": "/docs/workshop-guide/secure-and-govern/t5-01",
+  "statusNote": "Preview (agent guardrails). Live pass for Prompt Shields and the agent guardrail; the PII card-data control is not exercised (filter not accepted in East US)",
+  "tierNote": "",
+  "changeType": "New"
+}

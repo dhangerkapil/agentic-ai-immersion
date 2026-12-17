@@ -1,0 +1,51 @@
+{
+  "id": "T7-04",
+  "title": "Fine tuning RFT",
+  "track": "T7",
+  "block": "T7-elective",
+  "tier": "elective",
+  "status": "preview",
+  "availability": "available",
+  "level": 300,
+  "timeMinutes": 30,
+  "notebooks": [
+    "models-and-multimodal/3-fine-tuning-rft.ipynb"
+  ],
+  "fsiScenario": "Card-dispute reason classifier: data, grader and baseline; opt-in reinforcement fine-tuning",
+  "igniteIds": [
+    "A249",
+    "A250",
+    "A403",
+    "A701"
+  ],
+  "codeSources": [
+    {
+      "label": "azure-ai-projects sample: sample_finetuning_reinforcement_job.py (MIT)",
+      "url": "https://github.com/Azure/azure-sdk-for-python/blob/main/sdk/ai/azure-ai-projects/samples/finetuning/sample_finetuning_reinforcement_job.py"
+    },
+    {
+      "label": "Learn: reinforcement fine-tuning",
+      "url": "https://learn.microsoft.com/azure/foundry/openai/how-to/reinforcement-fine-tuning"
+    }
+  ],
+  "requires": [
+    "RC-PYTHON",
+    "RC-PINS",
+    "RC-ENV",
+    "RC-AZURE-LOGIN",
+    "RC-FOUNDRY-ENDPOINT",
+    "RC-MODEL-CHAT",
+    "RC-REGION-QUOTA",
+    "RC-RBAC",
+    "RC-PREVIEW",
+    "RC-RFT"
+  ],
+  "dependencies": [
+    "T0-01"
+  ],
+  "lastValidated": "2026-12-15",
+  "docPath": "/docs/workshop-guide/models-and-multimodal/t7-04",
+  "statusNote": "Preview (programmed training needs approval)",
+  "tierNote": "",
+  "changeType": "New"
+}

@@ -1,0 +1,47 @@
+{
+  "id": "T2-07",
+  "title": "Content understanding",
+  "track": "T2",
+  "block": "T2-core",
+  "tier": "core",
+  "status": "ga",
+  "availability": "available",
+  "level": 300,
+  "timeMinutes": 30,
+  "notebooks": [
+    "knowledge-and-data/4-content-understanding.ipynb"
+  ],
+  "fsiScenario": "Mortgage and KYC document packet intake",
+  "igniteIds": [
+    "A912",
+    "BRK245"
+  ],
+  "codeSources": [
+    {
+      "label": "Ignite LAB664 lab repo",
+      "url": "https://github.com/microsoft/ignite26-LAB664"
+    },
+    {
+      "label": "Learn: Content Understanding overview",
+      "url": "https://learn.microsoft.com/azure/ai-services/content-understanding/overview"
+    }
+  ],
+  "requires": [
+    "RC-PYTHON",
+    "RC-PINS",
+    "RC-ENV",
+    "RC-AZURE-LOGIN",
+    "RC-FOUNDRY-ENDPOINT",
+    "RC-MODEL-CHAT",
+    "RC-RBAC",
+    "RC-CONTENT-UNDERSTANDING"
+  ],
+  "dependencies": [
+    "T0-01"
+  ],
+  "lastValidated": "2026-12-15",
+  "docPath": "/docs/workshop-guide/knowledge-memory-context/t2-07",
+  "statusNote": "GA (prebuilt-layout, API 2025-11-01); generative analyzers and agentic mode not used",
+  "tierNote": "",
+  "changeType": "New"
+}

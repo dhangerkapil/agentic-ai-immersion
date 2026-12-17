@@ -1,8 +1,8 @@
-"""Smoke test — build the agent and run one turn against the Foundry project.
+"""Local smoke test — build the agent in-process and run one turn against the Foundry project.
 
-In a full pipeline this runs against the *deployed* agent URL after each deployment.
-Here it builds the agent from the versioned artefacts and exercises one turn, which
-validates auth, the project endpoint, the model deployment, and the prompts.
+This does NOT touch the hosted deployment. CI verifies the deployed version with
+`python scripts/deploy_agent.py smoke`, which calls the hosted agent endpoint. This
+script validates auth, the project endpoint, the model deployment and the prompts locally.
 
 Run:  python scripts/smoke_test.py
 """

@@ -1,6 +1,6 @@
 {
     "name": "Agentic AI Immersion Day",
-    "image": "mcr.microsoft.com/devcontainers/python:3.14",
+    "image": "mcr.microsoft.com/devcontainers/python:3.13",
     
     "features": {
         "ghcr.io/devcontainers/features/azure-cli:1": {},

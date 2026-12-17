@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Agentic AI Immersion">
+  <rect width="32" height="32" rx="7" fill="#2f5f8a"/>
+  <circle cx="11" cy="12" r="3.2" fill="#fff"/>
+  <circle cx="21" cy="12" r="3.2" fill="#d6cfeb"/>
+  <circle cx="16" cy="21.5" r="3.2" fill="#fff"/>
+  <path d="M11 12 L16 21.5 L21 12" stroke="#fff" stroke-width="1.6" fill="none"/>
+</svg>

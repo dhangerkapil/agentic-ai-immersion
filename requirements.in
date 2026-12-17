@@ -1,73 +1,65 @@
-# Insurance Claims Processing - Dependencies
-# For Microsoft Foundry Agents Workshop
-#
-# =============================================================================
-# SOURCE OF TRUTH for dependencies. Regenerate the lock with:
-#   pip-compile requirements.in -o requirements.txt
-# Workshop attendees install the *locked* file: pip install -r requirements.txt
-#
-# DRIFT RULE — keep these in sync to avoid hosted-vs-notebook conflicts:
-#   The hosted agents (hosted-agents/*/requirements.txt) MUST use the SAME
-#   agent-framework[foundry] and agent-framework-foundry-hosting versions as
-#   pinned below. The Agent Framework family is pre-release and breaks often,
-#   so it is pinned with == (not >=). After bumping it here, update both
-#   hosted-agents/benefits-*/requirements.txt to match, then redeploy.
-#   Hosted runtime must be Python 3.14 (3.13 fails the hyperlight wheel).
-# =============================================================================
+# Agentic AI Immersion — Python 3.13 direct dependencies.
+# Regenerate using Python 3.13:
+#   python -m piptools compile --upgrade --generate-hashes --resolver=backtracking requirements.in
+# Install: python -m pip install --require-hashes -r requirements.txt
+# Keep shared pins in hosted-agents/*/requirements.in and AgentOps/requirements.in
+# aligned, then regenerate each container lock on Linux Python 3.13.
+# Explicit packages avoid unrelated all-extras integrations and Chatkit.
+# Never install agent-framework 1.26.1 / 1.26.2 (GHSA-764m-3ppc-5m73).
 
-# =============================================================================
-# Azure AI Projects SDK (Latest GA)
-# =============================================================================
-azure-ai-projects>=2.2.0
-azure-ai-agents>=1.1.0
-azure-ai-evaluation>=1.16.7
-azure-identity>=1.25.3
-azure-core>=1.38.0
+# Foundry, identity, search and evaluation
+azure-ai-projects[voice]==2.12.0
+azure-ai-evaluation==1.18.12
+azure-identity==1.27.1
+azure-core==1.41.0
+azure-search-documents==12.1.0
+azure-mgmt-core==1.6.0
+openai==3.26.0
 
-# =============================================================================
-# Azure AI Search SDK (For Foundry IQ Knowledge Base)
-# =============================================================================
-azure-search-documents>=11.7.0b2
-azure-mgmt-core>=1.4.0
+# Agent Framework integrations used by the notebooks and hosted agents
+agent-framework-core==1.27.0
+agent-framework-foundry==2.0.0
+agent-framework-openai==1.18.2
+agent-framework-orchestrations==1.4.2
+agent-framework-foundry-hosting==1.0.0b261208
+agent-framework-azure-ai-search==1.0.0b261208
+agent-framework-redis==1.0.0b261208
+azure-ai-agentserver-core==2.3.0
+azure-ai-agentserver-responses==2.4.0
+azure-ai-agentserver-invocations==1.3.0
+mcp==2.3.0
 
-# =============================================================================
-# OpenAI (for agent conversations)
-# =============================================================================
-openai>=2.36.0
+# Utilities and both HTTP APIs required by the SDK families
+python-dotenv==1.2.2
+aiohttp==3.14.1
+pydantic==2.13.4
+requests==2.34.2
+httpx==0.28.1
+httpx2==2.18.1
+pywin32==312; sys_platform == "win32"
+pywinpty==3.0.5; sys_platform == "win32"
 
-# =============================================================================
-# Utilities
-# =============================================================================
-python-dotenv>=1.0.0
-aiohttp>=3.9.0
-pydantic>=2.5.0
-requests>=2.31.0
-pywin32>=312; sys_platform == "win32"
-pywinpty>=3.0.5; sys_platform == "win32"
+# Notebook execution and AgentOps tests
+jupyter==1.1.1
+ipykernel==7.3.0
+nbconvert==7.17.1
+# Include Linux terminal transitives even when compiling the shared lock on Windows.
+pexpect==4.9.0
+ptyprocess==0.7.0
+pytest==9.1.1
+pytest-asyncio==1.4.0
 
-# =============================================================================
-# Jupyter Notebooks
-# =============================================================================
-jupyter>=1.0.0
-ipykernel>=6.29.0
+# Keep telemetry API/SDK versions aligned. Use base azure-ai-evaluation:
+# its opentelemetry extra pins an older SDK.
+azure-monitor-opentelemetry==1.8.12
+microsoft-opentelemetry==1.6.0
+opentelemetry-api==1.45.1
+opentelemetry-sdk==1.45.1
+opentelemetry-exporter-otlp==1.45.1
 
-# =============================================================================
-# Microsoft Agent Framework (PINNED — pre-release, breaks often; keep hosted in sync)
-# =============================================================================
-agent-framework==1.9.0
-agent-framework-core==1.9.0
-agent-framework-openai==1.8.2
-agent-framework-foundry==1.8.2
-agent-framework-foundry-hosting==1.0.0a260618
-agent-framework-azure-ai-search==1.0.0b260521
-agent-framework-redis==1.0.0b260521
-agent-framework-chatkit==1.0.0b260528
-agent-framework-orchestrations==1.0.0
+# T1-12: Copilot SDK (preview); base package only, no telemetry extras.
+microsoft-copilot-sdk==2.0.14
 
-# =============================================================================
-# Observability (for tracing and monitoring)
-# =============================================================================
-azure-monitor-opentelemetry>=1.6.0
-opentelemetry-api>=1.39.0
-opentelemetry-sdk>=1.39.0
-opentelemetry-exporter-otlp>=1.39.0
+# T2-08 Azure SQL (Entra-only) and T2-10 Cosmos DB NoSQL data modules.
+azure-cosmos==4.17.1
+mssql-python==1.19.0

@@ -6,7 +6,7 @@ and API-to-API pipelines.
 
 ## Files
 - `main.py` — builds the agent (`FoundryChatClient` → `Agent`) and serves it on `InvocationsHostServer`
-- `agent.yaml` / `agent.manifest.yaml` — Foundry agent definition + deploy manifest
+- `azure.yaml` — unified azd project file: existing project, model deployment, agent definition (protocol 2.0.0, env, source deploy)
 - `requirements.txt` — local and Foundry remote-build dependencies
 - `Dockerfile` — optional container-based deployment path (not used by the source-code steps below)
 - `test_local.py` — build the agent and run one review against your project (no deploy needed)
@@ -22,13 +22,21 @@ Run the full host server with `pip install -r requirements.txt && python main.py
 ## Deploy to Azure
 
 Follow the shared [Microsoft Foundry source-code deployment prerequisites](../README.md#deploy-to-microsoft-foundry-azure), then run the following from the repository root. This deploys the
-checked-in name `benefits-review-invocations` with Python 3.14 remote build and Invocations 1.0.0.
+checked-in name `benefits-review-invocations` with Python 3.13 remote build and Invocations 2.0.0.
 
 ```powershell
+# Load the repo-root .env into this shell so azd receives FOUNDRY_PROJECT_ENDPOINT
+Get-Content (Join-Path (git rev-parse --show-toplevel) ".env") |
+	Where-Object { $_ -match '^\s*([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(.*)$' } |
+	ForEach-Object { Set-Item "env:$($Matches[1])" $Matches[2].Trim().Trim('"') }
+if (-not $env:FOUNDRY_PROJECT_ENDPOINT) { throw "Set FOUNDRY_PROJECT_ENDPOINT in the repo-root .env first." }
+
 Push-Location hosted-agents/benefits-review-invocations
 
-# First deployment in this directory only. Skip init when the azd environment is already configured.
-azd ai agent init --no-prompt --project-id $ProjectResourceId --agent-name benefits-review-invocations --model-deployment gpt-5.4-mini --protocol invocations --deploy-mode code --runtime python_3_14 --entry-point main.py --dep-resolution remote_build
+# First deployment in this directory only. Skip these three lines when the azd environment exists.
+azd env new benefits-review-invocations --subscription $SubscriptionId --location <region>
+azd env set FOUNDRY_PROJECT_ENDPOINT $env:FOUNDRY_PROJECT_ENDPOINT
+azd env set AZURE_AI_MODEL_DEPLOYMENT_NAME gpt-6.1-sol
 azd up
 
 Pop-Location
@@ -40,9 +48,13 @@ change creates a new version, so select the latest active version in the portal.
 
 ## Test the Azure deployment
 
-This is the **Invocations** protocol: send one structured benefits program, get one Markdown review back. The payload must be **JSON with a `message` field** (a plain string returns HTTP 500 — the server calls `request.json()`).
+This is the **Invocations** protocol: send one structured benefits program, get one Markdown review back. The payload must be **JSON with a `message` field** (malformed JSON, a non-object body or a missing/non-string `message` returns HTTP 400 — the `agent-framework-foundry-hosting` Invocations parser validates the body). The reply is JSON `{"response": "..."}`. The request format is defined by `agent-framework-foundry-hosting`, not by `azure-ai-agentserver-invocations`; this sample pins the current release, so keep `{"message": ...}` and re-test the request body whenever you bump the `agent-framework-foundry-hosting` pin.
 
 ```powershell
+# Load the repo-root .env into this shell (run from anywhere inside the repo)
+Get-Content (Join-Path (git rev-parse --show-toplevel) ".env") |
+	Where-Object { $_ -match '^\s*([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(.*)$' } |
+	ForEach-Object { Set-Item "env:$($Matches[1])" $Matches[2].Trim().Trim('"') }
 $Endpoint = $env:FOUNDRY_PROJECT_ENDPOINT.TrimEnd("/")
 $Token = az account get-access-token --resource https://ai.azure.com --query accessToken -o tsv
 $Headers = @{ Authorization = "Bearer $Token"; "Content-Type" = "application/json" }

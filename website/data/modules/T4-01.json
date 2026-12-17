@@ -1,0 +1,60 @@
+{
+  "id": "T4-01",
+  "title": "Telemetry and tracing",
+  "track": "T4",
+  "block": "T4-core",
+  "tier": "core",
+  "status": "mixed",
+  "availability": "available",
+  "level": 200,
+  "timeMinutes": 60,
+  "notebooks": [
+    "observability-and-evaluations/1-telemetry.ipynb",
+    "agent-framework/observability/1-agent-with-foundry-tracing.ipynb",
+    "agent-framework/observability/2-azure-ai-agent-observability.ipynb",
+    "agent-framework/observability/3-workflow-observability.ipynb",
+    "observability-and-evaluations/6-external-agents-and-cross-runtime-tracing.ipynb"
+  ],
+  "fsiScenario": "Trace an advisory agent across Foundry, Agent Framework and Azure Monitor",
+  "igniteIds": [
+    "A500",
+    "A501",
+    "BRK416"
+  ],
+  "codeSources": [
+    {
+      "label": "microsoft-opentelemetry",
+      "url": "https://github.com/microsoft/opentelemetry-distro-python"
+    },
+    {
+      "label": "Agent Framework 1.27 Foundry tracing sample (MIT)",
+      "url": "https://github.com/microsoft/agent-framework/blob/python-1.27.0/python/samples/02-agents/observability/foundry_tracing.py"
+    },
+    {
+      "label": "Agent Framework 1.27 workflow observability sample (MIT)",
+      "url": "https://github.com/microsoft/agent-framework/blob/python-1.27.0/python/samples/02-agents/observability/workflow_observability.py"
+    },
+    {
+      "label": "Agent Framework 1.27 manual local tracing sample (MIT)",
+      "url": "https://github.com/microsoft/agent-framework/blob/python-1.27.0/python/samples/02-agents/observability/advanced_manual_setup_console_output.py"
+    }
+  ],
+  "requires": [
+    "RC-PYTHON",
+    "RC-PINS",
+    "RC-ENV",
+    "RC-AZURE-LOGIN",
+    "RC-FOUNDRY-ENDPOINT",
+    "RC-MODEL-CHAT",
+    "RC-RBAC",
+    "RC-APP-INSIGHTS"
+  ],
+  "dependencies": [
+    "T0-01"
+  ],
+  "lastValidated": null,
+  "docPath": "/docs/workshop-guide/evaluate-observe-improve/t4-01",
+  "statusNote": "Notebook 6 local trace/registration scope passed 2026-12-16; remote ingestion and separate companion sources remain outside this result.",
+  "tierNote": "",
+  "changeType": "Upgrade + New"
+}

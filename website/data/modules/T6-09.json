@@ -1,0 +1,48 @@
+{
+  "id": "T6-09",
+  "title": "SRE agent and ARM MCP",
+  "track": "T6",
+  "block": "T6-elective",
+  "tier": "elective",
+  "status": "preview",
+  "availability": "available",
+  "level": 300,
+  "timeMinutes": 30,
+  "notebooks": [
+    "agent-platform/4-sre-agent-and-arm-mcp.ipynb"
+  ],
+  "fsiScenario": "Payment-service incident with human-approved remediation",
+  "igniteIds": [
+    "A115",
+    "A116",
+    "A117",
+    "A468",
+    "A532",
+    "A536",
+    "A537",
+    "A619",
+    "A1097",
+    "BRK415"
+  ],
+  "codeSources": [
+    {
+      "label": "sre-agent",
+      "url": "https://github.com/microsoft/sre-agent"
+    }
+  ],
+  "requires": [
+    "RC-PYTHON",
+    "RC-PINS",
+    "RC-AZURE-LOGIN",
+    "RC-APP-INSIGHTS",
+    "RC-PREVIEW"
+  ],
+  "dependencies": [
+    "T0-01"
+  ],
+  "lastValidated": "2026-12-16",
+  "docPath": "/docs/workshop-guide/ship-and-operate/t6-09",
+  "statusNote": "The read-only ARM MCP query passed. SRE Agent and Teams integrations remain untested.",
+  "tierNote": "",
+  "changeType": "New"
+}

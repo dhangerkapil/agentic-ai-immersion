@@ -1,0 +1,54 @@
+{
+  "id": "T3-01",
+  "title": "Toolboxes",
+  "track": "T3",
+  "block": "T3-core",
+  "tier": "core",
+  "status": "mixed",
+  "availability": "available",
+  "level": 300,
+  "timeMinutes": 30,
+  "notebooks": [
+    "azure-ai-agents/20-toolboxes.ipynb"
+  ],
+  "fsiScenario": "One compliance toolbox shared by three agents, with tool search",
+  "igniteIds": [
+    "A361",
+    "A362",
+    "A364",
+    "THR859",
+    "BRK253"
+  ],
+  "codeSources": [
+    {
+      "label": "Ignite LTG1185 lab repo",
+      "url": "https://github.com/microsoft/ignite26-LTG1185"
+    },
+    {
+      "label": "SDK toolbox CRUD (2.12 source)",
+      "url": "https://github.com/Azure/azure-sdk-for-python/blob/e5345c9da5382ac718401360bd48bda350e3e3c3/sdk/ai/azure-ai-projects/samples/toolboxes/sample_toolboxes_crud.py"
+    },
+    {
+      "label": "SDK toolbox search (2.12 source)",
+      "url": "https://github.com/Azure/azure-sdk-for-python/blob/e5345c9da5382ac718401360bd48bda350e3e3c3/sdk/ai/azure-ai-projects/samples/agents/tools/sample_toolboxes_with_search.py"
+    }
+  ],
+  "requires": [
+    "RC-PYTHON",
+    "RC-PINS",
+    "RC-ENV",
+    "RC-AZURE-LOGIN",
+    "RC-FOUNDRY-ENDPOINT",
+    "RC-MODEL-CHAT",
+    "RC-RBAC",
+    "RC-PREVIEW"
+  ],
+  "dependencies": [
+    "T0-01"
+  ],
+  "lastValidated": "2026-12-16",
+  "docPath": "/docs/workshop-guide/orchestrate-and-connect/t3-01",
+  "statusNote": "Toolbox CRUD is GA. The SDK sample marks tool search as Preview. Control-plane tool policy is also in Preview.",
+  "tierNote": "",
+  "changeType": "New"
+}

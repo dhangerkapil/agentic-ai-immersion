@@ -1,0 +1,49 @@
+{
+  "id": "T2-06",
+  "title": "Fabric data agent and ontology (doc only)",
+  "track": "T2",
+  "block": "T2-elective",
+  "tier": "elective",
+  "status": "mixed",
+  "availability": "planned",
+  "level": 300,
+  "timeMinutes": 30,
+  "notebooks": [],
+  "fsiScenario": "Risk-KPI Q&A over a lakehouse (data agent) and counterparty-limit questions over an ontology",
+  "igniteIds": [
+    "A814",
+    "A815",
+    "A816",
+    "A817",
+    "A818",
+    "A760",
+    "A763",
+    "A764",
+    "A810",
+    "A825"
+  ],
+  "codeSources": [
+    {
+      "label": "Ignite PREL42 lab repo (fabriciq-dataagent-mcp.ipynb, fabriciq-ontology-mcp.ipynb)",
+      "url": "https://github.com/microsoft/ignite26-PREL42"
+    },
+    {
+      "label": "Learn: Fabric data agent concepts",
+      "url": "https://learn.microsoft.com/fabric/data-science/concept-data-agent"
+    }
+  ],
+  "requires": [
+    "RC-PYTHON",
+    "RC-PINS",
+    "RC-PREVIEW",
+    "RC-FABRIC"
+  ],
+  "dependencies": [
+    "T0-01"
+  ],
+  "lastValidated": null,
+  "docPath": "/docs/workshop-guide/knowledge-memory-context/t2-06",
+  "statusNote": "Design walkthrough; data-agent features GA and preview, ontology and Fabric IQ tool preview",
+  "tierNote": "Fabric capacity",
+  "changeType": "New (doc only)"
+}

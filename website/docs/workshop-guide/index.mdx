@@ -1,0 +1,51 @@
+---
+title: Workshop guide
+sidebar_label: Workshop guide
+sidebar_position: 1
+slug: /workshop-guide
+description: How the Agentic AI Immersion workshop is organised, the definitions and badges used on every page, and how to use this guide.
+---
+
+import DocCardList from '@theme/DocCardList';
+
+# Workshop guide
+
+This guide is for attendees and for the people who deliver the workshop. It explains how the workshop is organised, then gives
+one page per module with steps, validation, a facilitator runbook and cleanup.
+
+## How the workshop is organised
+
+- **Tracks** (T0 to T8) group modules by what you build: foundations, agents and tools, knowledge, orchestration, evaluation,
+  security, shipping, models, and your own use case.
+- **Blocks** split each track into the **Core path**, **Electives** and **Instructor demos**, so you can fit the agenda to one,
+  two or three days.
+- **Modules** have stable IDs such as `T1-04`. A module can cover several notebooks. The ID stays the same when the notebook changes.
+
+## Definitions and legend
+
+| Badge | Meaning |
+|---|---|
+| <TierBadge tier="core" /> | Runs on a standard Foundry project plus common Azure resources. Agendas are built from these; a one-day event picks a subset (see the [Plan](/plan)). |
+| <TierBadge tier="elective" /> | Needs an extra tenant, admin consent, licence or capacity. The page lists what and why. |
+| <TierBadge tier="demo" /> | Limited preview or an alpha flag. Instructor-led only. |
+| <StatusBadge status="ga" /> | The feature is generally available. |
+| <StatusBadge status="preview" /> | The feature is in preview. APIs and behaviour can change. |
+| <StatusBadge status="mixed" /> | GA at its core, with some preview features. The page says which. |
+| Level 100 to 400 | 100 is introductory; 400 needs deep platform knowledge. |
+| Last validated | The date the module's notebook last ran end to end on the current SDK pins. Previews change often, so check it. |
+| Requires | Readiness check IDs (`RC-*`). Run the readiness check first and fix any that fail. |
+
+## How to use this guide
+
+1. **Attendees:** run the [readiness check](/docs/workshop-guide/foundations/t0-01), then open the [workshop tracker](/workshop)
+   and follow the modules for your track. Your progress stays in your browser.
+2. **Delivery leads:** start with the [Plan](/plan), then the [delivery guide](/docs/workshop-guide/delivery-guide) for roles, the engagement model and agendas.
+3. **Facilitators:** each module page has a **Facilitator runbook** that says where to click, what to run, what happens behind the
+   scenes, what to point at and what to say.
+
+Every module uses fictional companies (Contoso Bank, Woodgrove Bank, Fabrikam Insurance, Caldova Financial) and synthetic data.
+This is a community workshop, not an official Microsoft product.
+
+## Tracks
+
+<DocCardList />

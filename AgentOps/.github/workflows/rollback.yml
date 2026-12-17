@@ -1,12 +1,13 @@
 name: Rollback (AgentOps)
 
-# Manual rollback: redeploy a previous, known-good image tag. The tag is always
-# available in the registry (images are never deleted on deploy).
+# Manual rollback: route 100% of traffic back to an existing, known-good agent version
+# with agents.update_details(...). Versions are never deleted on deploy, so nothing is
+# rebuilt.
 on:
   workflow_dispatch:
     inputs:
-      image_tag:
-        description: "Image tag (short SHA) of the last known-good build to redeploy"
+      agent_version:
+        description: "Known-good agent version to route all traffic to"
         required: true
       environment:
         description: "Target environment"
@@ -15,10 +16,6 @@ on:
         type: choice
         options: [dev, test, prod]
 
-env:
-  REGISTRY: cr52fuduue6hkvi.azurecr.io
-  IMAGE_NAME: benefits-concierge
-
 jobs:
   rollback:
     runs-on: ubuntu-latest
@@ -26,16 +23,27 @@ jobs:
     permissions:
       id-token: write
       contents: read
+    defaults:
+      run:
+        working-directory: AgentOps
+    env:
+      FOUNDRY_PROJECT_ENDPOINT: ${{ vars.FOUNDRY_PROJECT_ENDPOINT }}
+      AZURE_AI_MODEL_DEPLOYMENT_NAME: ${{ vars.AZURE_AI_MODEL_DEPLOYMENT_NAME }}
+      # Pass the dispatch input through env (never inline it into the script text).
+      AGENT_VERSION: ${{ inputs.agent_version }}
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install -r requirements.txt
       - name: Azure login (OIDC)
         uses: azure/login@v2
         with:
           client-id: ${{ secrets.AZURE_CLIENT_ID }}
           tenant-id: ${{ secrets.AZURE_TENANT_ID }}
           subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
-      - name: Redeploy previous image
-        run: |
-          az ai foundry agent deploy \
-            --project ${{ vars.FOUNDRY_PROJECT_DEV }} \
-            --image ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:${{ github.event.inputs.image_tag }}
+      - name: Route traffic to the known-good version
+        run: python scripts/deploy_agent.py rollback --version "$AGENT_VERSION"
+      - name: Hosted smoke test (confirms the rolled-back version serves)
+        run: python scripts/deploy_agent.py smoke --expect-version "$AGENT_VERSION"

@@ -16,19 +16,19 @@ from __future__ import annotations
 import json
 import logging
 import os
-import warnings
 from pathlib import Path
 
-warnings.simplefilter("ignore")
-
-import httpx
-from agent_framework import Agent, MCPStreamableHTTPTool
+from agent_framework import Agent
 from agent_framework.foundry import FoundryChatClient
-from agent_framework_foundry_hosting import ResponsesHostServer
-from azure.identity import DefaultAzureCredential, get_bearer_token_provider
+from agent_framework_foundry_hosting import FoundryToolbox, ResponsesHostServer
+from azure.identity import DefaultAzureCredential
 from dotenv import load_dotenv
 
-load_dotenv()
+_AGENTOPS = Path(__file__).resolve().parent.parent.parent
+# Same order in every AgentOps entry point: AgentOps/.env wins, the repo-root .env fills gaps.
+# When hosted, neither file exists and the injected environment is used.
+load_dotenv(_AGENTOPS / ".env")
+load_dotenv(_AGENTOPS.parent / ".env")
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
 logger = logging.getLogger("benefits-concierge")
@@ -57,37 +57,17 @@ def load_instructions() -> str:
     return system
 
 
-class _ToolboxAuth(httpx.Auth):
-    """Inject a fresh Entra bearer token on every Toolbox MCP request."""
-
-    def __init__(self, token_provider) -> None:
-        self._get_token = token_provider
-
-    def auth_flow(self, request):
-        request.headers["Authorization"] = f"Bearer {self._get_token()}"
-        yield request
-
-
 def build_agent() -> Agent:
     """Build the agent from versioned prompts/config, optionally attaching the Toolbox."""
     cfg = load_config()
-    model = os.environ.get("AZURE_AI_MODEL_DEPLOYMENT_NAME") or cfg.get("model", "gpt-5.4-mini")
+    model = os.environ.get("AZURE_AI_MODEL_DEPLOYMENT_NAME") or cfg["model"]
     credential = DefaultAzureCredential()
 
     tools = None
     toolbox_name = os.environ.get("TOOLBOX_NAME", "").strip()
     if toolbox_name and not toolbox_name.startswith("${"):
-        token_provider = get_bearer_token_provider(credential, "https://ai.azure.com/.default")
-        http_client = httpx.AsyncClient(
-            auth=_ToolboxAuth(token_provider),
-            headers={"Foundry-Features": "Toolboxes=V1Preview"},
-            timeout=120.0,
-        )
-        url = f"{_project_endpoint().rstrip('/')}/toolboxes/{toolbox_name}/mcp?api-version=v1"
-        toolbox = MCPStreamableHTTPTool(name=toolbox_name, url=url, http_client=http_client, load_prompts=False)
-        # Foundry Toolbox does not implement MCP ping; the default probe terminates the session.
-        toolbox._ping_available = False
-        tools = [toolbox]
+        # FoundryToolbox resolves the endpoint from FOUNDRY_PROJECT_ENDPOINT + TOOLBOX_NAME.
+        tools = [FoundryToolbox(credential)]
         logger.info("Toolbox '%s' connected.", toolbox_name)
 
     client = FoundryChatClient(project_endpoint=_project_endpoint(), model=model, credential=credential)

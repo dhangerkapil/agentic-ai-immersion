@@ -1,0 +1,53 @@
+{
+  "id": "T2-09",
+  "title": "Azure HorizonDB (doc only)",
+  "track": "T2",
+  "block": "T2-elective",
+  "tier": "elective",
+  "status": "preview",
+  "availability": "planned",
+  "level": 300,
+  "timeMinutes": 30,
+  "notebooks": [],
+  "fsiScenario": "Cited coverage research with graph, full-text and DiskANN search",
+  "igniteIds": [
+    "A123",
+    "A124",
+    "A125",
+    "A126",
+    "A159",
+    "A160",
+    "A161",
+    "A457",
+    "A510",
+    "A640",
+    "A128",
+    "A157"
+  ],
+  "codeSources": [
+    {
+      "label": "Ignite LAB692 lab repo (HorizonDB legal research)",
+      "url": "https://github.com/microsoft/ignite26-LAB692"
+    },
+    {
+      "label": "Azure HorizonDB announcement",
+      "url": "https://aka.ms/ignite26/horizondb"
+    }
+  ],
+  "requires": [
+    "RC-PYTHON",
+    "RC-PINS",
+    "RC-AZURE-LOGIN",
+    "RC-MODEL-EMBEDDING",
+    "RC-PREVIEW",
+    "RC-HORIZONDB"
+  ],
+  "dependencies": [
+    "T0-01"
+  ],
+  "lastValidated": null,
+  "docPath": "/docs/workshop-guide/knowledge-memory-context/t2-09",
+  "statusNote": "Design walkthrough; HorizonDB GA, AI model management and AI functions preview (limited)",
+  "tierNote": "",
+  "changeType": "New (doc only)"
+}

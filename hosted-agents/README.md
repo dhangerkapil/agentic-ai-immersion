@@ -28,17 +28,19 @@ single, generic FSI scenario — **employee benefits**. You supply the agent cod
 
 ## Prerequisites
 
-- An existing **Microsoft Foundry project** in a supported Azure region with `gpt-5.4-mini`
-   (or another compatible chat model) deployed.
+- An existing **Microsoft Foundry project** in a supported Azure region with `gpt-6.1-sol`
+   (or another GPT 6.1 or later chat model) deployed.
 - **Azure CLI 2.80+** and the current **Azure Developer CLI (`azd`)**, signed in to the tenant and
    subscription that own the project.
 - The deploying identity needs **Foundry Project Manager** at project scope. For invocation only,
    use **Foundry Agent Consumer**; developers can use **Foundry User**.
-- **Python 3.13+** locally. These checked-in manifests and remote builds are validated with the
-   Foundry `python_3_14` hosted runtime.
+- **Python 3.13+** locally. These checked-in `azure.yaml` files and remote builds target the
+   Foundry `python_3_13` hosted runtime.
 - A repo-root `.env` containing `FOUNDRY_PROJECT_ENDPOINT` and
-   `AZURE_AI_MODEL_DEPLOYMENT_NAME=gpt-5.4-mini`. No API key is required; the code uses
+   `AZURE_AI_MODEL_DEPLOYMENT_NAME=gpt-6.1-sol`. No API key is required; the code uses
    `DefaultAzureCredential`.
+
+> Known issue (2026-12-15): GPT 6.2 models can return empty output through the Foundry project Responses route that hosted agents use ([azure-sdk-for-python #49169](https://github.com/Azure/azure-sdk-for-python/issues/49169)), so the interim default is `gpt-6.1-sol` (GA version 2026-09-29), read from `.env`. Keep any `gpt-6.2` deployments; switch back only after a project-route test of 6.2 returns text.
 
 ## Run locally
 
@@ -65,7 +67,7 @@ The advisor can use a **Foundry Toolbox** (web_search + code_interpreter) and **
 
 If `TOOLBOX_NAME` / `SKILL_NAMES` are unset, the advisor still runs, but it won't demonstrate the
 two capabilities that distinguish this sample. For the complete Azure deployment, use
-`TOOLBOX_NAME=agent-tools` and
+`TOOLBOX_NAME=benefits-advisor-tools` and
 `SKILL_NAMES=cost-analysis-methodology,regulatory-guidance`.
 
 ## Deploy to Microsoft Foundry (Azure)
@@ -77,8 +79,7 @@ build. The included `Dockerfile` is only for the alternative container-based dep
 
 ### 1. Authenticate and select the existing project
 
-Run these commands from the repository root. The project resource ID is the Azure resource ID—not
-the HTTPS project endpoint.
+Run these commands from the repository root. Step 3 uses the HTTPS project endpoint.
 
 ```powershell
 az login
@@ -91,17 +92,16 @@ az account set --subscription $SubscriptionId
 azd config set auth.useAzCliAuth true
 azd extension install azure.ai.agents
 
-$ProjectResourceId = "/subscriptions/$SubscriptionId/resourceGroups/$ResourceGroup/providers/Microsoft.CognitiveServices/accounts/$FoundryAccount/projects/$ProjectName"
 ```
 
 ### 2. Provision the advisor's Toolbox and managed Skills
 
-Run this before deploying `benefits-advisor-responses`. The first command creates `agent-tools`
+Run this before deploying `benefits-advisor-responses`. The first command creates `benefits-advisor-tools`
 with `web_search` and `code_interpreter` and promotes its new version to default. The second
 registers the bundled Skills as reusable Foundry resources.
 
 ```powershell
-$env:TOOLBOX_NAME = "agent-tools"
+$env:TOOLBOX_NAME = "benefits-advisor-tools"
 python AgentOps/src/tools/toolbox_config.py
 python hosted-agents/benefits-advisor-responses/provision_skills.py
 ```
@@ -111,28 +111,40 @@ if managed-Skill lookup is unavailable during startup.
 
 ### 3. Deploy each agent from source
 
-From each agent directory, initialize source-code deployment once, then run `azd up`. If that
-directory already has an initialized `azd` environment, skip `azd ai agent init` and run only
-`azd up`.
+Each agent folder has a checked-in **unified `azure.yaml`** (azd extension `azure.ai.agents` 1.3.1
+or later): an `azure.ai.project` service that points at your existing project through
+`FOUNDRY_PROJECT_ENDPOINT`, the agent service (kind, protocol 2.0.0, env, container size and
+`codeConfiguration` for source deploy) and, for the advisor, the `benefits-advisor-tools` Toolbox
+service. There is no `agent.yaml` or `agent.manifest.yaml`: azd 1.3.1 rejects the old manifest
+layout. Create one azd environment per folder, set its two values, then run `azd up`:
 
 ```powershell
+$Endpoint = "https://$FoundryAccount.services.ai.azure.com/api/projects/$ProjectName"
+
 Push-Location hosted-agents/benefits-review-invocations
-azd ai agent init --no-prompt --project-id $ProjectResourceId --agent-name benefits-review-invocations --model-deployment gpt-5.4-mini --protocol invocations --deploy-mode code --runtime python_3_14 --entry-point main.py --dep-resolution remote_build
+azd env new benefits-review-invocations --subscription $SubscriptionId --location <region>
+azd env set FOUNDRY_PROJECT_ENDPOINT $Endpoint
+azd env set AZURE_AI_MODEL_DEPLOYMENT_NAME gpt-6.1-sol
 azd up
 Pop-Location
 
 Push-Location hosted-agents/benefits-advisor-responses
-azd ai agent init --no-prompt --project-id $ProjectResourceId --agent-name benefits-advisor-responses --model-deployment gpt-5.4-mini --protocol responses --deploy-mode code --runtime python_3_14 --entry-point main.py --dep-resolution remote_build
+azd env new benefits-advisor-responses --subscription $SubscriptionId --location <region>
+azd env set FOUNDRY_PROJECT_ENDPOINT $Endpoint
+azd env set AZURE_AI_MODEL_DEPLOYMENT_NAME gpt-6.1-sol
 azd up
 Pop-Location
 ```
 
+If a folder already has an azd environment, run only `azd up`. The `deployments` entry in
+`azure.yaml` declares `gpt-6.1-sol` (version 2026-09-29, DataZoneStandard, capacity 10); delete
+that entry if your project already has the deployment and you don't want azd to manage it.
 The expected deployed resources are:
 
 | Agent | Runtime | Protocol | Required environment |
 |-------|---------|----------|----------------------|
-| `benefits-review-invocations` | `python_3_14` | Invocations 1.0.0 | `AZURE_AI_MODEL_DEPLOYMENT_NAME` |
-| `benefits-advisor-responses` | `python_3_14` | Responses 1.0.0 | model, `TOOLBOX_NAME=agent-tools`, `SKILL_NAMES` |
+| `benefits-review-invocations` | `python_3_13` | Invocations 2.0.0 | `AZURE_AI_MODEL_DEPLOYMENT_NAME` |
+| `benefits-advisor-responses` | `python_3_13` | Responses 2.0.0 | model, `TOOLBOX_NAME=benefits-advisor-tools`, `SKILL_NAMES` |
 
 `azd up` packages the source, computes its SHA-256, uploads it, configures RBAC, and waits for the
 new version. Do not invoke the version until its status is **`active`**. If it becomes **`failed`**,
@@ -141,7 +153,7 @@ logs are available.
 
 ### Programmatic/CD deployment
 
-For automation, use `azure-ai-projects>=2.2.0` or the REST multipart API. The remote-build ZIP must
+For automation, use `project_client.agents.create_version_from_code(...)` in `azure-ai-projects` 2.12 (see [`AgentOps/scripts/deploy_agent.py`](../AgentOps/scripts/deploy_agent.py)) or the REST multipart API. The remote-build ZIP must
 be flat—no top-level wrapper directory:
 
 ```text
@@ -172,7 +184,7 @@ There are two pinning layers. Keep the hosted runtime's minimal pins aligned wit
 
 **Do not replace the explicit packages with `agent-framework[foundry]`.** At the validated versions,
 that meta-package expands to `agent-framework-core[all]` and unrelated extras whose constraints can
-make a Python 3.14 remote build fail with `ResolutionImpossible`. Update root `requirements.in`,
+make a remote build fail with `ResolutionImpossible`. Update root `requirements.in`,
 re-lock, mirror the explicit runtime pins, run the local smoke tests, and then deploy a new version.
 
 ## ✅ Test after deployment
@@ -212,10 +224,10 @@ The portal **Agent playground** is also useful for interactive testing. Be sure 
 | **401 on deploy/invoke** | Acquire a token for `https://ai.azure.com`; confirm `az account show` points to the project tenant/subscription. |
 | **403 on deploy** | Deployment requires **Foundry Project Manager** at project scope. **Foundry User** alone is not sufficient to create hosted versions. Allow time for role propagation. |
 | **403 on invoke** | Grant **Foundry Agent Consumer** (invoke only) or **Foundry User** (develop and invoke) at project scope. |
-| **HTTP 500 on `invoke` (Review/Invocations)** | The Invocations server calls `request.json()` — send **JSON**: `'{"message":"..."}'`, not a plain string. (Responses/Advisor accepts a plain string.) |
+| **HTTP 400 on `invoke` (Review/Invocations)** | The `agent-framework-foundry-hosting` Invocations parser requires a **JSON object with a string `message`**: send `'{"message":"..."}'`, not a plain string (malformed JSON, a non-object body or a missing `message` returns 400). The reply is JSON `{"response": "..."}` (streamed replies use SSE `delta`/`done`/`error` events). Re-test the request body when you bump `agent-framework-foundry-hosting`. (Responses/Advisor accepts a plain string.) |
 | **Version is `failed` / `CodeError`** | Read the version's `error.message`. Keep the ZIP flat and retain the explicit minimal dependency pins; don't use `agent-framework[foundry]`. |
 | **`424 session_not_ready`** | Capture `x-agent-session-id`, stream `.../sessions/{id}:logstream?api-version=v1`, fix startup/readiness, and deploy a new version. |
-| **Toolbox session closes immediately** | Foundry Toolbox doesn't implement MCP `ping`; keep the `_ping_available = False` compatibility setting in the advisor and AgentOps clients. |
+| **Toolbox tools missing or 401** | Both clients use `FoundryToolbox(credential)` from `agent_framework_foundry_hosting`: it reads `FOUNDRY_PROJECT_ENDPOINT` + `TOOLBOX_NAME` (or `TOOLBOX_ENDPOINT`), requests a token for `https://ai.azure.com/.default` and sends the `Toolboxes=V1Preview` header. Check that the toolbox exists and has a default version (`python AgentOps/src/tools/toolbox_config.py`). |
 | **HTTP 500 model access from a deployed agent** | Check the hosted agent's platform identity and project role assignments, wait for propagation, then retry. |
 | **`az login` / wrong subscription** | `az login` then `az account set --subscription <id>`; confirm with `az account show`. |
 | **Missing values** | These agents read the repo-root `.env` — no API keys; leave `AZURE_OPENAI_API_KEY` blank. |

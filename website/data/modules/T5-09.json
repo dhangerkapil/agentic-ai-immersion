@@ -1,0 +1,48 @@
+{
+  "id": "T5-09",
+  "title": "Agent Framework middleware",
+  "track": "T5",
+  "block": "T5-core",
+  "tier": "core",
+  "status": "ga",
+  "availability": "available",
+  "level": 200,
+  "timeMinutes": 110,
+  "notebooks": [
+    "agent-framework/middleware/1-agent-and-run-level-middleware.ipynb",
+    "agent-framework/middleware/2-function-based-middleware.ipynb",
+    "agent-framework/middleware/3-class-based-middleware.ipynb",
+    "agent-framework/middleware/4-decorator-middleware.ipynb",
+    "agent-framework/middleware/5-chat-middleware.ipynb",
+    "agent-framework/middleware/6-exception-handling-with-middleware.ipynb",
+    "agent-framework/middleware/7-middleware-termination.ipynb",
+    "agent-framework/middleware/8-override-result-with-middleware.ipynb",
+    "agent-framework/middleware/9-shared-state-middleware.ipynb"
+  ],
+  "fsiScenario": "Contoso Bank request screening, synthetic trade auditing and market-data response shaping",
+  "igniteIds": [],
+  "codeSources": [
+    {
+      "label": "Agent Framework 1.27 middleware samples (Microsoft, MIT)",
+      "url": "https://github.com/microsoft/agent-framework/tree/python-1.27.0/python/samples/02-agents/middleware"
+    }
+  ],
+  "requires": [
+    "RC-PYTHON",
+    "RC-PINS",
+    "RC-ENV",
+    "RC-AZURE-LOGIN",
+    "RC-FOUNDRY-ENDPOINT",
+    "RC-MODEL-CHAT",
+    "RC-REGION-QUOTA",
+    "RC-RBAC"
+  ],
+  "dependencies": [
+    "T0-01"
+  ],
+  "lastValidated": "2026-12-16",
+  "docPath": "/docs/workshop-guide/secure-and-govern/t5-09",
+  "statusNote": "GA",
+  "tierNote": "",
+  "changeType": "Upgrade"
+}

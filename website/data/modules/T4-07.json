@@ -1,0 +1,33 @@
+{
+  "id": "T4-07",
+  "title": "Red-team security testing",
+  "track": "T4",
+  "block": "T4-core",
+  "tier": "core",
+  "status": "preview",
+  "availability": "available",
+  "level": 200,
+  "timeMinutes": 30,
+  "notebooks": [
+    "observability-and-evaluations/5-red-team-security-testing.ipynb"
+  ],
+  "fsiScenario": "Banking assistant safety sign-off",
+  "igniteIds": [
+    "BRK248"
+  ],
+  "codeSources": [
+    {
+      "label": "Ignite PREL35 lab repo",
+      "url": "https://github.com/microsoft/ignite26-PREL35"
+    }
+  ],
+  "requires": [],
+  "dependencies": [
+    "T0-01"
+  ],
+  "lastValidated": null,
+  "docPath": "/docs/workshop-guide/evaluate-observe-improve/t4-07",
+  "statusNote": "Preview",
+  "tierNote": "",
+  "changeType": "Upgrade"
+}

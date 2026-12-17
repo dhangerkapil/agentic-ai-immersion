@@ -1,0 +1,31 @@
+{
+  "id": "T3-03",
+  "title": "Multi-agent workflows",
+  "track": "T3",
+  "block": "T3-core",
+  "tier": "core",
+  "status": "preview",
+  "availability": "available",
+  "level": 200,
+  "timeMinutes": 30,
+  "notebooks": [
+    "azure-ai-agents/6-multi-agent-solution-with-workflows.ipynb"
+  ],
+  "fsiScenario": "Insurance claims workflow",
+  "igniteIds": [],
+  "codeSources": [
+    {
+      "label": "azure-ai-projects samples",
+      "url": "https://github.com/Azure/azure-sdk-for-python/tree/main/sdk/ai/azure-ai-projects/samples"
+    }
+  ],
+  "requires": [],
+  "dependencies": [
+    "T0-01"
+  ],
+  "lastValidated": null,
+  "docPath": "/docs/workshop-guide/orchestrate-and-connect/t3-03",
+  "statusNote": "Preview",
+  "tierNote": "",
+  "changeType": "Upgrade"
+}

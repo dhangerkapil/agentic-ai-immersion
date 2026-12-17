@@ -1,0 +1,40 @@
+{
+  "id": "T0-02",
+  "title": "Zero trust for AI readiness",
+  "track": "T0",
+  "block": "T0-elective",
+  "tier": "elective",
+  "status": "ga",
+  "availability": "available",
+  "level": 300,
+  "timeMinutes": 30,
+  "notebooks": [
+    "foundations/1-zero-trust-for-ai-readiness.ipynb"
+  ],
+  "fsiScenario": "CISO pre-read: AI pillar posture before building agents",
+  "igniteIds": [
+    "LAB684"
+  ],
+  "codeSources": [
+    {
+      "label": "microsoft/zerotrustassessment",
+      "url": "https://github.com/microsoft/zerotrustassessment"
+    },
+    {
+      "label": "LAB684 public sample-report route",
+      "url": "https://github.com/microsoft/ignite26-LAB684/blob/main/instructions/README.md"
+    }
+  ],
+  "requires": [
+    "RC-PYTHON",
+    "RC-PINS"
+  ],
+  "dependencies": [
+    "T0-01"
+  ],
+  "lastValidated": "2026-12-16",
+  "docPath": "/docs/workshop-guide/foundations/t0-02",
+  "statusNote": "GA",
+  "tierNote": "",
+  "changeType": "New"
+}

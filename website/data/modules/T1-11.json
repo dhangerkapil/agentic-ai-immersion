@@ -1,0 +1,45 @@
+{
+  "id": "T1-11",
+  "title": "Harness agent",
+  "track": "T1",
+  "block": "T1-core",
+  "tier": "core",
+  "status": "ga",
+  "availability": "available",
+  "level": 300,
+  "timeMinutes": 30,
+  "notebooks": [
+    "agent-framework/harness/1-harness-agent.ipynb"
+  ],
+  "fsiScenario": "Wealth-research harness agent with approval-gated tools",
+  "igniteIds": [
+    "THR1804"
+  ],
+  "codeSources": [
+    {
+      "label": "Agent Framework 1.27 harness samples",
+      "url": "https://github.com/microsoft/agent-framework/tree/python-1.27.0/python/samples/02-agents/harness"
+    },
+    {
+      "label": "Approval with sessions",
+      "url": "https://github.com/microsoft/agent-framework/blob/python-1.27.0/python/samples/02-agents/tools/function_tool_with_approval_and_sessions.py"
+    }
+  ],
+  "requires": [
+    "RC-PYTHON",
+    "RC-PINS",
+    "RC-ENV",
+    "RC-AZURE-LOGIN",
+    "RC-FOUNDRY-ENDPOINT",
+    "RC-MODEL-CHAT",
+    "RC-RBAC"
+  ],
+  "dependencies": [
+    "T0-01"
+  ],
+  "lastValidated": "2026-12-16",
+  "docPath": "/docs/workshop-guide/build-agents-and-tools/t1-11",
+  "statusNote": "GA. The live approval and denial checks passed. Compaction did not trigger.",
+  "tierNote": "",
+  "changeType": "New"
+}

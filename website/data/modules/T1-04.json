@@ -1,0 +1,58 @@
+{
+  "id": "T1-04",
+  "title": "Web search with Web IQ",
+  "track": "T1",
+  "block": "T1-core",
+  "tier": "core",
+  "status": "mixed",
+  "availability": "available",
+  "level": 200,
+  "timeMinutes": 30,
+  "notebooks": [
+    "azure-ai-agents/4-web-search.ipynb"
+  ],
+  "fsiScenario": "Adverse-media and capital-markets research with scoped domains",
+  "igniteIds": [
+    "A264",
+    "A265",
+    "A266",
+    "A267",
+    "A268",
+    "A269",
+    "A270",
+    "A271",
+    "A419",
+    "A420",
+    "A421",
+    "A367"
+  ],
+  "codeSources": [
+    {
+      "label": "Ignite PREL42 lab repo",
+      "url": "https://github.com/microsoft/ignite26-PREL42"
+    },
+    {
+      "label": "azure-ai-projects samples",
+      "url": "https://github.com/Azure/azure-sdk-for-python/tree/main/sdk/ai/azure-ai-projects/samples"
+    }
+  ],
+  "requires": [
+    "RC-PYTHON",
+    "RC-PINS",
+    "RC-ENV",
+    "RC-AZURE-LOGIN",
+    "RC-FOUNDRY-ENDPOINT",
+    "RC-MODEL-CHAT",
+    "RC-REGION-QUOTA",
+    "RC-RBAC",
+    "RC-PREVIEW"
+  ],
+  "dependencies": [
+    "T0-01"
+  ],
+  "lastValidated": "2026-12-16",
+  "docPath": "/docs/workshop-guide/build-agents-and-tools/t1-04",
+  "statusNote": "GA (`WebIQPreviewTool` preview)",
+  "tierNote": "",
+  "changeType": "Upgrade"
+}

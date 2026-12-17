@@ -1,0 +1,5 @@
+# Isolated extra for notebook 10 part B (module T5-02). Install ON TOP of the root lock;
+# the root requirements.in/.txt are unchanged. agent-hooks-sdk is a pre-release with no
+# dependencies (the wheel bundles its Rust core). Agent Framework 1.27 imports it as an
+# optional extra for create_agent_hooks_middleware.
+agent-hooks-sdk==0.1.0b3

@@ -1,0 +1,45 @@
+{
+  "id": "T6-04",
+  "title": "AgentOps: code deploy, smoke gate and rollback",
+  "track": "T6",
+  "block": "T6-core",
+  "tier": "core",
+  "status": "mixed",
+  "availability": "available",
+  "level": 200,
+  "timeMinutes": 30,
+  "notebooks": [
+    "AgentOps"
+  ],
+  "fsiScenario": "Benefits concierge GitOps pipeline: code deploy, hosted smoke gate and version rollback",
+  "igniteIds": [
+    "A703"
+  ],
+  "codeSources": [
+    {
+      "label": "azure-ai-projects samples",
+      "url": "https://github.com/Azure/azure-sdk-for-python/tree/main/sdk/ai/azure-ai-projects/samples"
+    }
+  ],
+  "requires": [
+    "RC-PYTHON",
+    "RC-PINS",
+    "RC-ENV",
+    "RC-AZURE-LOGIN",
+    "RC-FOUNDRY-ENDPOINT",
+    "RC-MODEL-CHAT",
+    "RC-REGION-QUOTA",
+    "RC-RBAC",
+    "RC-PREVIEW",
+    "RC-STORAGE-NETWORK",
+    "RC-APP-INSIGHTS"
+  ],
+  "dependencies": [
+    "T0-01"
+  ],
+  "lastValidated": "2026-12-15",
+  "docPath": "/docs/workshop-guide/ship-and-operate/t6-04",
+  "statusNote": "GA / preview",
+  "tierNote": "",
+  "changeType": "Upgrade"
+}

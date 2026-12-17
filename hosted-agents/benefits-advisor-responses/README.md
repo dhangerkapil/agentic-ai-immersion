@@ -6,9 +6,9 @@ Skills** (embedded `SKILL.md` guidance). Good for interactive advisory and resea
 
 ## Files
 - `main.py` — builds the agent and serves it on `ResponsesHostServer` (Toolbox + Skills wired in)
-- `provision_skills.py` — registers the Skills with the project (`beta.skills`)
+- `provision_skills.py` — registers the Skills with the project (`project_client.skills`)
 - `skills/<name>/SKILL.md` — cost-analysis + regulatory-guidance skills
-- `agent.yaml` / `agent.manifest.yaml` — Foundry agent definition + deploy manifest
+- `azure.yaml` — unified azd project file: existing project, model deployment, agent definition (protocol 2.0.0, env, source deploy) and the Toolbox
 - `requirements.txt` — local and Foundry remote-build dependencies
 - `Dockerfile` — optional container-based deployment path (not used by the source-code steps below)
 - `test_local.py` — build the agent and run one turn against your project
@@ -18,24 +18,32 @@ Skills** (embedded `SKILL.md` guidance). Good for interactive advisory and resea
 # from repo root, workshop venv active, after `az login`
 python hosted-agents/benefits-advisor-responses/test_local.py
 ```
-Optional tools/skills (repo-root `.env`): `TOOLBOX_NAME=agent-tools`,
+Optional tools/skills (repo-root `.env`): `TOOLBOX_NAME=benefits-advisor-tools`,
 `SKILL_NAMES=cost-analysis-methodology,regulatory-guidance`. If unset, the agent still runs
 (without tools/skills). Full host server: `pip install -r requirements.txt && python main.py` (port 8088).
 
 ## Deploy to Azure
 
 Follow the shared [Microsoft Foundry source-code deployment prerequisites](../README.md#deploy-to-microsoft-foundry-azure). From the repository root, provision the Toolbox and managed Skills
-first, then deploy the checked-in `benefits-advisor-responses` agent with Responses 1.0.0:
+first, then deploy the checked-in `benefits-advisor-responses` agent with Responses 2.0.0:
 
 ```powershell
-$env:TOOLBOX_NAME = "agent-tools"
+# Load the repo-root .env into this shell so azd receives FOUNDRY_PROJECT_ENDPOINT
+Get-Content (Join-Path (git rev-parse --show-toplevel) ".env") |
+	Where-Object { $_ -match '^\s*([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(.*)$' } |
+	ForEach-Object { Set-Item "env:$($Matches[1])" $Matches[2].Trim().Trim('"') }
+if (-not $env:FOUNDRY_PROJECT_ENDPOINT) { throw "Set FOUNDRY_PROJECT_ENDPOINT in the repo-root .env first." }
+
+$env:TOOLBOX_NAME = "benefits-advisor-tools"
 python AgentOps/src/tools/toolbox_config.py
 python hosted-agents/benefits-advisor-responses/provision_skills.py
 
 Push-Location hosted-agents/benefits-advisor-responses
 
-# First deployment in this directory only. Skip init when the azd environment is already configured.
-azd ai agent init --no-prompt --project-id $ProjectResourceId --agent-name benefits-advisor-responses --model-deployment gpt-5.4-mini --protocol responses --deploy-mode code --runtime python_3_14 --entry-point main.py --dep-resolution remote_build
+# First deployment in this directory only. Skip these three lines when the azd environment exists.
+azd env new benefits-advisor-responses --subscription $SubscriptionId --location <region>
+azd env set FOUNDRY_PROJECT_ENDPOINT $env:FOUNDRY_PROJECT_ENDPOINT
+azd env set AZURE_AI_MODEL_DEPLOYMENT_NAME gpt-6.1-sol
 azd up
 
 Pop-Location
@@ -43,7 +51,7 @@ Pop-Location
 
 Wait until the new version is **`active`** before testing. The source ZIP must contain `main.py`,
 `requirements.txt`, and `skills/*/SKILL.md` at its root. The deployment environment must contain
-`AZURE_AI_MODEL_DEPLOYMENT_NAME=gpt-5.4-mini`, `TOOLBOX_NAME=agent-tools`, and
+`AZURE_AI_MODEL_DEPLOYMENT_NAME=gpt-6.1-sol`, `TOOLBOX_NAME=benefits-advisor-tools`, and
 `SKILL_NAMES=cost-analysis-methodology,regulatory-guidance`.
 
 ## Test the Azure deployment
@@ -51,6 +59,10 @@ Wait until the new version is **`active`** before testing. The source ZIP must c
 This is the **Responses** protocol: multi-turn, streaming, model-directed tools. Ask conversational questions; it computes/searches and replies with tables.
 
 ```powershell
+# Load the repo-root .env into this shell (run from anywhere inside the repo)
+Get-Content (Join-Path (git rev-parse --show-toplevel) ".env") |
+	Where-Object { $_ -match '^\s*([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(.*)$' } |
+	ForEach-Object { Set-Item "env:$($Matches[1])" $Matches[2].Trim().Trim('"') }
 $Endpoint = $env:FOUNDRY_PROJECT_ENDPOINT.TrimEnd("/")
 $Token = az account get-access-token --resource https://ai.azure.com --query accessToken -o tsv
 $Headers = @{ Authorization = "Bearer $Token"; "Content-Type" = "application/json" }
@@ -82,12 +94,17 @@ More sample questions to try:
 | 3 | `What is a P50 benefits cost benchmark and how do I move from P25 to P50?` | skills knowledge |
 | 4 | `Find current 2026 market trends for parental-leave top-ups and summarize.` | web_search (needs Toolbox) |
 
-Call from Python (OpenAI-compatible Responses endpoint):
+Call from Python (OpenAI-compatible Responses endpoint; save as a `.py` file inside the repo so
+`load_dotenv()` finds the repo-root `.env`):
 ```python
+import os
 from azure.ai.projects import AIProjectClient
 from azure.identity import DefaultAzureCredential
-c = AIProjectClient(endpoint="<project-endpoint>", credential=DefaultAzureCredential(), allow_preview=True)
+from dotenv import load_dotenv
+
+load_dotenv()
+c = AIProjectClient(endpoint=os.environ["FOUNDRY_PROJECT_ENDPOINT"], credential=DefaultAzureCredential(), allow_preview=True)
 oai = c.get_openai_client(agent_name="benefits-advisor-responses")
-print(oai.responses.create(input="Benchmark dental coverage cost for 300 staff.", model="gpt-5.4-mini").output_text)
+print(oai.responses.create(input="Benchmark dental coverage cost for 300 staff.", model=os.environ["AZURE_AI_MODEL_DEPLOYMENT_NAME"]).output_text)
 ```
 Tool questions (#1, #4) need a Toolbox: redeploy with `TOOLBOX_NAME` set; without it the agent still answers from reasoning + skills.

@@ -2,9 +2,9 @@
   "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentParameters.json#",
   "contentVersion": "1.0.0.0",
   "parameters": {
-    "foundryAccountName": { "value": "kd-foundry" },
-    "modelName": { "value": "gpt-5.4-mini" },
-    "modelVersion": { "value": "2025-04-14" },
-    "capacity": { "value": 20 }
+    "foundryAccountName": { "value": "<dev-foundry-account>" },
+    "modelName": { "value": "gpt-6.1-sol" },
+    "modelVersion": { "value": "2026-09-29" },
+    "capacity": { "value": 10 }
   }
 }

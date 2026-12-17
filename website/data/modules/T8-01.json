@@ -1,0 +1,31 @@
+{
+  "id": "T8-01",
+  "title": "Bring your own use case: roadmap",
+  "track": "T8",
+  "block": "T8-core",
+  "tier": "core",
+  "status": "ga",
+  "availability": "available",
+  "level": 200,
+  "timeMinutes": 30,
+  "notebooks": [
+    "byouc"
+  ],
+  "fsiScenario": "Your own FSI use case, turned into a First / Then / Next roadmap",
+  "igniteIds": [],
+  "codeSources": [
+    {
+      "label": "Azure AI Projects SDK samples",
+      "url": "https://github.com/Azure/azure-sdk-for-python/tree/main/sdk/ai/azure-ai-projects/samples"
+    }
+  ],
+  "requires": [],
+  "dependencies": [
+    "T0-01"
+  ],
+  "lastValidated": "2026-12-16",
+  "docPath": "/docs/workshop-guide/bring-your-own-use-case/t8-01",
+  "statusNote": "Planning and roadmap export/import verified; generated pilot execution is validated separately.",
+  "tierNote": "",
+  "changeType": "Upgrade"
+}

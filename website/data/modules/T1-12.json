@@ -1,0 +1,43 @@
+{
+  "id": "T1-12",
+  "title": "Copilot SDK agent",
+  "track": "T1",
+  "block": "T1-elective",
+  "tier": "elective",
+  "status": "preview",
+  "availability": "available",
+  "level": 300,
+  "timeMinutes": 30,
+  "notebooks": [
+    "agent-framework/agents/10-copilot-sdk-agent.ipynb"
+  ],
+  "fsiScenario": "Ops assistant with a read-only MCP knowledge base and a sandbox",
+  "igniteIds": [
+    "A186",
+    "BRK281"
+  ],
+  "codeSources": [
+    {
+      "label": "Copilot SDK Python API",
+      "url": "https://github.com/microsoft/copilot-sdk/blob/main/python/README.md"
+    },
+    {
+      "label": "Pinned Python package",
+      "url": "https://pypi.org/project/microsoft-copilot-sdk/2.0.14/"
+    }
+  ],
+  "requires": [
+    "RC-PYTHON",
+    "RC-PINS",
+    "RC-PREVIEW",
+    "RC-GITHUB-COPILOT"
+  ],
+  "dependencies": [
+    "T0-01"
+  ],
+  "lastValidated": "2026-12-16",
+  "docPath": "/docs/workshop-guide/build-agents-and-tools/t1-12",
+  "statusNote": "Preview. The announcement and Python Alpha classifier differ. The two MCP tools passed. OS sandbox isolation was not tested.",
+  "tierNote": "",
+  "changeType": "New"
+}

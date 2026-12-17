@@ -1,0 +1,57 @@
+{
+  "id": "T6-08",
+  "title": "Functions MCP and connectors",
+  "track": "T6",
+  "block": "T6-elective",
+  "tier": "elective",
+  "status": "mixed",
+  "availability": "available",
+  "level": 300,
+  "timeMinutes": 30,
+  "notebooks": [
+    "agent-platform/3-functions-mcp-and-connectors.ipynb",
+    "agent-platform/functions-mcp/function_app.py",
+    "agent-platform/functions-mcp/connector_probe.py"
+  ],
+  "fsiScenario": "Claims MCP tools hosted on Azure Functions",
+  "igniteIds": [
+    "A525",
+    "A526",
+    "A527",
+    "A609",
+    "A610",
+    "A611",
+    "A612",
+    "A641"
+  ],
+  "codeSources": [
+    {
+      "label": "Durable Agent Framework sample (MIT, pinned)",
+      "url": "https://github.com/microsoft/agent-framework-durable-extension/tree/ec5c712f2a1652bd513d531bdf706bee12d5e159"
+    },
+    {
+      "label": "Azure Connectors SDK (MIT, pinned)",
+      "url": "https://github.com/Azure/connectors-python-sdk/tree/8626100e6fe94c894e412539136fdef7f0b1020f"
+    }
+  ],
+  "requires": [
+    "RC-PYTHON",
+    "RC-PINS",
+    "RC-ENV",
+    "RC-AZURE-LOGIN",
+    "RC-FOUNDRY-ENDPOINT",
+    "RC-MODEL-CHAT",
+    "RC-REGION-QUOTA",
+    "RC-RBAC",
+    "RC-FUNCTIONS",
+    "RC-PREVIEW"
+  ],
+  "dependencies": [
+    "T0-01"
+  ],
+  "lastValidated": "2026-12-16",
+  "docPath": "/docs/workshop-guide/ship-and-operate/t6-08",
+  "statusNote": "The native MCP tool passed on a local Functions host. The durable binding uses a release candidate. Cloud deployment and managed connector remain untested.",
+  "tierNote": "",
+  "changeType": "New"
+}

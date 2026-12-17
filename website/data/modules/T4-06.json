@@ -1,0 +1,50 @@
+{
+  "id": "T4-06",
+  "title": "Insights and optimizer",
+  "track": "T4",
+  "block": "T4-core",
+  "tier": "core",
+  "status": "mixed",
+  "availability": "available",
+  "level": 300,
+  "timeMinutes": 30,
+  "notebooks": [
+    "observability-and-evaluations/10-agent-insights-and-optimizer-loop.ipynb"
+  ],
+  "fsiScenario": "Analyze synthetic dispute traces and compare agent instructions against a rubric",
+  "igniteIds": [
+    "A400",
+    "A401",
+    "A402",
+    "A246",
+    "A248",
+    "A903",
+    "A1001"
+  ],
+  "codeSources": [
+    {
+      "label": "Ignite LAB663 lab repo",
+      "url": "https://github.com/microsoft/ignite26-LAB663"
+    }
+  ],
+  "requires": [
+    "RC-PYTHON",
+    "RC-PINS",
+    "RC-ENV",
+    "RC-AZURE-LOGIN",
+    "RC-FOUNDRY-ENDPOINT",
+    "RC-MODEL-CHAT",
+    "RC-RBAC",
+    "RC-APP-INSIGHTS",
+    "RC-STORAGE-NETWORK",
+    "RC-PREVIEW"
+  ],
+  "dependencies": [
+    "T0-01"
+  ],
+  "lastValidated": "2026-12-16",
+  "docPath": "/docs/workshop-guide/evaluate-observe-improve/t4-06",
+  "statusNote": "Live analysis, optimization and cleanup passed at 50,000 tokens per minute. Scores cover two synthetic training cases. Insights is GA. The optimizer and handoff are marked Preview.",
+  "tierNote": "",
+  "changeType": "New"
+}

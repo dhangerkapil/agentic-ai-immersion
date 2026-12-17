@@ -2,57 +2,118 @@
 
 ## Project Overview
 
-This is a hands-on workshop repository for building AI agents with Microsoft Azure AI Foundry. It covers Azure AI Agents SDK, Microsoft Agent Framework, observability, evaluations, and hosted agents.
+This is a hands-on workshop repository for building AI agents for financial services with Microsoft Foundry. It has nine tracks (T0–T8): foundations, agents and tools, knowledge and memory, orchestration, evaluation and observability, security and governance, shipping and operating (hosted agents, AgentOps, M365), models and multimodal, and bring your own use case. Module metadata lives in `website/data/modules/*.json`; each module page in `website/docs/workshop-guide/` renders its header from that JSON.
 
 ### Repository Structure
 
 ```
-azure-ai-agents/           # Azure AI Agents notebooks (basics, tools, search, MCP, IQ, memory, hosted-skills)
-agent-framework/            # Microsoft Agent Framework notebooks
-  agents/                   #   Agent providers (Azure AI, OpenAI, etc.)
-  workflows/                #   Multi-agent workflows (sequential, magentic, human-in-the-loop)
-  middleware/                #   Function/class/decorator middleware patterns
-  threads/                  #   Custom thread stores (Redis, suspend/resume)
-  context-providers/         #   Context providers (simple, AI Search agentic retrieval)
-  skills/                   #   Agent Skills (file-based, code-defined, FSI scenarios)
-  observability/             #   Tracing with Foundry & OpenTelemetry
-observability-and-evaluations/  # Telemetry, agent evaluation, red-team testing
-byouc/                      # Bring Your Own Use Case templates
+foundations/                    # T0 readiness check notebook
+azure-ai-agents/                # Foundry SDK agents (basics, tools, search, MCP, IQ, memory, routines, A2A, model router)
+agent-framework/                # Microsoft Agent Framework (agents, context providers, skills, middleware, threads, workflows, observability)
+knowledge-and-data/             # Content Understanding, Azure SQL / Cosmos DB hybrid search
+observability-and-evaluations/  # Tracing, evaluation, red teaming, simulation, FinOps
+security-and-governance/        # Guardrails, Entra agent ID, AI gateway, tool policy, audit
+hosted-agents/                  # Hosted agents (Invocations / Responses protocols), egress control
+AgentOps/                       # GitOps for agents: CI/CD with evaluation gates
+agent-platform/                 # Sandboxes, durable agents, Functions MCP, SRE/ARM MCP
+m365-and-teams/                 # Publish to Teams and Microsoft 365, Copilot Studio CLI
+models-and-multimodal/          # Decision models, bake-off, RFT, voice
+byouc/                          # Bring Your Own Use Case templates
+scripts/                        # Readiness check, permissions, validation runner, datasheet
+website/                        # Docusaurus hub site and workshop guide
 ```
 
 ### Key SDK Packages (Python)
 
 | Package | Purpose |
 |---------|---------|
-| `azure-ai-projects` | **Recommended entry point** — AIProjectClient for agents, evals, connections |
-| `azure-ai-agents` | Low-level AgentsClient (auto-installed as dependency, access via `project_client.agents`) |
-| `azure-ai-evaluation` | Agent evaluation, red-teaming, quality metrics |
-| `azure-search-documents` | Azure AI Search SDK for vector/hybrid/agentic retrieval |
-| `azure-identity` | DefaultAzureCredential for authentication |
-| `microsoft-agent-framework` | Agent Framework for persistent agents, workflows, middleware |
+| `azure-ai-projects[voice]` 2.12.0 | **Entry point** — `AIProjectClient`: agents (`project_client.agents.create_version` with `PromptAgentDefinition`), `get_openai_client(agent_name=...)`, evals, connections |
+| `azure-ai-evaluation` 1.18.12 | Agent evaluation, red-teaming, quality metrics |
+| `azure-search-documents` 12.1.0 | Azure AI Search SDK for vector/hybrid/agentic retrieval |
+| `azure-identity` 1.27.1 | Entra ID credentials (`AzureCliCredential`, `DefaultAzureCredential`) |
+| `agent-framework-core` 1.27.0 | Microsoft Agent Framework core (`Agent`, tools, middleware, sessions) |
+| `agent-framework-foundry` 2.0.0 | `FoundryChatClient` for Foundry projects (`from agent_framework.foundry import FoundryChatClient`) |
+| `agent-framework-orchestrations` 1.4.2 | Sequential, concurrent, magentic and handoff workflows |
+
+Versions are pinned with hashes in `requirements.txt`; install with `pip install --require-hashes -r requirements.txt`. Never use `agent-framework` 1.26.1 or 1.26.2 (GHSA-764m-3ppc-5m73).
 
 ### Authentication Pattern
 
-Always use `DefaultAzureCredential`. The project endpoint is in `.env` as `FOUNDRY_PROJECT_ENDPOINT`:
+Entra ID only, never API keys. Pick the credential by where the code runs:
+
+- **Notebooks** (run after `az login`): synchronous `AzureCliCredential`, with the tenant from `.env`. Load the repo-root `.env` first.
+- **Hosted code** (hosted agents, AgentOps, Functions, durable workers): `DefaultAzureCredential` or `ManagedIdentityCredential`.
+
+Notebook setup with the Foundry SDK (`azure-ai-agents/1-basics.ipynb`):
 
 ```python
-from azure.identity import DefaultAzureCredential
-from azure.ai.projects import AIProjectClient
+import os
 
-project_client = AIProjectClient(
-    endpoint=os.environ["FOUNDRY_PROJECT_ENDPOINT"],
-    credential=DefaultAzureCredential(),
+from azure.ai.projects import AIProjectClient
+from azure.ai.projects.models import PromptAgentDefinition
+from azure.identity import AzureCliCredential
+from dotenv import find_dotenv, load_dotenv
+
+load_dotenv(find_dotenv())
+
+credential = AzureCliCredential(process_timeout=120, tenant_id=os.environ.get("AZURE_TENANT_ID"))
+project_client = AIProjectClient(endpoint=os.environ["FOUNDRY_PROJECT_ENDPOINT"], credential=credential)
+
+agent = project_client.agents.create_version(
+    agent_name="contoso-advisor",
+    definition=PromptAgentDefinition(
+        model=os.environ["AZURE_AI_MODEL_DEPLOYMENT_NAME"],
+        instructions="You are a Contoso Bank advisor.",
+    ),
 )
-agents_client = project_client.agents  # access agents via project client
+openai_client = project_client.get_openai_client(agent_name=agent.name)
 ```
+
+Notebook setup with Agent Framework (`agent-framework/agents/azure-ai-agents/1-azure-ai-basic.ipynb`):
+
+```python
+import os
+
+from agent_framework import Agent
+from agent_framework.foundry import FoundryChatClient
+from azure.identity import AzureCliCredential
+from dotenv import find_dotenv, load_dotenv
+
+load_dotenv(find_dotenv())
+
+credential = AzureCliCredential(process_timeout=90, tenant_id=os.environ.get("AZURE_TENANT_ID"))
+client = FoundryChatClient(
+    credential=credential,
+    project_endpoint=os.environ["FOUNDRY_PROJECT_ENDPOINT"],
+    model=os.environ["AZURE_AI_MODEL_DEPLOYMENT_NAME"],
+)
+agent = Agent(client=client, name="ContosoBankAdvisor", instructions="You are a Contoso Bank advisor.")
+```
+
+Other current patterns, each shown in a notebook:
+
+| Pattern | Where |
+|---------|-------|
+| `FoundryAgent(project_endpoint=..., agent_name=...)` to use an existing Foundry agent from Agent Framework | `agent-framework/agents/azure-ai-agents/3-azure-ai-with-existing-ai-agent.ipynb` |
+| `client.get_mcp_tool(name=..., url=...)` for hosted MCP (`mcp` 2.x is pinned) | `agent-framework/agents/azure-ai-agents/8-azure-ai-with-hosted-mcp.ipynb` |
+| `FoundryToolbox(credential)` from `agent_framework_foundry_hosting` in hosted agents | `hosted-agents/benefits-advisor-responses/main.py`, `AgentOps/src/agents/agent.py` |
+| `project_client.toolboxes.create_version(...)` with `MCPTool` | `azure-ai-agents/20-toolboxes.ipynb` |
+| `project_client.skills.create(...)` (project skills) | `azure-ai-agents/19-copilot-harness-prompt-agent.ipynb` |
+| `project_client.evaluators.create_version(...)` (custom evaluators) | `observability-and-evaluations/7-evaluators-rubrics-decision-judge.ipynb` |
+
+Use `.beta.*` only where the SDK still has it.
 
 ### Environment Variables
 
 All config is in `.env` at the repo root. Key variables:
 - `FOUNDRY_PROJECT_ENDPOINT` — Foundry project endpoint
-- `AZURE_AI_MODEL_DEPLOYMENT_NAME` — Model deployment (gpt-5.4)
-- `AZURE_AI_SEARCH_ENDPOINT` / `AZURE_SEARCH_INDEX_NAME` — AI Search config
+- `AZURE_AI_MODEL_DEPLOYMENT_NAME` / `FOUNDRY_MODEL` — default chat model (`gpt-6.1-sol`)
+- `AZURE_AI_LIGHT_MODEL_DEPLOYMENT_NAME`, `AZURE_AI_AGENTIC_MODEL_DEPLOYMENT_NAME` — light and agentic roles (`gpt-6.1-sol`)
+- `CLAUDE_PROJECT_ENDPOINT` / `CLAUDE_MODEL_DEPLOYMENT_NAME` — Claude role (`claude-sonnet-5-5`)
+- `AZURE_AI_SEARCH_ENDPOINT` — AI Search config
 - `FOUNDRY_MCP_CONNECTION_ID` — MCP server connection
+
+Model floor: GPT 6.1 or later, Claude 5.5 or later. Never hardcode a model name; read it from `.env`. GPT 6.2 stays off the defaults until the empty-output issue on the project Responses route ([azure-sdk-for-python #49169](https://github.com/Azure/azure-sdk-for-python/issues/49169)) is fixed. See `.env.example` for every key.
 
 ## ⚠️ Fresh Information First
 
@@ -144,7 +205,7 @@ Skills are domain-specific knowledge packages. Each has a `SKILL.md` with YAML f
 | `azure-ai-projects-py` | **Recommended** — AIProjectClient for agents, evals, connections | All notebooks |
 | `agent-framework-azure-ai-py` | Agent Framework with AzureAIAgentsProvider | `agent-framework/` |
 | `azure-search-documents-py` | AI Search SDK for vector/hybrid/agentic retrieval | `azure-ai-agents/5-agents-aisearch.ipynb` |
-| `azure-identity-py` | DefaultAzureCredential authentication | All notebooks |
+| `azure-identity-py` | Entra ID credentials (`AzureCliCredential` in notebooks) | All notebooks |
 
 ### Core Skills (`.github/skills/`)
 
@@ -195,31 +256,20 @@ Pre-configured Model Context Protocol servers in `.vscode/mcp.json`:
 
 | Package | Purpose | Install |
 |---------|---------|---------|
-| `azure-ai-projects` | Foundry project client, agents, evals, connections | `pip install azure-ai-projects` |
-| `azure-ai-agents` | Standalone agents client (use via projects) | `pip install azure-ai-agents` |
-| `azure-search-documents` | Azure AI Search SDK | `pip install azure-search-documents` |
-| `azure-identity` | Authentication | `pip install azure-identity` |
+| `azure-ai-projects[voice]` | Foundry project client, agents, evals, connections | pinned in `requirements.txt` |
+| `agent-framework-foundry` | Agent Framework on Foundry | pinned in `requirements.txt` |
+| `azure-search-documents` | Azure AI Search SDK | pinned in `requirements.txt` |
+| `azure-identity` | Authentication | pinned in `requirements.txt` |
 
 ### Authentication Pattern
 
-Always use `DefaultAzureCredential` for production:
-
-```python
-from azure.identity import DefaultAzureCredential
-from azure.ai.projects import AIProjectClient
-
-credential = DefaultAzureCredential()
-client = AIProjectClient(
-    endpoint="https://<resource>.services.ai.azure.com/api/projects/<project>",
-    credential=credential
-)
-```
+Notebooks use synchronous `AzureCliCredential` after `az login`; hosted code uses `DefaultAzureCredential` or `ManagedIdentityCredential`. See the runnable setup under [Authentication Pattern](#authentication-pattern) above.
 
 ### Environment Variables
 
 ```bash
 FOUNDRY_PROJECT_ENDPOINT=https://<resource>.services.ai.azure.com/api/projects/<project>
-AZURE_AI_MODEL_DEPLOYMENT_NAME=gpt-5.4
+AZURE_AI_MODEL_DEPLOYMENT_NAME=gpt-6.1-sol
 ```
 
 ---
@@ -289,7 +339,7 @@ assert result == expected
 
 ### Do
 
-- ✅ Use `DefaultAzureCredential` for authentication
+- ✅ Use Entra ID auth: `AzureCliCredential` in notebooks, `DefaultAzureCredential` or `ManagedIdentityCredential` in hosted code
 - ✅ Use async/await for all Azure SDK operations
 - ✅ Write tests before or alongside implementation
 - ✅ Keep functions small and focused

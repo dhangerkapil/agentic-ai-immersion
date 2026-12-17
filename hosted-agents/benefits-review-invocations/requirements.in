@@ -1,0 +1,11 @@
+# Python 3.13. Shared SDK pins must match the root requirements.in.
+# Generate on Linux Python 3.13 with pip-compile --generate-hashes.
+# The lock targets the Linux hosted runtime; Windows resolution loses platform markers.
+agent-framework-core==1.27.0
+agent-framework-foundry==2.0.0
+agent-framework-foundry-hosting==1.0.0b261208
+azure-ai-projects==2.12.0
+openai==3.26.0
+mcp==2.3.0
+azure-identity==1.27.1
+python-dotenv==1.2.2

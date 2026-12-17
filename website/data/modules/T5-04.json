@@ -1,0 +1,65 @@
+{
+  "id": "T5-04",
+  "title": "AI gateway",
+  "track": "T5",
+  "block": "T5-elective",
+  "tier": "elective",
+  "status": "mixed",
+  "availability": "available",
+  "level": 300,
+  "timeMinutes": 30,
+  "notebooks": [
+    "security-and-governance/3-ai-gateway.ipynb"
+  ],
+  "fsiScenario": "One gateway for model, MCP and A2A traffic, with per-caller limits",
+  "igniteIds": [
+    "A600",
+    "A601",
+    "A602",
+    "A603",
+    "A604",
+    "A605",
+    "A606",
+    "A607",
+    "A608",
+    "A642",
+    "A643",
+    "A644",
+    "A645",
+    "A238",
+    "A294",
+    "A649",
+    "A900",
+    "A915",
+    "THR1001"
+  ],
+  "codeSources": [
+    {
+      "label": "emilielundblad/ignite26-many-domain-agents (MIT): infra/policies",
+      "url": "https://github.com/emilielundblad/ignite26-many-domain-agents"
+    },
+    {
+      "label": "rliberoff/azure-cloud-labs-2026-ai-gateway (MIT)",
+      "url": "https://github.com/rliberoff/azure-cloud-labs-2026-ai-gateway"
+    },
+    {
+      "label": "Learn: AI gateway capabilities in API Management",
+      "url": "https://learn.microsoft.com/azure/api-management/genai-gateway-capabilities"
+    }
+  ],
+  "requires": [
+    "RC-PYTHON",
+    "RC-PINS",
+    "RC-ENV",
+    "RC-AZURE-LOGIN",
+    "RC-APIM"
+  ],
+  "dependencies": [
+    "T0-01"
+  ],
+  "lastValidated": null,
+  "docPath": "/docs/workshop-guide/secure-and-govern/t5-04",
+  "statusNote": "Offline policy checks pass (order, Entra only, per-caller budget, Prompt Shields, MCP allow-list). Live gateway call is bring-your-own and not validated",
+  "tierNote": "No gateway is created: tiers that support llm-token-limit bill by the hour",
+  "changeType": "New"
+}
