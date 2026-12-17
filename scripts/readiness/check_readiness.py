@@ -500,7 +500,7 @@ def evaluate(root, mapping, env, *, demo=False, offline=False, timeout=90, modul
         "RC-AZURE-LOGIN": probes.login, "RC-FOUNDRY-ENDPOINT": probes.endpoint,
         "RC-MODEL-CHAT": lambda: probes.models(primary_model_keys(env), get("deployments", probes.deployments)),
         "RC-MODEL-EMBEDDING": lambda: probes.models(["EMBEDDING_MODEL_DEPLOYMENT_NAME"], get("deployments", probes.deployments), family="embedding"),
-        "RC-MODEL-ROUTER": lambda: probes.models(["MODEL_DEPLOYMENT_NAME_MINI", "MODEL_DEPLOYMENT_NAME_NANO"], get("deployments", probes.deployments)),
+        "RC-MODEL-ROUTER": lambda: probes.models(["AZURE_AI_LIGHT_MODEL_DEPLOYMENT_NAME", "AZURE_AI_MODEL_DEPLOYMENT_NAME", "AZURE_AI_AGENTIC_MODEL_DEPLOYMENT_NAME"], get("deployments", probes.deployments)),
         "RC-REGION-QUOTA": lambda: probes.quota(get("deployments", probes.deployments)),
         "RC-RBAC": probes.rbac, "RC-SEARCH": probes.search,
         "RC-STORAGE-NETWORK": lambda: probes.storage(get("connections", probes.connections)),

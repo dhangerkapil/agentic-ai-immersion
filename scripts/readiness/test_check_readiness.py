@@ -41,6 +41,20 @@ def mapping(*ids):
 
 
 class ReadinessTests(unittest.TestCase):
+    def test_router_checks_roles_read_by_the_notebook_and_retains_preview_unknown(self):
+        env = dict(ENV, AZURE_AI_LIGHT_MODEL_DEPLOYMENT_NAME="gpt-6.1-sol",
+                   AZURE_AI_AGENTIC_MODEL_DEPLOYMENT_NAME="gpt-6.1-sol")
+        deployment = {"name": "gpt-6.1-sol", "properties": {
+            "provisioningState": "Succeeded", "model": {"name": "gpt-6.1-sol"}}}
+        with patch.object(readiness.Probes, "login", return_value=("PASS", "fixture")), patch.object(
+                readiness.Probes, "deployments", return_value=[deployment]):
+            report = readiness.evaluate(Path("unused"), mapping("RC-MODEL-ROUTER", "RC-PREVIEW"), env)
+            self.assertEqual(report["checks"][0]["status"], "PASS")
+            self.assertEqual(report["checks"][1]["status"], "UNKNOWN")
+            env["AZURE_AI_LIGHT_MODEL_DEPLOYMENT_NAME"] = "gpt-5.4"
+            report = readiness.evaluate(Path("unused"), mapping("RC-MODEL-ROUTER"), env)
+            self.assertEqual(report["checks"][0]["status"], "FAIL")
+
     def test_module_only_requires_are_probed_before_selection(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
