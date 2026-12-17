@@ -69,6 +69,9 @@ The readiness module selection above applies to the introductory notebook. The e
 
 ## Item results
 
+<details>
+<summary>Show results, timings and skip reasons for all 100 items</summary>
+
 Times are in seconds for executed notebooks. A dash means the item did not run. Within the table, each prerequisite shows its recorded status.
 
 | Module | Item | Result | Seconds | Evidence or reason |
@@ -173,3 +176,5 @@ Times are in seconds for executed notebooks. A dash means the item did not run. 
 | T6-10 | `hosted-agents/byo-aks` | SKIP | — | Manual walkthrough |
 | T6-11 | `m365-and-teams/copilot-studio-cli` | SKIP | — | Manual walkthrough |
 | T8-01 | `byouc` | SKIP | — | Manual walkthrough |
+
+</details>
