@@ -23,7 +23,7 @@ The workshop has two parts, like other hub-and-guide workshops: a **hub site** w
 | See which Ignite 2026 announcements map to which module | [Ignite 2026 coverage](https://dhangerkapil.github.io/agentic-ai-immersion/docs/workshop-guide/ignite-2026-coverage) |
 | Get answers | [FAQ](https://dhangerkapil.github.io/agentic-ai-immersion/docs/faq/general) |
 
-The site is built from [`website/`](website/README.md). Until it is published, run it locally: `cd website; npm ci; npm start`, then open `http://localhost:3000/agentic-ai-immersion/`. The guide pages are also readable as Markdown under [`website/docs/workshop-guide/`](website/docs/workshop-guide/).
+The site is built from [`website/`](website/README.md) and published to GitHub Pages from `main`. To preview it locally (for example while editing a page): `cd website; npm ci; npm start`, then open `http://localhost:3000/agentic-ai-immersion/`. The guide pages are also readable as Markdown under [`website/docs/workshop-guide/`](website/docs/workshop-guide/).
 
 ## Quick start
 
