@@ -40,7 +40,7 @@ The [coverage inventory](website/data/ignite-coverage.json) accounts for 395 pub
 - The 100 items cover 60 modules. T2-02, T2-05, T2-06, T2-09, T2-12, T7-06 and T7-07 are planned and have no runner entry. One skills notebook serves two modules.
 - Eleven modules have fresh dates. The full run supports T0-01, T0-02, T1-01, T1-11, T3-06 and T5-09. Separate runs support T1-04, T1-12, T2-03, T3-01 and T3-05. The [module pages](website/docs/workshop-guide) explain the tested scope.
 - Twenty-four modules retain earlier dates for their documented scope. Thirty-one remain undated. T7-05 is now undated because the earlier voice run predated transcript changes and the primary region does not support managed voice. A skip by itself never advances a date.
-- **Guide pages still incomplete at this snapshot** include T1-06, T2-04, T3-02, T3-03, T3-04, T4-02, T4-07, T6-02, T7-01. Their notebooks have been upgraded. The pages still need facilitator instructions. Availability and a passing site build do not establish that a guide is complete.
+- The guides for T1-06, T2-04, T3-02, T3-03, T3-04, T4-02, T4-07, T6-02 and T7-01 now include facilitator instructions. The extended run skipped all 14 notebooks for those modules. The guides distinguish earlier results from steps that still need live validation.
 
 ## Known limits and prior results
 
