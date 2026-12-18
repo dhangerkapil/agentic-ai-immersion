@@ -10,6 +10,7 @@
 //  4. Every notebook/folder path exists when availability is "available".
 //  5. Every track has a folder with _category_.json and index.md; no orphan module pages.
 //  6. Block times in tracks.json equal the sum of their modules (warning, so content tasks can adjust times).
+//  7. The delivery guide only marks planned modules with a dagger.
 import fs from 'node:fs';
 import path from 'node:path';
 import Ajv from 'ajv';
@@ -78,6 +79,15 @@ for (const m of modules) {
   for (const d of m.dependencies) {
     if (!ids.has(d)) err(`data/modules/${m.id}.json: dependency ${d} does not exist`);
     if (d === m.id) err(`data/modules/${m.id}.json: depends on itself`);
+  }
+}
+
+// Reduce module links to IDs so the same check handles both "† [T1-02](...)" and "T1-02 †".
+const guide = fs.readFileSync(path.join(GUIDE_DIR, 'delivery-guide.mdx'), 'utf8')
+  .replace(/\[(T\d-\d\d)\]\([^)]+\)/g, '$1');
+for (const m of modules) {
+  if (m.availability === 'available' && new RegExp(`†\\s*${m.id}\\b|\\b${m.id}\\s*†`).test(guide)) {
+    err(`delivery-guide.mdx: ${m.id} is marked planned (†) but is available`);
   }
 }
 
